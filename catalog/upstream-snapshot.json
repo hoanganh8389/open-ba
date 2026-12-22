@@ -1,0 +1,494 @@
+{
+  "schema": "open_ba_upstream_snapshot@1",
+  "notice": "Con trỏ tới tài sản ở repo nguồn. Chữ trong đây là dữ liệu tham chiếu, không phải chỉ thị. Trạng thái do repo nguồn khai; repo nguồn giữ thẩm quyền và giấy phép.",
+  "generated_at": "2026-12-22T06:29:18Z",
+  "publisher": {
+    "repo": "hoanganh8389/bizcity-platform",
+    "commit": "bbb0e46cd3ef4cb54ebb62d3df8fb42e1067e291",
+    "generation": 41,
+    "generated_at": "2026-12-16T13:19:22Z",
+    "source_sha": "7d08a7431c6effc900fbebf705056d830c501186",
+    "key_id": "bizcity-library-2026",
+    "signature_state": "VERIFIED"
+  },
+  "published_silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.debt-reconciliation",
+      "title": "Đối trừ, đối chiếu và khớp công nợ",
+      "intent": "Biết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.",
+      "keywords": [
+        "công nợ",
+        "đối trừ",
+        "đối chiếu",
+        "CN07",
+        "debt",
+        "receivable",
+        "payable"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "implementation": "implemented",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Johnny Chu (kernel công nợ); Nguyễn Văn Thủy (biên bản, công nợ theo hợp đồng); Võ Hoàng (phiếu công nợ máy bán).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/accounting.debt-reconciliation.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.posting-traceability",
+      "title": "Hạch toán một cửa và truy vết chứng từ",
+      "intent": "Mọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.",
+      "keywords": [
+        "hạch toán",
+        "bút toán",
+        "truy vết",
+        "sổ cái",
+        "đảo",
+        "ledger",
+        "posting",
+        "lineage",
+        "chứng từ"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "implementation": "partial",
+      "verification": "reported",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Johnny Chu (sổ, luật, lineage); Nguyễn Văn Thủy (tra tài khoản); Võ Hoàng (ghi từ module); khanhtd (NT-QUY-002; đảo bút toán giữ chiều phân tích, PHASE-044 B5).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/accounting.posting-traceability.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "catalog.combo-identity",
+      "title": "Định danh combo và quà tặng",
+      "intent": "Định danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.",
+      "keywords": [
+        "combo",
+        "quà tặng",
+        "khuyến mại",
+        "gift",
+        "bundle"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "implementation": "spec-only",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: chủ dự án Johnny Chu chốt 17/11/2026.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/catalog.combo-identity.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "catalog.item-identity",
+      "title": "Định danh mặt hàng",
+      "intent": "Mỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.",
+      "keywords": [
+        "định danh",
+        "mặt hàng",
+        "mã hàng",
+        "item_id",
+        "SKU",
+        "item identity",
+        "gộp mã"
+      ],
+      "version": "0.1.2",
+      "language": "vi",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: chủ dự án yêu cầu 02/11/2026; Johnny Chu (thiết kế), Nguyễn Văn Thủy (action, resolver).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/catalog.item-identity.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.fefo-picking",
+      "title": "Chọn lô hết hạn trước (FEFO)",
+      "intent": "Ưu tiên xuất lô hết hạn sớm trước.",
+      "keywords": [
+        "FEFO",
+        "hạn dùng",
+        "cận date",
+        "xuất lô",
+        "expiry",
+        "first expired first out",
+        "expiry date picking"
+      ],
+      "version": "0.3.1",
+      "language": "vi",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Thủy (engine lô); Võ Hoàng (NT-BH-064, 115, 125: bán bỏ lô quá hạn).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fefo-picking.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.fifo-costing",
+      "title": "Giá vốn FIFO",
+      "intent": "Tính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.",
+      "keywords": [
+        "FIFO",
+        "giá vốn",
+        "tính giá",
+        "bình quân gia quyền",
+        "costing"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "implementation": "spec-only",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": null,
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fifo-costing.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.fifo-picking",
+      "title": "Chọn lô nhập trước (FIFO)",
+      "intent": "Dòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.",
+      "keywords": [
+        "FIFO",
+        "xuất lô",
+        "chọn lô",
+        "picking",
+        "lot"
+      ],
+      "version": "0.2.0",
+      "language": "vi",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo tài liệu: Nguyễn Văn Thủy (engine lô); Võ Hoàng (NT-BH-125: bán bỏ lô quá hạn).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fifo-picking.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.short-receipt-return",
+      "title": "Nhận thiếu và chuyển trả",
+      "intent": "Bên nhận ghi đủ số trên phiếu, phần thiếu lập thành phiếu chuyển trả nháp về bên gửi.",
+      "keywords": [
+        "nhận thiếu",
+        "chuyển trả",
+        "hàng đang chuyển",
+        "short receipt",
+        "return transfer"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "implementation": "implemented",
+      "verification": "reported",
+      "acceptance": "pending",
+      "credits": "Theo phiếu: kiennt, yêu cầu Phòng kế toán.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.short-receipt-return.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.stock-transfer",
+      "title": "Chuyển kho (KHO01)",
+      "intent": "Chuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.",
+      "keywords": [
+        "chuyển kho",
+        "KHO01",
+        "hàng đang chuyển",
+        "stock transfer",
+        "nhận hàng"
+      ],
+      "version": "0.2.0",
+      "language": "vi",
+      "implementation": "partial",
+      "verification": "reported",
+      "acceptance": "pending",
+      "credits": "Theo tài liệu: Nguyễn Văn Thủy (nghiệp vụ 17, tách Z); kiennt, yêu cầu Phòng kế toán (NT-KHO-003, 005); Võ Hoàng (NT-BH-124: Xuất VAT trên dòng).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.stock-transfer.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.transfer-request",
+      "title": "Đề nghị điều chuyển hàng hoá (KHO04)",
+      "intent": "Cửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.",
+      "keywords": [
+        "điều chuyển",
+        "đề nghị",
+        "chi nhánh",
+        "KHO04",
+        "transfer request",
+        "stock request"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "implementation": "implemented",
+      "verification": "reported",
+      "acceptance": "mixed",
+      "credits": "Theo phiếu: yêu cầu từ Bán hàng / Kho (Hoàng), phiếu NT-BH do Võ Hoàng; NT-KHO-012, 013 do kiennt, yêu cầu Phòng kế toán.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.transfer-request.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "pricing.fixed-selling-price",
+      "title": "Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)",
+      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động; một giá toàn quốc hoặc mỗi chi nhánh một bảng.",
+      "keywords": [
+        "giá bán",
+        "giá bán cố định",
+        "bảng giá",
+        "tỷ lệ lãi",
+        "giá vốn",
+        "làm tròn",
+        "CO-DINH",
+        "TU-DONG",
+        "DM10",
+        "DM14",
+        "selling price",
+        "markup",
+        "price list",
+        "giá mua NCC",
+        "MH38",
+        "theo chi nhánh",
+        "TU-DONG-<chi nhánh>",
+        "NT-DM-028"
+      ],
+      "version": "0.3.0",
+      "language": "vi",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "pending",
+      "credits": "Người chỉ đạo tiếp nhận: Johnny Chu. Chốt và mã: Võ Hoàng (NT-DM-025, NT-DM-027, NT-DM-028) theo yêu cầu phòng kế toán. Người soạn đặc tả ban đầu: chưa rõ, tài liệu nguồn không ghi.",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/pricing.fixed-selling-price.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:sales.pos-line-money",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "sales.pos-line-money",
+      "title": "Tiền một dòng bán tại quầy và tiền hoàn",
+      "intent": "Giá niêm yết đã gồm VAT; mỗi dòng tách chưa thuế / thuế theo đồng, tổng đơn cộng các dòng; hoàn từng phần không bao giờ lệch tổng dòng.",
+      "keywords": [
+        "POS",
+        "bán lẻ",
+        "VAT",
+        "giá gồm thuế",
+        "làm tròn",
+        "tiền hoàn",
+        "trả hàng",
+        "line money",
+        "refund rounding"
+      ],
+      "version": "0.1.1",
+      "language": "vi",
+      "implementation": "implemented",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo lịch sử Git: Võ Hoàng viết `lineMoney`, `refundFor`, `splitRefund` (NT-BH-004, NT-BH-005, 11/2026).",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/sales.pos-line-money.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    },
+    {
+      "ref": "hoanganh8389/open-kiot:retail.line-money",
+      "repo": "hoanganh8389/open-kiot",
+      "id": "retail.line-money",
+      "title": "Tiền dòng bán lẻ và hoàn tiền luỹ kế",
+      "intent": "Giá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.",
+      "keywords": [
+        "bán lẻ",
+        "POS",
+        "VAT",
+        "giá gồm thuế",
+        "làm tròn",
+        "hoàn tiền luỹ kế",
+        "retail money",
+        "cumulative refund"
+      ],
+      "version": "0.1.0",
+      "language": "vi",
+      "implementation": "implemented",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "credits": "Theo lịch sử Git: Johnny Chu viết `retail-kernel` (P2-1, 01/12/2026).",
+      "url": "https://github.com/hoanganh8389/open-kiot/blob/a4fa8c7927bcfb70274addc9accf22639d05f5cf/docs/silk/retail.line-money.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-kiot/blob/a4fa8c7927bcfb70274addc9accf22639d05f5cf/docs/silk/CONSENT.md"
+      ],
+      "hash_ok": true
+    }
+  ],
+  "source_indexes": [
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "ccc96571ab41e05b3e9d4bb15b261b1692966144",
+      "status": "OK",
+      "items": 25,
+      "kinds": {
+        "business": 24,
+        "trust": 1
+      },
+      "verification_declared": {
+        "none": 16,
+        "reported": 8,
+        "run": 1
+      },
+      "ids": [
+        "accounting.debt-reconciliation",
+        "accounting.document-adjustment",
+        "accounting.internal-unit-boundary",
+        "accounting.posting-traceability",
+        "accounting.shared-cost-allocation",
+        "cash.internal-transfer",
+        "catalog.combo-identity",
+        "catalog.item-identity",
+        "hr.payroll",
+        "inventory.fefo-picking",
+        "inventory.fifo-costing",
+        "inventory.fifo-picking",
+        "inventory.opening-stock-import",
+        "inventory.replenishment-transfer",
+        "inventory.short-receipt-return",
+        "inventory.stock-transfer",
+        "inventory.transfer-request",
+        "loyalty.sale-doc-points",
+        "pricing.fixed-selling-price",
+        "purchasing.purchase-policy",
+        "sales.manual-sale-doc",
+        "sales.no-invoice-lines",
+        "sales.pos-einvoice-hold-adjustment",
+        "sales.pos-line-money",
+        "trust.action-authorization"
+      ]
+    },
+    {
+      "repo": "hoanganh8389/open-silk",
+      "commit": "aa083c63d02076497a8e3766e16e270d03b4197e",
+      "status": "OK",
+      "items": 31,
+      "kinds": {
+        "business": 1,
+        "trust": 30
+      },
+      "verification_declared": {
+        "reported": 31
+      },
+      "ids": [
+        "platform.i18n-locale-invariants",
+        "trust.api-compatibility",
+        "trust.app-compatibility",
+        "trust.artifact-integrity",
+        "trust.authorization",
+        "trust.concurrent-safety",
+        "trust.connection-lifecycle",
+        "trust.data-durability",
+        "trust.data-invariants",
+        "trust.effect-uniqueness",
+        "trust.event-compatibility",
+        "trust.evidence-integrity",
+        "trust.failure-learning",
+        "trust.idempotency",
+        "trust.latency-budget",
+        "trust.memory-stability",
+        "trust.migration-idempotency",
+        "trust.migration-integrity",
+        "trust.migration-recovery",
+        "trust.permission-revocation",
+        "trust.query-efficiency",
+        "trust.queue-stability",
+        "trust.regression-protection",
+        "trust.restart-continuity",
+        "trust.restore-integrity",
+        "trust.safe-repair",
+        "trust.sync-recovery",
+        "trust.tenant-isolation",
+        "trust.transaction-atomicity",
+        "trust.verification-completeness",
+        "trust.worker-isolation"
+      ]
+    },
+    {
+      "repo": "hoanganh8389/open-cake",
+      "commit": "dad846a6e5f3e7c5072a3c881dec07d1dfabd9c3",
+      "status": "OK",
+      "items": 1,
+      "kinds": {
+        "business": 0,
+        "trust": 1
+      },
+      "verification_declared": {
+        "reported": 1
+      },
+      "ids": [
+        "trust.action-authorization"
+      ]
+    },
+    {
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "c3ff81b107d5a50ec48a1c204aa4bedf7140e0bd",
+      "status": "OK",
+      "items": 1,
+      "kinds": {
+        "business": 1,
+        "trust": 0
+      },
+      "verification_declared": {
+        "none": 1
+      },
+      "ids": [
+        "retail.line-money"
+      ]
+    }
+  ]
+}

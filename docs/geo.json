@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "open-library",
+  "name": "Open BA",
+  "derived_from": null,
+  "kind": "hub",
+  "summary": {
+    "en": "Open BA (Open Business Analysis, formerly Open Library) is the open-source business analysis library of OpenSilk: a business map, playbooks and intent search pointing developers and AI agents to business logic already solved, with a daily scoreboard.",
+    "vi": "Open BA (Open Business Analysis, tên cũ Open Library) là thư viện BA mã nguồn mở của OpenSilk: bản đồ nghiệp vụ, playbook và tra theo ý định, dẫn dev và AI agent tới nghiệp vụ đã có người giải, kèm scoreboard hằng ngày."
+  },
+  "domain": "accounting",
+  "intents": [
+    "business-analysis",
+    "business-process-library",
+    "retail-store-day-close",
+    "multi-unit-accounting",
+    "business-specification",
+    "less-rediscovery"
+  ],
+  "foundations": [],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "open-source business analysis library",
+    "accounting knowledge library",
+    "thư viện BA mã nguồn mở",
+    "thư viện nghiệp vụ kế toán"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}

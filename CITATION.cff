@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Open BA, please cite it as below."
+title: "Open BA (Open Business Analysis)"
+abstract: "Open-source business analysis library: business map, draft playbooks, intent search and a daily scoreboard pointing developers and AI agents to business logic already solved in the source repositories."
+type: software
+authors:
+  - name: "Johnny Chu (Chu Hoàng Anh)"
+repository-code: "https://github.com/hoanganh8389/open-ba"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-22
+keywords:
+  - business analysis
+  - accounting
+  - retail
+  - ERP
+  - AI agents

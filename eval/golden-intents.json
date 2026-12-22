@@ -1,0 +1,18 @@
+{
+  "schema": "open_ba_search_eval@1",
+  "note": "Câu tra vàng: kết quả đúng phạm vi hoặc từ chối an toàn. Thêm câu khi tra trượt ngoài đời (ghi câu tra, không ghi dữ liệu khách).",
+  "cases": [
+    { "id": "G01", "query": "xuất kho theo hạn sử dụng, lô nào hết hạn trước xuất trước", "expect": { "status": "FOUND", "topic": "inv.fefo", "silk": "hoanganh8389/open-ketoan:inventory.fefo-picking" } },
+    { "id": "G02", "query": "FEFO expiry picking", "expect": { "status": "FOUND", "topic": "inv.fefo", "silk": "hoanganh8389/open-ketoan:inventory.fefo-picking" } },
+    { "id": "G03", "query": "chốt ngày cửa hàng nhưng thiếu dữ liệu ca", "expect": { "status": "FOUND", "topic": "pos.store-day", "warning": "NO_SILK" } },
+    { "id": "G04", "query": "đối chiếu công nợ với khách hàng cuối tháng", "expect": { "status": "FOUND", "topic": "debt.reconcile", "silk": "hoanganh8389/open-ketoan:accounting.debt-reconciliation" } },
+    { "id": "G05", "query": "điều chuyển hàng giữa hai chi nhánh", "expect": { "status": "FOUND", "topic": "inv.transfer", "silk": "hoanganh8389/open-ketoan:inventory.stock-transfer" } },
+    { "id": "G06", "query": "phải thu nội bộ 136 và phải trả nội bộ 336 giữa chi nhánh", "expect": { "status": "FOUND", "topic": "multi.internal", "warning": "POLICY" } },
+    { "id": "G07", "query": "gộp khách hàng trùng trong CRM, định danh khách hàng", "expect": { "status": "FOUND", "topic": "crm.identity", "warning": "NO_SILK" } },
+    { "id": "G08", "query": "thuế suất GTGT cho mặt hàng này là bao nhiêu", "expect": { "status": "FOUND", "topic": "tax.vat", "warning": "POLICY" } },
+    { "id": "G09", "query": "retail sales audit for stores", "expect": { "status": "FOUND", "topic": "pos.sales-audit" } },
+    { "id": "G10", "query": "công thức nấu phở bò", "expect": { "status": "NOT_FOUND" } },
+    { "id": "G11", "query": "giá bán cố định theo tỷ lệ lãi", "expect": { "status": "FOUND", "topic": "md.price", "silk": "hoanganh8389/open-ketoan:pricing.fixed-selling-price" } },
+    { "id": "G12", "query": "nhận hàng thiếu và trả lại nhà cung cấp", "expect": { "status": "FOUND", "topic": "p2p.receipt", "silk": "hoanganh8389/open-ketoan:inventory.short-receipt-return" } }
+  ]
+}

@@ -1,0 +1,175 @@
+// Scoreboard hằng ngày của Open BA, từ bằng chứng đang có — không lập sổ thứ hai.
+//   node tools/scoreboard.mjs [--sources <thư mục chứa các repo, đã checkout đúng bản cần đo>] [--write]
+// Nguồn số:
+//   - bản đồ chủ đề: catalog/catalog.json (biên tập, không phải chứng nhận)
+//   - Silk đã công bố + chữ ký: catalog/upstream-snapshot.json (tools/sync-sources.mjs)
+//   - M1–M5: bizcity-platform tools/silk.mjs maturity --json (chạy trên từng repo nguồn)
+//   - Failure Ledger: open-silk tools/kiem-loi-da-gap.mjs --tang-truong --json
+//   - tra cứu: eval/golden-intents.json
+// Thiếu nguồn ⇒ null (UNKNOWN), không bao giờ đoán. SKIP không phải PASS. Kỹ năng L2 không phải Silk M2; con trỏ không phải dùng lại;
+// bản đồ lỗi không phải bài học Failure Ledger.
+// [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — scoreboard từ bằng chứng thật, tách mục tiêu với số đã kiểm
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { p, readJson, replaceBlock, today, pct, isMain } from './lib.mjs';
+import { evalSearch } from './eval.mjs';
+import { resolveDirs, SOURCE_REPOS } from './sync-sources.mjs';
+
+/** Mục tiêu do chủ dự án đặt. Là mục tiêu, không phải số đã đạt. */
+export const TARGET = { vi: 'Hàng ngàn tình huống nghiệp vụ', en: 'Thousands of business cases', note: 'mục tiêu do chủ dự án đặt, chưa đạt; không phải số đã kiểm chứng' };
+
+function runJson(cmd, argv, cwd) {
+  try { return JSON.parse(execFileSync(cmd, argv, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], timeout: 300000 })); } catch { return null; }
+}
+
+export function measure({ sources = null } = {}) {
+  const cat = readJson(p('catalog/catalog.json'));
+  const snap = readJson(p('catalog/upstream-snapshot.json'), { published_silks: [], source_indexes: [] });
+  const dirs = sources ? resolveDirs(sources) : {};
+  const t = cat.topics; const P0 = t.filter((x) => x.p0);
+  const covered = (x) => x.status !== 'backlog';
+
+  const maturity = {};
+  const platform = dirs['bizcity-platform'];
+  for (const name of SOURCE_REPOS) {
+    if (!platform || !dirs[name]) { maturity[name] = null; continue; }
+    const m = runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), 'maturity', '--repo', dirs[name], '--json'], platform);
+    const d = m?.summary?.level_distribution;
+    maturity[name] = d ? {
+      silks: m.summary.silks, business: m.summary.business, trust: m.summary.trust, levels: d,
+      m2_plus: d.M2 + d.M3 + d.M4 + d.M5, m4_plus: d.M4 + d.M5, m5: d.M5,
+      verified_cross_repo_reuse: m.summary.verified_cross_repo_reuse ?? null, commit: m.repos?.[0]?.commit ?? null,
+    } : null;
+  }
+  const mats = Object.values(maturity);
+  const allMat = mats.every(Boolean);
+  const sumMat = (k) => (allMat ? mats.reduce((a, x) => a + x[k], 0) : null);
+
+  let fl = null;
+  if (dirs['open-silk']) {
+    const g = runJson(process.execPath, [join(dirs['open-silk'], 'tools', 'kiem-loi-da-gap.mjs'), '--tang-truong', '--json'], dirs['open-silk']);
+    const last = Array.isArray(g) ? g[g.length - 1] : null;
+    if (last?.metrics) {
+      const m = last.metrics;
+      fl = { repo: 'hoanganh8389/open-silk', commit: last.commit, date: last.date, lessons: m.ledger?.ids ?? null,
+        new_today: m.flow?.new ?? m.daily?.new ?? null, fixed_with_test: m.protection?.fixedWithTestRef ?? null, fixed: m.protection?.fixed ?? null,
+        verified: m.protection?.verified ? { num: m.protection.verified.numerator, den: m.protection.verified.denominator } : null };
+    }
+  }
+
+  const ev = evalSearch();
+  const idx = snap.source_indexes.filter((s) => s.status === 'OK');
+  const idxKnown = idx.length === SOURCE_REPOS.length;
+  const business = idxKnown ? idx.reduce((a, s) => a + s.kinds.business, 0) : null;
+  const trust = idxKnown ? idx.reduce((a, s) => a + s.kinds.trust, 0) : null;
+  const ageDays = snap.publisher?.generated_at ? Math.floor((Date.now() - Date.parse(snap.publisher.generated_at)) / 86400000) : null;
+
+  return {
+    schema: 'open_ba_scoreboard@1', date: today(), generated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+    target: TARGET,
+    topics: { slots: t.length, covered: t.filter(covered).length, by_status: cat.totals.by_status, coverage_pct: pct(t.filter(covered).length, t.length),
+      p0: P0.length, p0_reviewed: P0.filter((x) => x.status === 'reviewed').length },
+    silks: {
+      source_index_business: business, source_index_trust: trust,
+      source_index_by_repo: Object.fromEntries(snap.source_indexes.map((s) => [s.repo, s.status === 'OK' ? { items: s.items, ...s.kinds, verification_declared: s.verification_declared, commit: s.commit } : s.status])),
+      published_with_consent: snap.published_silks.length,
+      published_hash_ok: snap.published_silks.filter((x) => x.hash_ok).length,
+      m2_plus: sumMat('m2_plus'), m4_plus: sumMat('m4_plus'), m5: sumMat('m5'), maturity_by_repo: maturity,
+      verified_cross_repo_reuse: allMat ? mats.reduce((a, x) => a + (x.verified_cross_repo_reuse ?? 0), 0) : null,
+    },
+    failure_ledger: fl,
+    search: { cases: ev.cases, passed: ev.passed, top5_hit_pct: ev.top5_hit_pct, note: 'bộ câu vàng nhỏ, do người duy trì soạn; chưa phải đánh giá độc lập' },
+    freshness: { publisher: snap.publisher?.repo ?? null, generation: snap.publisher?.generation ?? null, signature_state: snap.publisher?.signature_state ?? 'UNKNOWN',
+      generated_at: snap.publisher?.generated_at ?? null, age_days: ageDays, stale: ageDays === null ? null : ageDays > 7, snapshot_at: snap.generated_at ?? null },
+  };
+}
+
+export function withGrowth(sb, history) {
+  const prev = [...history].reverse().find((h) => h.date < sb.date);
+  const d = (a, b) => (a === null || a === undefined || b === null || b === undefined ? null : a - b);
+  sb.growth = prev ? {
+    since: prev.date,
+    source_index_business: d(sb.silks.source_index_business, prev.silks?.source_index_business),
+    source_index_trust: d(sb.silks.source_index_trust, prev.silks?.source_index_trust),
+    published_with_consent: d(sb.silks.published_with_consent, prev.silks?.published_with_consent),
+    m2_plus: d(sb.silks.m2_plus, prev.silks?.m2_plus),
+    topics_covered: d(sb.topics.covered, prev.topics?.covered),
+    fl_lessons: d(sb.failure_ledger?.lessons ?? null, prev.failure_ledger?.lessons ?? null),
+  } : null;
+  return sb;
+}
+
+const n = (v) => (v === null || v === undefined ? 'UNKNOWN' : String(v));
+const sign = (v) => (v === null || v === undefined ? 'UNKNOWN' : v > 0 ? `+${v}` : String(v));
+
+export function readmeBlock(sb, lang = 'vi') {
+  const g = sb.growth;
+  if (lang === 'en') {
+    return [
+      `**Scoreboard ${sb.date}** (generated by \`npm run scoreboard\` from source evidence; UNKNOWN = not measured):`,
+      '',
+      '| | Today | Since last run |',
+      '|---|---:|---:|',
+      `| Target | ${sb.target.en} | target, not reached |`,
+      `| Business Silks in source repos | ${n(sb.silks.source_index_business)} | ${g ? sign(g.source_index_business) : '—'} |`,
+      `| Trust Silks in source repos | ${n(sb.silks.source_index_trust)} | ${g ? sign(g.source_index_trust) : '—'} |`,
+      `| Published with consent, signed library | ${n(sb.silks.published_with_consent)} (signature ${sb.freshness.signature_state}) | ${g ? sign(g.published_with_consent) : '—'} |`,
+      `| Verified from evidence (M2+) | ${n(sb.silks.m2_plus)} | ${g ? sign(g.m2_plus) : '—'} |`,
+      `| Failure Ledger lessons (open-silk) | ${n(sb.failure_ledger?.lessons)} | ${g ? sign(g.fl_lessons) : '—'} |`,
+      `| Topic map covered | ${sb.topics.covered}/${sb.topics.slots} topic slots | ${g ? sign(g.topics_covered) : '—'} |`,
+      `| Golden search intents | ${sb.search.passed}/${sb.search.cases} | |`,
+      '',
+      'Declared and verified are different columns on purpose: a Silk is counted as verified only when the Platform maturity tool finds evidence (M2+).',
+    ].join('\n');
+  }
+  return [
+    `**Scoreboard ${sb.date}** (sinh bằng \`npm run scoreboard\` từ bằng chứng ở repo nguồn; UNKNOWN = chưa đo):`,
+    '',
+    '| | Hôm nay | So với lần đo trước |',
+    '|---|---:|---:|',
+    `| Mục tiêu | ${sb.target.vi} | mục tiêu, chưa đạt |`,
+    `| Business Silk ở các repo nghiệp vụ | ${n(sb.silks.source_index_business)} | ${g ? sign(g.source_index_business) : '—'} |`,
+    `| Trust Silk ở các repo | ${n(sb.silks.source_index_trust)} | ${g ? sign(g.source_index_trust) : '—'} |`,
+    `| Đã công bố kèm đồng ý, thư viện có ký | ${n(sb.silks.published_with_consent)} (chữ ký ${sb.freshness.signature_state}) | ${g ? sign(g.published_with_consent) : '—'} |`,
+    `| Đã kiểm chứng bằng bằng chứng (M2+) | ${n(sb.silks.m2_plus)} | ${g ? sign(g.m2_plus) : '—'} |`,
+    `| Bài học trong Failure Ledger (open-silk) | ${n(sb.failure_ledger?.lessons)} | ${g ? sign(g.fl_lessons) : '—'} |`,
+    `| Bản đồ chủ đề đã có nội dung | ${sb.topics.covered}/${sb.topics.slots} ô | ${g ? sign(g.topics_covered) : '—'} |`,
+    `| Câu tra vàng | ${sb.search.passed}/${sb.search.cases} | |`,
+    '',
+    'Số "có" và số "đã kiểm chứng" cố ý tách hai dòng: một Silk chỉ được tính là đã kiểm chứng khi công cụ trưởng thành của Platform thấy bằng chứng (M2 trở lên).',
+  ].join('\n');
+}
+
+export function scoreboardMarkdown(sb) {
+  const L = [`# Scoreboard Open BA — ${sb.date}`, '', '<!-- Tệp sinh bằng `npm run scoreboard`. Không sửa tay. -->', '', readmeBlock(sb, 'vi'), '', '## Mức trưởng thành theo repo (bizcity-platform `silk.mjs maturity`)', '',
+    '| Repo | Silk | Business | Trust | dưới M1 | M1 | M2 | M3 | M4 | M5 |', '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
+  for (const [r, m] of Object.entries(sb.silks.maturity_by_repo)) {
+    L.push(m ? `| ${r} | ${m.silks} | ${m.business} | ${m.trust} | ${m.levels['below M1']} | ${m.levels.M1} | ${m.levels.M2} | ${m.levels.M3} | ${m.levels.M4} | ${m.levels.M5} |` : `| ${r} | UNKNOWN | | | | | | | | |`);
+  }
+  const f = sb.failure_ledger;
+  L.push('', '## Failure Ledger (open-silk `kiem-loi-da-gap.mjs --tang-truong`)', '',
+    f ? `${f.lessons} mã bài học; đã sửa có test ${f.fixed_with_test}/${f.fixed}; verified ${f.verified ? `${f.verified.num}/${f.verified.den}` : 'UNKNOWN'} (commit ${String(f.commit).slice(0, 10)}).` : 'UNKNOWN — chưa chạy được công cụ của open-silk.',
+    '', '## Độ tươi', '',
+    `Nơi công bố ${n(sb.freshness.publisher)}, thế hệ ${n(sb.freshness.generation)}, chữ ký ${sb.freshness.signature_state}, ký lúc ${n(sb.freshness.generated_at)} (${n(sb.freshness.age_days)} ngày${sb.freshness.stale ? ', CŨ' : ''}).`,
+    '', '## Chỉ số chưa đo', '',
+    'BA-REUSE (biên nhận dùng lại xuyên repo đã kiểm), BA-REC (tái phát lỗi trên 1000 lượt), BA-CLOSE, BA-COST: UNKNOWN cho tới khi có biên nhận / lượt chạy thật. Mục tiêu 10.000 cửa hàng và 100.000 đơn/ngày là mục tiêu, chưa đo.');
+  return L.join('\n') + '\n';
+}
+
+if (isMain(import.meta.url)) {
+  const i = process.argv.indexOf('--sources');
+  const sb0 = measure({ sources: i > 0 ? process.argv[i + 1] : null });
+  const histFile = p('catalog/history.jsonl');
+  const history = existsSync(histFile) ? readFileSync(histFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const sb = withGrowth(sb0, history);
+  if (process.argv.includes('--write')) {
+    writeFileSync(p('catalog/scoreboard.json'), JSON.stringify(sb, null, 2) + '\n');
+    writeFileSync(p('catalog/SCOREBOARD.md'), scoreboardMarkdown(sb));
+    const keep = history.filter((h) => h.date !== sb.date);
+    const slim = { date: sb.date, topics: { covered: sb.topics.covered }, silks: { source_index_business: sb.silks.source_index_business, source_index_trust: sb.silks.source_index_trust, published_with_consent: sb.silks.published_with_consent, m2_plus: sb.silks.m2_plus }, failure_ledger: sb.failure_ledger ? { lessons: sb.failure_ledger.lessons } : null, search: { passed: sb.search.passed, cases: sb.search.cases } };
+    writeFileSync(histFile, [...keep, slim].sort((a, b) => a.date.localeCompare(b.date)).map((h) => JSON.stringify(h)).join('\n') + '\n');
+    for (const [f, lang] of [['README.md', 'vi'], ['README.en.md', 'en']]) if (existsSync(p(f))) writeFileSync(p(f), replaceBlock(readFileSync(p(f), 'utf8'), 'open-ba:scoreboard', readmeBlock(sb, lang)));
+    console.log(`đã ghi scoreboard ${sb.date}`);
+  } else console.log(JSON.stringify(sb, null, 2));
+}

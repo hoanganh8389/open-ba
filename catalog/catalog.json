@@ -1,0 +1,2694 @@
+{
+  "schema": "open_ba_catalog@1",
+  "note": "Bản đồ biên tập. Không cấp mã Silk; trạng thái chủ đề không phải chứng nhận nghiệp vụ.",
+  "totals": {
+    "domains": 20,
+    "topic_slots": 120,
+    "p0": 35,
+    "by_status": {
+      "backlog": 108,
+      "mapped": 8,
+      "draft-playbook": 4,
+      "reviewed": 0
+    }
+  },
+  "domains": [
+    {
+      "code": "gl",
+      "vi": "Sổ cái và khoá sổ",
+      "en": "General ledger and close",
+      "topics": [
+        "gl.coa",
+        "gl.journal",
+        "gl.adjust",
+        "gl.close",
+        "gl.fx",
+        "gl.report"
+      ]
+    },
+    {
+      "code": "debt",
+      "vi": "Công nợ",
+      "en": "Receivables and payables",
+      "topics": [
+        "debt.ar",
+        "debt.ap",
+        "debt.reconcile",
+        "debt.aging",
+        "debt.credit",
+        "debt.collection"
+      ]
+    },
+    {
+      "code": "cash",
+      "vi": "Quỹ và ngân hàng",
+      "en": "Cash and treasury",
+      "topics": [
+        "cash.receipt-payment",
+        "cash.bank-reconcile",
+        "cash.forecast",
+        "cash.payment-batch",
+        "cash.pos-settlement",
+        "cash.petty"
+      ]
+    },
+    {
+      "code": "tax",
+      "vi": "Hoá đơn và thuế",
+      "en": "Invoices and tax",
+      "topics": [
+        "tax.einvoice",
+        "tax.vat",
+        "tax.cit",
+        "tax.pit",
+        "tax.invoice-adjust",
+        "tax.country-pack"
+      ]
+    },
+    {
+      "code": "p2p",
+      "vi": "Mua hàng",
+      "en": "Procure to pay",
+      "topics": [
+        "p2p.requisition",
+        "p2p.po",
+        "p2p.receipt",
+        "p2p.three-way-match",
+        "p2p.landed-cost",
+        "p2p.supplier-price"
+      ]
+    },
+    {
+      "code": "inv",
+      "vi": "Kho và giá vốn",
+      "en": "Inventory and costing",
+      "topics": [
+        "inv.receipt-issue",
+        "inv.fifo",
+        "inv.fefo",
+        "inv.transfer",
+        "inv.count",
+        "inv.lot-serial"
+      ]
+    },
+    {
+      "code": "md",
+      "vi": "Dữ liệu gốc",
+      "en": "Master data",
+      "topics": [
+        "md.item-identity",
+        "md.combo",
+        "md.partner",
+        "md.uom",
+        "md.price",
+        "md.reclassify"
+      ]
+    },
+    {
+      "code": "pos",
+      "vi": "Bán lẻ tại cửa hàng",
+      "en": "Retail point of sale",
+      "topics": [
+        "pos.line-money",
+        "pos.shift",
+        "pos.store-day",
+        "pos.return-refund",
+        "pos.promotion",
+        "pos.sales-audit"
+      ]
+    },
+    {
+      "code": "omni",
+      "vi": "Bán hàng đa kênh",
+      "en": "Omnichannel",
+      "topics": [
+        "omni.order-to-ledger",
+        "omni.marketplace",
+        "omni.cod",
+        "omni.channel-stock",
+        "omni.delivery-return",
+        "omni.online-payment"
+      ]
+    },
+    {
+      "code": "multi",
+      "vi": "Đa đơn vị và nội bộ",
+      "en": "Multi-unit and intercompany",
+      "topics": [
+        "multi.org-tree",
+        "multi.internal",
+        "multi.intercompany",
+        "multi.consolidation",
+        "multi.scope",
+        "multi.daily-close"
+      ]
+    },
+    {
+      "code": "ctl",
+      "vi": "Kiểm soát và kiểm toán",
+      "en": "Control and audit",
+      "topics": [
+        "ctl.approval",
+        "ctl.authz",
+        "ctl.trace",
+        "ctl.investigation",
+        "ctl.reconciliation",
+        "ctl.audit-log"
+      ]
+    },
+    {
+      "code": "fpa",
+      "vi": "Kế hoạch tài chính và quản trị",
+      "en": "FP&A and BI",
+      "topics": [
+        "fpa.budget",
+        "fpa.cost-center",
+        "fpa.margin",
+        "fpa.kpi",
+        "fpa.forecast",
+        "fpa.management-report"
+      ]
+    },
+    {
+      "code": "crm",
+      "vi": "Khách hàng (CRM)",
+      "en": "Customer relationship",
+      "topics": [
+        "crm.identity",
+        "crm.history",
+        "crm.sla",
+        "crm.b2b",
+        "crm.loyalty",
+        "crm.campaign"
+      ]
+    },
+    {
+      "code": "hr",
+      "vi": "Nhân sự và lương",
+      "en": "People and payroll",
+      "topics": [
+        "hr.employee",
+        "hr.timesheet",
+        "hr.payroll",
+        "hr.insurance",
+        "hr.commission",
+        "hr.advance"
+      ]
+    },
+    {
+      "code": "fa",
+      "vi": "Tài sản và chi phí trả trước",
+      "en": "Assets and prepaid",
+      "topics": [
+        "fa.register",
+        "fa.depreciation",
+        "fa.disposal",
+        "fa.prepaid",
+        "fa.lease",
+        "fa.tools"
+      ]
+    },
+    {
+      "code": "scm",
+      "vi": "Chuỗi cung ứng",
+      "en": "Supply chain",
+      "topics": [
+        "scm.replenishment",
+        "scm.demand",
+        "scm.vendor",
+        "scm.logistics",
+        "scm.warehouse-ops",
+        "scm.quality"
+      ]
+    },
+    {
+      "code": "mfg",
+      "vi": "Sản xuất",
+      "en": "Manufacturing",
+      "topics": [
+        "mfg.bom",
+        "mfg.work-order",
+        "mfg.costing",
+        "mfg.wip",
+        "mfg.byproduct",
+        "mfg.central-kitchen"
+      ]
+    },
+    {
+      "code": "proj",
+      "vi": "Dự án và dịch vụ",
+      "en": "Projects and services",
+      "topics": [
+        "proj.contract",
+        "proj.milestone",
+        "proj.time-expense",
+        "proj.revenue",
+        "proj.service",
+        "proj.subscription"
+      ]
+    },
+    {
+      "code": "gov",
+      "vi": "Quản trị doanh nghiệp",
+      "en": "Governance",
+      "topics": [
+        "gov.posting-policy",
+        "gov.authority",
+        "gov.risk",
+        "gov.retention",
+        "gov.privacy",
+        "gov.period-governance"
+      ]
+    },
+    {
+      "code": "impl",
+      "vi": "Triển khai",
+      "en": "Implementation",
+      "topics": [
+        "impl.opening-balance",
+        "impl.migration",
+        "impl.cutover",
+        "impl.uat",
+        "impl.training",
+        "impl.support"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "code": "gl.coa",
+      "domain": "gl",
+      "vi": "Hệ thống tài khoản và chế độ kế toán",
+      "en": "Chart of accounts and accounting regime",
+      "keywords": [
+        "he thong tai khoan",
+        "che do ke toan",
+        "chart of accounts",
+        "tt200",
+        "tt133",
+        "tt99"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gl.journal",
+      "domain": "gl",
+      "vi": "Bút toán, chứng từ gốc và truy vết",
+      "en": "Journal entries, source documents and traceability",
+      "keywords": [
+        "but toan",
+        "chung tu",
+        "truy vet but toan",
+        "posting",
+        "journal",
+        "traceability",
+        "so cai"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
+          "published": true,
+          "title": "Hạch toán một cửa và truy vết chứng từ",
+          "verification": "reported",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/accounting.posting-traceability.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "gl.adjust",
+      "domain": "gl",
+      "vi": "Điều chỉnh chứng từ đã ghi sổ, bút toán đảo",
+      "en": "Adjusting posted documents, reversals",
+      "keywords": [
+        "dieu chinh chung tu",
+        "but toan dao",
+        "huy chung tu",
+        "reversal",
+        "adjustment",
+        "posted document"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:accounting.document-adjustment",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gl.close",
+      "domain": "gl",
+      "vi": "Khoá sổ kỳ và kết chuyển",
+      "en": "Period close and closing entries",
+      "keywords": [
+        "khoa so",
+        "ket chuyen",
+        "dong ky",
+        "period close",
+        "closing entries"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gl.fx",
+      "domain": "gl",
+      "vi": "Ngoại tệ và chênh lệch tỷ giá",
+      "en": "Foreign currency and exchange differences",
+      "keywords": [
+        "ngoai te",
+        "ty gia",
+        "chenh lech ty gia",
+        "foreign currency",
+        "exchange rate"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gl.report",
+      "domain": "gl",
+      "vi": "Báo cáo tài chính",
+      "en": "Financial statements",
+      "keywords": [
+        "bao cao tai chinh",
+        "bang can doi",
+        "ket qua kinh doanh",
+        "financial statements",
+        "balance sheet",
+        "income statement"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "debt.ar",
+      "domain": "debt",
+      "vi": "Công nợ phải thu khách hàng",
+      "en": "Accounts receivable",
+      "keywords": [
+        "cong no phai thu",
+        "phai thu khach hang",
+        "accounts receivable",
+        "receivable"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "debt.ap",
+      "domain": "debt",
+      "vi": "Công nợ phải trả nhà cung cấp",
+      "en": "Accounts payable",
+      "keywords": [
+        "cong no phai tra",
+        "phai tra nha cung cap",
+        "accounts payable",
+        "payable"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "debt.reconcile",
+      "domain": "debt",
+      "vi": "Đối trừ, đối chiếu và khớp công nợ",
+      "en": "Debt netting, confirmation and reconciliation",
+      "keywords": [
+        "doi chieu cong no",
+        "doi tru cong no",
+        "khop cong no",
+        "bien ban doi chieu",
+        "debt reconciliation",
+        "netting"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
+          "published": true,
+          "title": "Đối trừ, đối chiếu và khớp công nợ",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/accounting.debt-reconciliation.silk.md"
+        }
+      ],
+      "playbook": "playbooks/debt.reconcile.md",
+      "review": null,
+      "status": "draft-playbook"
+    },
+    {
+      "code": "debt.aging",
+      "domain": "debt",
+      "vi": "Tuổi nợ và dự phòng nợ khó đòi",
+      "en": "Aging and doubtful debt provision",
+      "keywords": [
+        "tuoi no",
+        "no qua han",
+        "du phong no kho doi",
+        "aging",
+        "doubtful debt"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "debt.credit",
+      "domain": "debt",
+      "vi": "Hạn mức tín dụng khách hàng",
+      "en": "Customer credit limits",
+      "keywords": [
+        "han muc tin dung",
+        "han muc cong no",
+        "credit limit"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "debt.collection",
+      "domain": "debt",
+      "vi": "Thu nợ và nhắc nợ",
+      "en": "Collections and dunning",
+      "keywords": [
+        "thu no",
+        "nhac no",
+        "collection",
+        "dunning"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "cash.receipt-payment",
+      "domain": "cash",
+      "vi": "Phiếu thu, phiếu chi tiền mặt",
+      "en": "Cash receipts and payments",
+      "keywords": [
+        "phieu thu",
+        "phieu chi",
+        "tien mat",
+        "quy tien mat",
+        "cash receipt",
+        "cash payment"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "cash.bank-reconcile",
+      "domain": "cash",
+      "vi": "Đối chiếu sao kê ngân hàng",
+      "en": "Bank statement reconciliation",
+      "keywords": [
+        "doi chieu sao ke",
+        "sao ke ngan hang",
+        "bank reconciliation",
+        "bank statement"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "cash.forecast",
+      "domain": "cash",
+      "vi": "Dự báo dòng tiền",
+      "en": "Cash flow forecast",
+      "keywords": [
+        "du bao dong tien",
+        "dong tien",
+        "cash forecast",
+        "cash flow"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "cash.payment-batch",
+      "domain": "cash",
+      "vi": "Thanh toán theo lô và duyệt chi",
+      "en": "Payment batches and approval",
+      "keywords": [
+        "thanh toan theo lo",
+        "duyet chi",
+        "payment batch",
+        "payment approval"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "cash.pos-settlement",
+      "domain": "cash",
+      "vi": "Đối soát thanh toán thẻ, ví, QR",
+      "en": "Card, wallet and QR settlement",
+      "keywords": [
+        "doi soat the",
+        "doi soat vi",
+        "qr",
+        "settlement",
+        "card settlement",
+        "payment gateway"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "cash.petty",
+      "domain": "cash",
+      "vi": "Quỹ tạm ứng và quỹ nhỏ",
+      "en": "Petty cash and advances",
+      "keywords": [
+        "quy tam ung",
+        "tam ung",
+        "petty cash",
+        "advance"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "tax.einvoice",
+      "domain": "tax",
+      "vi": "Hoá đơn điện tử",
+      "en": "E-invoices",
+      "keywords": [
+        "hoa don dien tu",
+        "xuat hoa don",
+        "e-invoice",
+        "einvoice"
+      ],
+      "p0": true,
+      "policy_sensitive": true,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:sales.no-invoice-lines",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "tax.vat",
+      "domain": "tax",
+      "vi": "Thuế GTGT đầu vào, đầu ra",
+      "en": "VAT input and output",
+      "keywords": [
+        "thue gtgt",
+        "vat",
+        "thue suat",
+        "thue dau vao",
+        "thue dau ra"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "tax.cit",
+      "domain": "tax",
+      "vi": "Thuế thu nhập doanh nghiệp",
+      "en": "Corporate income tax",
+      "keywords": [
+        "thue tndn",
+        "thue thu nhap doanh nghiep",
+        "corporate income tax",
+        "cit"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "tax.pit",
+      "domain": "tax",
+      "vi": "Thuế TNCN khấu trừ",
+      "en": "Personal income tax withholding",
+      "keywords": [
+        "thue tncn",
+        "khau tru thue",
+        "personal income tax",
+        "withholding"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "tax.invoice-adjust",
+      "domain": "tax",
+      "vi": "Điều chỉnh, thay thế hoá đơn",
+      "en": "Invoice adjustment and replacement",
+      "keywords": [
+        "dieu chinh hoa don",
+        "thay the hoa don",
+        "huy hoa don",
+        "invoice adjustment"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:sales.pos-einvoice-hold-adjustment",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "tax.country-pack",
+      "domain": "tax",
+      "vi": "Gói chính sách thuế theo nước và hiệu lực",
+      "en": "Tax country packs and effective periods",
+      "keywords": [
+        "chinh sach thue",
+        "hieu luc",
+        "country pack",
+        "tax policy",
+        "effective period"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "p2p.requisition",
+      "domain": "p2p",
+      "vi": "Đề nghị mua hàng",
+      "en": "Purchase requisition",
+      "keywords": [
+        "de nghi mua hang",
+        "yeu cau mua",
+        "purchase requisition"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "p2p.po",
+      "domain": "p2p",
+      "vi": "Đơn mua hàng",
+      "en": "Purchase orders",
+      "keywords": [
+        "don mua hang",
+        "don dat hang ncc",
+        "purchase order",
+        "po"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:purchasing.purchase-policy",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "p2p.receipt",
+      "domain": "p2p",
+      "vi": "Nhận hàng, nhận thiếu, trả lại nhà cung cấp",
+      "en": "Goods receipt, short receipt and supplier return",
+      "keywords": [
+        "nhan hang",
+        "nhap kho mua",
+        "nhan thieu",
+        "tra lai nha cung cap",
+        "goods receipt",
+        "short receipt",
+        "supplier return"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.short-receipt-return",
+          "published": true,
+          "title": "Nhận thiếu và chuyển trả",
+          "verification": "reported",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.short-receipt-return.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "p2p.three-way-match",
+      "domain": "p2p",
+      "vi": "Khớp ba chiều đơn mua, nhận hàng, hoá đơn",
+      "en": "Three-way match",
+      "keywords": [
+        "khop ba chieu",
+        "three way match",
+        "po receipt invoice"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "p2p.landed-cost",
+      "domain": "p2p",
+      "vi": "Chi phí mua hàng và phân bổ vào giá nhập",
+      "en": "Landed cost allocation",
+      "keywords": [
+        "chi phi mua hang",
+        "phan bo chi phi mua",
+        "landed cost"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "p2p.supplier-price",
+      "domain": "p2p",
+      "vi": "Bảng giá và chiết khấu nhà cung cấp",
+      "en": "Supplier price lists and rebates",
+      "keywords": [
+        "gia nha cung cap",
+        "chiet khau thuong mai",
+        "supplier price",
+        "rebate"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "inv.receipt-issue",
+      "domain": "inv",
+      "vi": "Nhập, xuất kho",
+      "en": "Stock receipts and issues",
+      "keywords": [
+        "nhap kho",
+        "xuat kho",
+        "phieu nhap",
+        "phieu xuat",
+        "stock receipt",
+        "stock issue"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "inv.fifo",
+      "domain": "inv",
+      "vi": "FIFO: xuất theo lô nhập trước, giá vốn FIFO",
+      "en": "FIFO picking and costing",
+      "keywords": [
+        "fifo",
+        "nhap truoc xuat truoc",
+        "gia von fifo",
+        "fifo costing"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
+          "published": true,
+          "title": "Giá vốn FIFO",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fifo-costing.silk.md"
+        },
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
+          "published": true,
+          "title": "Chọn lô nhập trước (FIFO)",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fifo-picking.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "inv.fefo",
+      "domain": "inv",
+      "vi": "FEFO: xuất theo hạn dùng",
+      "en": "FEFO: first expired, first out",
+      "keywords": [
+        "fefo",
+        "han dung",
+        "han su dung",
+        "het han truoc xuat truoc",
+        "expiry",
+        "first expired first out"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.fefo-picking",
+          "published": true,
+          "title": "Chọn lô hết hạn trước (FEFO)",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fefo-picking.silk.md"
+        }
+      ],
+      "playbook": "playbooks/inv.fefo.md",
+      "review": null,
+      "status": "draft-playbook"
+    },
+    {
+      "code": "inv.transfer",
+      "domain": "inv",
+      "vi": "Điều chuyển kho, yêu cầu điều chuyển",
+      "en": "Stock transfer and transfer requests",
+      "keywords": [
+        "dieu chuyen kho",
+        "dieu chuyen hang",
+        "chuyen kho",
+        "yeu cau dieu chuyen",
+        "stock transfer",
+        "transfer request"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "published": true,
+          "title": "Chuyển kho (KHO01)",
+          "verification": "reported",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.stock-transfer.silk.md"
+        },
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
+          "published": true,
+          "title": "Đề nghị điều chuyển hàng hoá (KHO04)",
+          "verification": "reported",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.transfer-request.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "inv.count",
+      "domain": "inv",
+      "vi": "Kiểm kê và xử lý chênh lệch",
+      "en": "Stock count and variance",
+      "keywords": [
+        "kiem ke",
+        "chenh lech kiem ke",
+        "stock count",
+        "stocktake",
+        "variance"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "inv.lot-serial",
+      "domain": "inv",
+      "vi": "Lô, serial, IMEI",
+      "en": "Lots, serials and IMEI",
+      "keywords": [
+        "lo hang",
+        "so lo",
+        "serial",
+        "imei",
+        "dinh danh tung chiec",
+        "lot"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "md.item-identity",
+      "domain": "md",
+      "vi": "Định danh mặt hàng, mã có phiên bản",
+      "en": "Item identity and versioned codes",
+      "keywords": [
+        "ma hang",
+        "dinh danh mat hang",
+        "sku",
+        "doi ma hang",
+        "item identity",
+        "item master"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
+          "published": true,
+          "title": "Định danh mặt hàng",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/catalog.item-identity.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "md.combo",
+      "domain": "md",
+      "vi": "Combo, bộ sản phẩm",
+      "en": "Combos and bundles",
+      "keywords": [
+        "combo",
+        "bo san pham",
+        "bundle",
+        "kit"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
+          "published": true,
+          "title": "Định danh combo và quà tặng",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/catalog.combo-identity.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "md.partner",
+      "domain": "md",
+      "vi": "Khách hàng, nhà cung cấp, đối tượng công nợ",
+      "en": "Customers, suppliers and counterparties",
+      "keywords": [
+        "khach hang",
+        "nha cung cap",
+        "doi tuong cong no",
+        "partner",
+        "counterparty"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "md.uom",
+      "domain": "md",
+      "vi": "Đơn vị tính và quy đổi",
+      "en": "Units of measure and conversion",
+      "keywords": [
+        "don vi tinh",
+        "quy doi don vi",
+        "dvt",
+        "unit of measure",
+        "uom"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "md.price",
+      "domain": "md",
+      "vi": "Bảng giá, giá bán cố định theo tỷ lệ lãi",
+      "en": "Price lists and fixed selling prices",
+      "keywords": [
+        "bang gia",
+        "gia ban",
+        "gia ban co dinh",
+        "ty le lai",
+        "price list",
+        "selling price"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
+          "published": true,
+          "title": "Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/pricing.fixed-selling-price.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "md.reclassify",
+      "domain": "md",
+      "vi": "Phân loại lại, đổi bản chất danh mục",
+      "en": "Reclassification of master data",
+      "keywords": [
+        "phan loai lai",
+        "doi ban chat",
+        "156 sang 152",
+        "reclassification"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "pos.line-money",
+      "domain": "pos",
+      "vi": "Tiền trên dòng bán: giá, chiết khấu, thuế, làm tròn",
+      "en": "Sales line money: price, discount, tax, rounding",
+      "keywords": [
+        "tien dong ban",
+        "thanh tien",
+        "chiet khau dong",
+        "lam tron",
+        "line money",
+        "rounding"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:sales.pos-line-money",
+          "published": true,
+          "title": "Tiền một dòng bán tại quầy và tiền hoàn",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/sales.pos-line-money.silk.md"
+        },
+        {
+          "ref": "hoanganh8389/open-kiot:retail.line-money",
+          "published": true,
+          "title": "Tiền dòng bán lẻ và hoàn tiền luỹ kế",
+          "verification": "none",
+          "url": "https://github.com/hoanganh8389/open-kiot/blob/a4fa8c7927bcfb70274addc9accf22639d05f5cf/docs/silk/retail.line-money.silk.md"
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "mapped"
+    },
+    {
+      "code": "pos.shift",
+      "domain": "pos",
+      "vi": "Ca bán hàng, giao ca, tiền đầu ca",
+      "en": "Shifts, handover and opening float",
+      "keywords": [
+        "ca ban hang",
+        "giao ca",
+        "ket ca",
+        "tien dau ca",
+        "shift",
+        "cash drawer"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "pos.store-day",
+      "domain": "pos",
+      "vi": "Ngày bán hàng của cửa hàng (Store-Day) và chốt ngày",
+      "en": "Store-Day and daily store close",
+      "keywords": [
+        "store day",
+        "ngay ban hang",
+        "chot ngay",
+        "chot so cua hang",
+        "thieu du lieu ca",
+        "daily close"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": "playbooks/pos.store-day.md",
+      "review": null,
+      "status": "draft-playbook"
+    },
+    {
+      "code": "pos.return-refund",
+      "domain": "pos",
+      "vi": "Trả hàng, hoàn tiền",
+      "en": "Returns and refunds",
+      "keywords": [
+        "tra hang",
+        "hoan tien",
+        "doi tra",
+        "return",
+        "refund"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "pos.promotion",
+      "domain": "pos",
+      "vi": "Khuyến mãi, voucher, tích điểm tại quầy",
+      "en": "Promotions, vouchers and points at the till",
+      "keywords": [
+        "khuyen mai",
+        "voucher",
+        "tich diem",
+        "promotion",
+        "coupon"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "pos.sales-audit",
+      "domain": "pos",
+      "vi": "Kiểm toán doanh thu bán lẻ (Retail Sales Audit)",
+      "en": "Retail Sales Audit",
+      "keywords": [
+        "retail sales audit",
+        "kiem toan doanh thu",
+        "doi soat doanh thu cua hang",
+        "sales audit"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "omni.order-to-ledger",
+      "domain": "omni",
+      "vi": "Từ đơn hàng đến sổ cái",
+      "en": "Order to ledger",
+      "keywords": [
+        "don hang den so cai",
+        "order to ledger",
+        "ghi so don hang"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:sales.manual-sale-doc",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "omni.marketplace",
+      "domain": "omni",
+      "vi": "Đơn sàn TMĐT và phí sàn",
+      "en": "Marketplace orders and fees",
+      "keywords": [
+        "san tmdt",
+        "shopee",
+        "lazada",
+        "tiktok shop",
+        "phi san",
+        "marketplace"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "omni.cod",
+      "domain": "omni",
+      "vi": "Đối soát COD với đơn vị vận chuyển",
+      "en": "COD settlement with carriers",
+      "keywords": [
+        "cod",
+        "doi soat cod",
+        "van chuyen",
+        "carrier settlement"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "omni.channel-stock",
+      "domain": "omni",
+      "vi": "Tồn kho theo kênh và giữ hàng",
+      "en": "Channel inventory and reservations",
+      "keywords": [
+        "ton kho theo kenh",
+        "giu hang",
+        "channel inventory",
+        "reservation"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "omni.delivery-return",
+      "domain": "omni",
+      "vi": "Giao hàng, hoàn hàng, thất lạc",
+      "en": "Delivery, returns to sender and loss",
+      "keywords": [
+        "giao hang",
+        "hoan hang",
+        "that lac",
+        "delivery",
+        "return to sender"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "omni.online-payment",
+      "domain": "omni",
+      "vi": "Thanh toán trực tuyến và đối soát cổng",
+      "en": "Online payments and gateway reconciliation",
+      "keywords": [
+        "thanh toan truc tuyen",
+        "cong thanh toan",
+        "online payment",
+        "gateway"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "multi.org-tree",
+      "domain": "multi",
+      "vi": "Cây tổ chức: công ty, chi nhánh, cửa hàng, kho",
+      "en": "Organization tree: company, branch, store, warehouse",
+      "keywords": [
+        "cay to chuc",
+        "chi nhanh",
+        "cua hang",
+        "don vi phu thuoc",
+        "org tree",
+        "branch"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "multi.internal",
+      "domain": "multi",
+      "vi": "Giao dịch nội bộ (136/336)",
+      "en": "Internal transactions (136/336)",
+      "keywords": [
+        "noi bo",
+        "136",
+        "336",
+        "phai thu noi bo",
+        "phai tra noi bo",
+        "internal transaction"
+      ],
+      "p0": true,
+      "policy_sensitive": true,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-ketoan:cash.internal-transfer",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": "playbooks/multi.internal.md",
+      "review": null,
+      "status": "draft-playbook"
+    },
+    {
+      "code": "multi.intercompany",
+      "domain": "multi",
+      "vi": "Giao dịch giữa các công ty trong nhóm",
+      "en": "Intercompany transactions",
+      "keywords": [
+        "lien cong ty",
+        "cong ty trong nhom",
+        "intercompany"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "multi.consolidation",
+      "domain": "multi",
+      "vi": "Hợp nhất và loại trừ nội bộ",
+      "en": "Consolidation and eliminations",
+      "keywords": [
+        "hop nhat",
+        "loai tru noi bo",
+        "consolidation",
+        "elimination"
+      ],
+      "p0": true,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "multi.scope",
+      "domain": "multi",
+      "vi": "Phạm vi hạch toán, tách biệt đơn vị dữ liệu",
+      "en": "Accounting scope versus tenant isolation",
+      "keywords": [
+        "pham vi hach toan",
+        "tach biet don vi",
+        "tenant",
+        "accounting scope"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-silk:trust.tenant-isolation",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "multi.daily-close",
+      "domain": "multi",
+      "vi": "Business Accountability Daily Close: chốt trách nhiệm theo ngày",
+      "en": "Business Accountability Daily Close",
+      "keywords": [
+        "business accountability",
+        "chot trach nhiem",
+        "daily close",
+        "chot ngay theo don vi"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "ctl.approval",
+      "domain": "ctl",
+      "vi": "Phê duyệt nhiều cấp",
+      "en": "Multi-level approval",
+      "keywords": [
+        "phe duyet",
+        "duyet nhieu cap",
+        "approval workflow"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "ctl.authz",
+      "domain": "ctl",
+      "vi": "Phân quyền, tách nhiệm",
+      "en": "Permissions and segregation of duties",
+      "keywords": [
+        "phan quyen",
+        "tach nhiem",
+        "segregation of duties",
+        "permission"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:trust.action-authorization",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-cake:trust.action-authorization",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-silk:trust.authorization",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "ctl.trace",
+      "domain": "ctl",
+      "vi": "Truy vết từ báo cáo về chứng từ",
+      "en": "Drill-down from report to document",
+      "keywords": [
+        "truy vet",
+        "drill down",
+        "tu bao cao ve chung tu",
+        "trace"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "ctl.investigation",
+      "domain": "ctl",
+      "vi": "Điều tra sai lệch số liệu",
+      "en": "Investigating data discrepancies",
+      "keywords": [
+        "dieu tra sai lech",
+        "lech so",
+        "investigation",
+        "discrepancy"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-silk:trust.failure-learning",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "ctl.reconciliation",
+      "domain": "ctl",
+      "vi": "Đối soát giữa các hệ thống",
+      "en": "Cross-system reconciliation",
+      "keywords": [
+        "doi soat he thong",
+        "reconciliation",
+        "khop so lieu giua he thong"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "ctl.audit-log",
+      "domain": "ctl",
+      "vi": "Nhật ký thay đổi và bằng chứng",
+      "en": "Audit log and evidence",
+      "keywords": [
+        "nhat ky thay doi",
+        "audit log",
+        "bang chung",
+        "evidence"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-silk:trust.evidence-integrity",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fpa.budget",
+      "domain": "fpa",
+      "vi": "Ngân sách",
+      "en": "Budgeting",
+      "keywords": [
+        "ngan sach",
+        "lap ngan sach",
+        "budget"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fpa.cost-center",
+      "domain": "fpa",
+      "vi": "Trung tâm chi phí, phân bổ chi phí",
+      "en": "Cost centers and allocation",
+      "keywords": [
+        "trung tam chi phi",
+        "phan bo chi phi",
+        "cost center",
+        "allocation"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:accounting.shared-cost-allocation",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fpa.margin",
+      "domain": "fpa",
+      "vi": "Lãi gộp theo mặt hàng, cửa hàng, kênh",
+      "en": "Gross margin by item, store and channel",
+      "keywords": [
+        "lai gop",
+        "bien loi nhuan",
+        "gross margin",
+        "margin"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fpa.kpi",
+      "domain": "fpa",
+      "vi": "Chỉ số vận hành cửa hàng",
+      "en": "Store operating KPIs",
+      "keywords": [
+        "chi so cua hang",
+        "kpi",
+        "doanh thu tren m2",
+        "store kpi"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fpa.forecast",
+      "domain": "fpa",
+      "vi": "Dự báo doanh thu",
+      "en": "Revenue forecast",
+      "keywords": [
+        "du bao doanh thu",
+        "revenue forecast"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fpa.management-report",
+      "domain": "fpa",
+      "vi": "Báo cáo quản trị",
+      "en": "Management reporting",
+      "keywords": [
+        "bao cao quan tri",
+        "management report",
+        "dashboard"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "crm.identity",
+      "domain": "crm",
+      "vi": "Định danh khách hàng, gộp khách trùng",
+      "en": "Customer identity and duplicate merge",
+      "keywords": [
+        "dinh danh khach hang",
+        "trung khach hang",
+        "gop khach hang",
+        "contact identity",
+        "duplicate customer"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "crm.history",
+      "domain": "crm",
+      "vi": "Lịch sử giao dịch và chăm sóc",
+      "en": "Customer history and care",
+      "keywords": [
+        "lich su khach hang",
+        "cham soc khach hang",
+        "customer history"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "crm.sla",
+      "domain": "crm",
+      "vi": "Cam kết phục vụ (SLA) và ticket",
+      "en": "SLA and tickets",
+      "keywords": [
+        "sla",
+        "ticket",
+        "cam ket phuc vu",
+        "service level"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "crm.b2b",
+      "domain": "crm",
+      "vi": "Khách hàng doanh nghiệp, hợp đồng khung",
+      "en": "B2B accounts and framework contracts",
+      "keywords": [
+        "khach hang doanh nghiep",
+        "b2b",
+        "hop dong khung"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "crm.loyalty",
+      "domain": "crm",
+      "vi": "Thành viên, hạng, điểm thưởng",
+      "en": "Membership, tiers and loyalty points",
+      "keywords": [
+        "thanh vien",
+        "hang thanh vien",
+        "diem thuong",
+        "loyalty"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:loyalty.sale-doc-points",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "crm.campaign",
+      "domain": "crm",
+      "vi": "Chiến dịch và đồng ý nhận tin",
+      "en": "Campaigns and consent",
+      "keywords": [
+        "chien dich",
+        "dong y nhan tin",
+        "campaign",
+        "consent"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "hr.employee",
+      "domain": "hr",
+      "vi": "Hồ sơ nhân viên",
+      "en": "Employee records",
+      "keywords": [
+        "ho so nhan vien",
+        "employee",
+        "nhan su"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "hr.timesheet",
+      "domain": "hr",
+      "vi": "Chấm công, ca làm",
+      "en": "Timesheets and shifts",
+      "keywords": [
+        "cham cong",
+        "ca lam",
+        "timesheet"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "hr.payroll",
+      "domain": "hr",
+      "vi": "Tính lương",
+      "en": "Payroll",
+      "keywords": [
+        "tinh luong",
+        "bang luong",
+        "payroll"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:hr.payroll",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "hr.insurance",
+      "domain": "hr",
+      "vi": "Bảo hiểm bắt buộc",
+      "en": "Statutory insurance",
+      "keywords": [
+        "bao hiem xa hoi",
+        "bhxh",
+        "bhyt",
+        "bhtn",
+        "statutory insurance"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "hr.commission",
+      "domain": "hr",
+      "vi": "Hoa hồng bán hàng",
+      "en": "Sales commission",
+      "keywords": [
+        "hoa hong",
+        "thuong doanh so",
+        "commission"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "hr.advance",
+      "domain": "hr",
+      "vi": "Tạm ứng nhân viên",
+      "en": "Employee advances",
+      "keywords": [
+        "tam ung nhan vien",
+        "employee advance"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fa.register",
+      "domain": "fa",
+      "vi": "Sổ tài sản cố định",
+      "en": "Fixed asset register",
+      "keywords": [
+        "tai san co dinh",
+        "so tai san",
+        "fixed asset"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fa.depreciation",
+      "domain": "fa",
+      "vi": "Khấu hao",
+      "en": "Depreciation",
+      "keywords": [
+        "khau hao",
+        "depreciation"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fa.disposal",
+      "domain": "fa",
+      "vi": "Thanh lý, nhượng bán tài sản",
+      "en": "Asset disposal",
+      "keywords": [
+        "thanh ly tai san",
+        "nhuong ban",
+        "disposal"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fa.prepaid",
+      "domain": "fa",
+      "vi": "Chi phí chờ phân bổ",
+      "en": "Prepaid expense allocation",
+      "keywords": [
+        "chi phi cho phan bo",
+        "chi phi tra truoc",
+        "prepaid",
+        "phan bo chi phi"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fa.lease",
+      "domain": "fa",
+      "vi": "Thuê mặt bằng, hợp đồng thuê",
+      "en": "Leases",
+      "keywords": [
+        "thue mat bang",
+        "hop dong thue",
+        "thue nha",
+        "lease"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "fa.tools",
+      "domain": "fa",
+      "vi": "Công cụ dụng cụ, cấp phát và thu hồi",
+      "en": "Tools and equipment issue and return",
+      "keywords": [
+        "cong cu dung cu",
+        "ccdc",
+        "cap phat",
+        "thu hoi",
+        "tools"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "scm.replenishment",
+      "domain": "scm",
+      "vi": "Bổ sung hàng cho cửa hàng",
+      "en": "Store replenishment",
+      "keywords": [
+        "bo sung hang",
+        "dat hang tu dong",
+        "replenishment",
+        "min max"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.replenishment-transfer",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "scm.demand",
+      "domain": "scm",
+      "vi": "Dự báo nhu cầu",
+      "en": "Demand planning",
+      "keywords": [
+        "du bao nhu cau",
+        "demand planning"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "scm.vendor",
+      "domain": "scm",
+      "vi": "Đánh giá nhà cung cấp",
+      "en": "Vendor management",
+      "keywords": [
+        "danh gia nha cung cap",
+        "vendor management"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "scm.logistics",
+      "domain": "scm",
+      "vi": "Vận tải nội bộ",
+      "en": "Internal logistics",
+      "keywords": [
+        "van tai noi bo",
+        "logistics",
+        "xe giao hang"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "scm.warehouse-ops",
+      "domain": "scm",
+      "vi": "Vận hành kho: vị trí, lấy hàng, đóng gói",
+      "en": "Warehouse operations: bins, picking, packing",
+      "keywords": [
+        "vi tri kho",
+        "lay hang",
+        "dong goi",
+        "bin",
+        "picking",
+        "packing"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "scm.quality",
+      "domain": "scm",
+      "vi": "Kiểm tra chất lượng hàng nhập",
+      "en": "Incoming quality control",
+      "keywords": [
+        "kiem tra chat luong",
+        "qc",
+        "quality control"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "mfg.bom",
+      "domain": "mfg",
+      "vi": "Định mức nguyên vật liệu (BOM)",
+      "en": "Bill of materials",
+      "keywords": [
+        "dinh muc",
+        "bom",
+        "bill of materials"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "mfg.work-order",
+      "domain": "mfg",
+      "vi": "Lệnh sản xuất",
+      "en": "Work orders",
+      "keywords": [
+        "lenh san xuat",
+        "work order",
+        "production order"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "mfg.costing",
+      "domain": "mfg",
+      "vi": "Giá thành sản phẩm",
+      "en": "Product costing",
+      "keywords": [
+        "gia thanh",
+        "tinh gia thanh",
+        "product costing"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "mfg.wip",
+      "domain": "mfg",
+      "vi": "Sản phẩm dở dang",
+      "en": "Work in progress",
+      "keywords": [
+        "do dang",
+        "san pham do dang",
+        "wip"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "mfg.byproduct",
+      "domain": "mfg",
+      "vi": "Phế liệu, sản phẩm phụ",
+      "en": "Scrap and by-products",
+      "keywords": [
+        "phe lieu",
+        "san pham phu",
+        "scrap",
+        "byproduct"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "mfg.central-kitchen",
+      "domain": "mfg",
+      "vi": "Bếp trung tâm, chế biến cho cửa hàng",
+      "en": "Central kitchen and store production",
+      "keywords": [
+        "bep trung tam",
+        "che bien",
+        "central kitchen"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "proj.contract",
+      "domain": "proj",
+      "vi": "Hợp đồng dự án",
+      "en": "Project contracts",
+      "keywords": [
+        "hop dong du an",
+        "project contract"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "proj.milestone",
+      "domain": "proj",
+      "vi": "Xuất hoá đơn theo mốc",
+      "en": "Milestone billing",
+      "keywords": [
+        "theo moc",
+        "nghiem thu tung phan",
+        "milestone billing"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "proj.time-expense",
+      "domain": "proj",
+      "vi": "Thời gian và chi phí dự án",
+      "en": "Project time and expenses",
+      "keywords": [
+        "chi phi du an",
+        "thoi gian du an",
+        "time and expense"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "proj.revenue",
+      "domain": "proj",
+      "vi": "Ghi nhận doanh thu theo tiến độ",
+      "en": "Revenue recognition over time",
+      "keywords": [
+        "ghi nhan doanh thu",
+        "doanh thu theo tien do",
+        "revenue recognition"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "proj.service",
+      "domain": "proj",
+      "vi": "Phiếu dịch vụ, bảo hành, sửa chữa",
+      "en": "Service tickets, warranty and repair",
+      "keywords": [
+        "phieu dich vu",
+        "bao hanh",
+        "sua chua",
+        "warranty",
+        "repair"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "proj.subscription",
+      "domain": "proj",
+      "vi": "Thuê bao, thu phí định kỳ",
+      "en": "Subscriptions and recurring billing",
+      "keywords": [
+        "thue bao",
+        "thu phi dinh ky",
+        "subscription",
+        "recurring billing"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gov.posting-policy",
+      "domain": "gov",
+      "vi": "Chính sách hạch toán của doanh nghiệp",
+      "en": "Company accounting policies",
+      "keywords": [
+        "chinh sach hach toan",
+        "chinh sach ke toan",
+        "accounting policy"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gov.authority",
+      "domain": "gov",
+      "vi": "Ma trận thẩm quyền",
+      "en": "Authority matrix",
+      "keywords": [
+        "ma tran tham quyen",
+        "uy quyen",
+        "authority matrix",
+        "delegation"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gov.risk",
+      "domain": "gov",
+      "vi": "Rủi ro và kiểm soát nội bộ",
+      "en": "Risk and internal control",
+      "keywords": [
+        "rui ro",
+        "kiem soat noi bo",
+        "internal control",
+        "risk"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gov.retention",
+      "domain": "gov",
+      "vi": "Lưu trữ chứng từ và dữ liệu",
+      "en": "Record and data retention",
+      "keywords": [
+        "luu tru chung tu",
+        "luu tru du lieu",
+        "retention"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gov.privacy",
+      "domain": "gov",
+      "vi": "Dữ liệu cá nhân",
+      "en": "Personal data protection",
+      "keywords": [
+        "du lieu ca nhan",
+        "bao ve du lieu",
+        "privacy",
+        "personal data"
+      ],
+      "p0": false,
+      "policy_sensitive": true,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "gov.period-governance",
+      "domain": "gov",
+      "vi": "Mở, khoá, mở lại kỳ và người chịu trách nhiệm",
+      "en": "Opening, locking and reopening periods",
+      "keywords": [
+        "mo ky",
+        "khoa ky",
+        "mo lai ky",
+        "period lock"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "impl.opening-balance",
+      "domain": "impl",
+      "vi": "Số dư đầu kỳ",
+      "en": "Opening balances",
+      "keywords": [
+        "so du dau ky",
+        "ton dau ky",
+        "opening balance"
+      ],
+      "p0": true,
+      "policy_sensitive": false,
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.opening-stock-import",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "impl.migration",
+      "domain": "impl",
+      "vi": "Chuyển dữ liệu từ phần mềm cũ",
+      "en": "Data migration",
+      "keywords": [
+        "chuyen du lieu",
+        "migration",
+        "tu misa",
+        "tu phan mem cu"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "impl.cutover",
+      "domain": "impl",
+      "vi": "Ngày chuyển hệ thống",
+      "en": "Go-live cutover",
+      "keywords": [
+        "ngay chuyen",
+        "go live",
+        "cutover"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "impl.uat",
+      "domain": "impl",
+      "vi": "Nghiệm thu nghiệp vụ",
+      "en": "User acceptance testing",
+      "keywords": [
+        "nghiem thu",
+        "uat",
+        "acceptance test"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "impl.training",
+      "domain": "impl",
+      "vi": "Đào tạo người dùng",
+      "en": "User training",
+      "keywords": [
+        "dao tao",
+        "huong dan su dung",
+        "training"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    },
+    {
+      "code": "impl.support",
+      "domain": "impl",
+      "vi": "Hỗ trợ sau triển khai",
+      "en": "Post go-live support",
+      "keywords": [
+        "ho tro",
+        "sau trien khai",
+        "support",
+        "hypercare"
+      ],
+      "p0": false,
+      "policy_sensitive": false,
+      "silks": [],
+      "playbook": null,
+      "review": null,
+      "status": "backlog"
+    }
+  ]
+}

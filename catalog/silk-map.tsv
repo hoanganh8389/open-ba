@@ -1,0 +1,32 @@
+silk_ref	topic	note
+hoanganh8389/open-ketoan:accounting.debt-reconciliation	debt.reconcile
+hoanganh8389/open-ketoan:accounting.posting-traceability	gl.journal
+hoanganh8389/open-ketoan:catalog.combo-identity	md.combo
+hoanganh8389/open-ketoan:catalog.item-identity	md.item-identity
+hoanganh8389/open-ketoan:inventory.fefo-picking	inv.fefo
+hoanganh8389/open-ketoan:inventory.fifo-costing	inv.fifo
+hoanganh8389/open-ketoan:inventory.fifo-picking	inv.fifo
+hoanganh8389/open-ketoan:inventory.short-receipt-return	p2p.receipt
+hoanganh8389/open-ketoan:inventory.stock-transfer	inv.transfer
+hoanganh8389/open-ketoan:inventory.transfer-request	inv.transfer
+hoanganh8389/open-ketoan:pricing.fixed-selling-price	md.price
+hoanganh8389/open-ketoan:sales.pos-line-money	pos.line-money
+hoanganh8389/open-kiot:retail.line-money	pos.line-money
+hoanganh8389/open-ketoan:accounting.document-adjustment	gl.adjust	chưa công bố
+hoanganh8389/open-ketoan:accounting.internal-unit-boundary	multi.internal	chưa công bố
+hoanganh8389/open-ketoan:accounting.shared-cost-allocation	fpa.cost-center	chưa công bố
+hoanganh8389/open-ketoan:cash.internal-transfer	multi.internal	chưa công bố
+hoanganh8389/open-ketoan:hr.payroll	hr.payroll	chưa công bố
+hoanganh8389/open-ketoan:inventory.opening-stock-import	impl.opening-balance	chưa công bố
+hoanganh8389/open-ketoan:inventory.replenishment-transfer	scm.replenishment	chưa công bố
+hoanganh8389/open-ketoan:loyalty.sale-doc-points	crm.loyalty	chưa công bố
+hoanganh8389/open-ketoan:purchasing.purchase-policy	p2p.po	chưa công bố
+hoanganh8389/open-ketoan:sales.manual-sale-doc	omni.order-to-ledger	chưa công bố
+hoanganh8389/open-ketoan:sales.no-invoice-lines	tax.einvoice	chưa công bố
+hoanganh8389/open-ketoan:sales.pos-einvoice-hold-adjustment	tax.invoice-adjust	chưa công bố
+hoanganh8389/open-ketoan:trust.action-authorization	ctl.authz	chưa công bố
+hoanganh8389/open-cake:trust.action-authorization	ctl.authz	chưa công bố
+hoanganh8389/open-silk:trust.tenant-isolation	multi.scope	chưa công bố
+hoanganh8389/open-silk:trust.authorization	ctl.authz	chưa công bố
+hoanganh8389/open-silk:trust.evidence-integrity	ctl.audit-log	chưa công bố
+hoanganh8389/open-silk:trust.failure-learning	ctl.investigation	chưa công bố

@@ -1,0 +1,39 @@
+# [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — scoreboard hằng ngày từ bằng chứng của repo nguồn; mở PR, không đẩy thẳng main
+name: daily-scoreboard
+on:
+  schedule:
+    - cron: '30 23 * * *'   # 06:30 giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  scoreboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Clone repo nguồn (bản main, chỉ đọc)
+        run: |
+          mkdir -p ../src
+          for r in bizcity-platform open-ketoan open-silk open-cake open-kiot; do
+            git clone --quiet --filter=blob:none https://github.com/hoanganh8389/$r ../src/$r
+          done
+      - run: node tools/sync-sources.mjs --local ../src --ref HEAD
+      - run: node tools/build-catalog.mjs
+      - run: node tools/scoreboard.mjs --sources ../src --write
+      - run: npm run check
+      - name: Mở PR cập nhật scoreboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && { echo "không đổi"; exit 0; }
+          d=$(TZ=Asia/Ho_Chi_Minh date +%F)
+          git config user.name "open-ba-scoreboard"
+          git config user.email "open-ba-scoreboard@users.noreply.github.com"
+          git switch -c "scoreboard/$d"
+          git commit -am "scoreboard: $d"
+          git push -u origin "scoreboard/$d"
+          gh pr create --title "scoreboard: $d" --body "Sinh bằng daily-scoreboard từ bằng chứng của repo nguồn. UNKNOWN = chưa đo."

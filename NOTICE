@@ -1,0 +1,13 @@
+Open BA — third-party data notice
+
+Content written in this repository is licensed under MIT (see LICENSE).
+
+catalog/upstream-snapshot.json and the Silk links in catalog/CATALOG.md hold pointers to
+assets owned by other repositories: identifier, title, intent, keywords, version, declared
+status, credits, a link pinned to the source commit and the source's consent link. These
+fields come from the signed Bizcity library and were published with the source repository's
+consent. They remain under the license of their source repository (for example
+hoanganh8389/open-ketoan is GPL-2.0-or-later). Rules, flows, examples and code of a Silk are
+not copied here; read them at the source.
+
+If a source withdraws consent, its pointers are removed at the next sync.

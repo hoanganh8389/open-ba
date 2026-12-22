@@ -1,0 +1,176 @@
+{
+  "schema": "open_ba_scoreboard@1",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T06:38:05Z",
+  "target": {
+    "vi": "Hàng ngàn tình huống nghiệp vụ",
+    "en": "Thousands of business cases",
+    "note": "mục tiêu do chủ dự án đặt, chưa đạt; không phải số đã kiểm chứng"
+  },
+  "topics": {
+    "slots": 120,
+    "covered": 12,
+    "by_status": {
+      "backlog": 108,
+      "mapped": 8,
+      "draft-playbook": 4,
+      "reviewed": 0
+    },
+    "coverage_pct": 10,
+    "p0": 35,
+    "p0_reviewed": 0
+  },
+  "silks": {
+    "source_index_business": 26,
+    "source_index_trust": 32,
+    "source_index_by_repo": {
+      "hoanganh8389/open-ketoan": {
+        "items": 25,
+        "business": 24,
+        "trust": 1,
+        "verification_declared": {
+          "none": 16,
+          "reported": 8,
+          "run": 1
+        },
+        "commit": "ccc96571ab41e05b3e9d4bb15b261b1692966144"
+      },
+      "hoanganh8389/open-silk": {
+        "items": 31,
+        "business": 1,
+        "trust": 30,
+        "verification_declared": {
+          "reported": 31
+        },
+        "commit": "aa083c63d02076497a8e3766e16e270d03b4197e"
+      },
+      "hoanganh8389/open-cake": {
+        "items": 1,
+        "business": 0,
+        "trust": 1,
+        "verification_declared": {
+          "reported": 1
+        },
+        "commit": "dad846a6e5f3e7c5072a3c881dec07d1dfabd9c3"
+      },
+      "hoanganh8389/open-kiot": {
+        "items": 1,
+        "business": 1,
+        "trust": 0,
+        "verification_declared": {
+          "none": 1
+        },
+        "commit": "c3ff81b107d5a50ec48a1c204aa4bedf7140e0bd"
+      }
+    },
+    "published_with_consent": 13,
+    "published_hash_ok": 13,
+    "m2_plus": 0,
+    "m4_plus": 0,
+    "m5": 0,
+    "maturity_by_repo": {
+      "open-ketoan": {
+        "silks": 25,
+        "business": 24,
+        "trust": 1,
+        "levels": {
+          "below M1": 25,
+          "M1": 0,
+          "M2": 0,
+          "M3": 0,
+          "M4": 0,
+          "M5": 0
+        },
+        "m2_plus": 0,
+        "m4_plus": 0,
+        "m5": 0,
+        "verified_cross_repo_reuse": 0,
+        "commit": "ccc96571ab41e05b3e9d4bb15b261b1692966144"
+      },
+      "open-silk": {
+        "silks": 31,
+        "business": 1,
+        "trust": 30,
+        "levels": {
+          "below M1": 31,
+          "M1": 0,
+          "M2": 0,
+          "M3": 0,
+          "M4": 0,
+          "M5": 0
+        },
+        "m2_plus": 0,
+        "m4_plus": 0,
+        "m5": 0,
+        "verified_cross_repo_reuse": 0,
+        "commit": "aa083c63d02076497a8e3766e16e270d03b4197e"
+      },
+      "open-cake": {
+        "silks": 1,
+        "business": 0,
+        "trust": 1,
+        "levels": {
+          "below M1": 1,
+          "M1": 0,
+          "M2": 0,
+          "M3": 0,
+          "M4": 0,
+          "M5": 0
+        },
+        "m2_plus": 0,
+        "m4_plus": 0,
+        "m5": 0,
+        "verified_cross_repo_reuse": 0,
+        "commit": "dad846a6e5f3e7c5072a3c881dec07d1dfabd9c3"
+      },
+      "open-kiot": {
+        "silks": 1,
+        "business": 1,
+        "trust": 0,
+        "levels": {
+          "below M1": 1,
+          "M1": 0,
+          "M2": 0,
+          "M3": 0,
+          "M4": 0,
+          "M5": 0
+        },
+        "m2_plus": 0,
+        "m4_plus": 0,
+        "m5": 0,
+        "verified_cross_repo_reuse": 0,
+        "commit": "c3ff81b107d5a50ec48a1c204aa4bedf7140e0bd"
+      }
+    },
+    "verified_cross_repo_reuse": 0
+  },
+  "failure_ledger": {
+    "repo": "hoanganh8389/open-silk",
+    "commit": "aa083c63d02076497a8e3766e16e270d03b4197e",
+    "date": "2026-12-22",
+    "lessons": 209,
+    "new_today": null,
+    "fixed_with_test": 142,
+    "fixed": 154,
+    "verified": {
+      "num": 11,
+      "den": 190
+    }
+  },
+  "search": {
+    "cases": 12,
+    "passed": 12,
+    "top5_hit_pct": 100,
+    "note": "bộ câu vàng nhỏ, do người duy trì soạn; chưa phải đánh giá độc lập"
+  },
+  "freshness": {
+    "publisher": "hoanganh8389/bizcity-platform",
+    "generation": 41,
+    "signature_state": "VERIFIED",
+    "generated_at": "2026-12-16T13:19:22Z",
+    "age_days": 5,
+    "stale": false,
+    "snapshot_at": "2026-12-22T06:29:18Z"
+  },
+  "growth": null
+}
