@@ -8,6 +8,9 @@
 //     và so sha256 với manifest. Kiểm chữ ký bằng công cụ của Platform (tools/library-activity.mjs verify) với khoá tin cậy
 //     config/trusted-keys.json. Không có công cụ ⇒ signature_state = "UNKNOWN", không bao giờ tự ghi VERIFIED.
 //   - Index Silk của từng repo (docs/silk/index.json): chỉ ĐẾM theo loại và mức kiểm do nguồn khai, giữ danh sách id; không chép chữ.
+//   - Kinh nghiệm (Failure Ledger của open-silk, chạy chính công cụ `tools/kiem-loi-da-gap.mjs --json` của nó): chỉ các bài học đã nối
+//     với Silk — mã lỗi, trạng thái, mức học, đối chứng đỏ/xanh, Silk, property, test, tóm tắt ≤ 200 ký tự. Không đọc lại sổ bằng parser riêng.
+//     Thư mục open-silk không ở đúng --ref ⇒ `REF_MISMATCH`, không đoán. // [2026-12-24 02:30 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP
 //
 // Sau khi dời nơi công bố sang open-ba (docs/CUTOVER.md), đặt --publisher open-ba để đọc library/ của chính repo này.
 // [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — con trỏ tới Silk đã công bố, có kiểm chữ ký
@@ -38,6 +41,38 @@ export function signatureState(platformDir, manifestBytes) {
     try { out = execFileSync(process.execPath, [tool, 'verify', '--manifest', f, '--keys', p('config/trusted-keys.json')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { out = String(e.stdout || '') + String(e.stderr || ''); }
     return (/: (VERIFIED|UNSIGNED|UNTRUSTED_KEY|REVOKED_KEY|WRONG_PUBLISHER|BAD_SIGNATURE)\b/.exec(out) || [])[1] || 'UNKNOWN';
   } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// [2026-12-24 02:30 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP — vòng Failure Ledger → test tính chất → Silk → Open BA: chỉ con trỏ, nguồn là bản ghi của công cụ open-silk
+const FIXED = new Set(['đã sửa', 'luật']);
+/** Bản ghi `kiem-loi-da-gap --json` → con trỏ kinh nghiệm cho các bài học đã nối Silk. `silkProps`: id Silk → property_refs (index.json của open-silk). */
+export function experienceFrom(recs, { commit = null, silkProps = {} } = {}) {
+  const out = [];
+  for (const r of Array.isArray(recs) ? recs : []) {
+    const silks = [...new Set(r.silks ?? [])].sort();
+    if (!silks.length) continue;
+    const tests = [...new Set((r.testRefs ?? []).filter((t) => t.status === 'found').map((t) => t.name))].sort();
+    const fixed = FIXED.has(r.status);
+    const proven = r.controlProof === 'red-green';
+    out.push({
+      failure_ref: r.failureId, legacy_id: r.legacyId ?? null, category: r.category ?? null, status: r.status ?? null,
+      learning_state: r.learningState ?? null, control_proof: r.controlProof ?? 'none', root_cause_status: r.rootCauseStatus ?? null,
+      silks, property_refs: [...new Set(silks.flatMap((s) => silkProps[s] ?? []))].sort(), tests,
+      summary: String(r.symptom ?? '').replace(/`/g, '').replace(/\s+/g, ' ').trim().slice(0, 200),
+      url: commit && r.legacyId ? `https://github.com/${OWNER}/open-silk/blob/${commit}/docs/LOI-DA-GAP.md` : null,
+      // vòng khép kín = đã sửa + có test + đối chứng đỏ/xanh + nối Silk + có mặt trong chỉ mục này; "verified" (biên nhận chạy) báo riêng
+      loop: { mapped: true, tested: fixed && tests.length > 0, proven, verified: r.learningState === 'verified', closed: fixed && tests.length > 0 && proven },
+    });
+  }
+  return out.sort((a, b) => a.failure_ref.localeCompare(b.failure_ref));
+}
+
+/** Chạy công cụ của open-silk trên thư mục đã checkout; repo khác khai bằng --kho (cùng quy ước của công cụ). Không chạy được ⇒ null. */
+export function ledgerRecords(silkDir, kho = {}) {
+  const argv = [join(silkDir, 'tools', 'kiem-loi-da-gap.mjs'), '--json', ...Object.entries(kho).flatMap(([n, d]) => ['--kho', `${n}=${d}`])];
+  let out;
+  try { out = execFileSync(process.execPath, argv, { cwd: silkDir, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], timeout: 300000 }); } catch (e) { out = e.stdout ? String(e.stdout) : ''; }
+  try { const j = JSON.parse(out); return Array.isArray(j) ? j : null; } catch { return null; }
 }
 
 export function snapshot({ dirs, ref = 'origin/main', publisher = 'bizcity-platform' }) {
@@ -76,15 +111,26 @@ export function snapshot({ dirs, ref = 'origin/main', publisher = 'bizcity-platf
       out.published_silks.sort((a, b) => a.ref.localeCompare(b.ref));
     }
   }
+  const silkProps = {};
   for (const name of SOURCE_REPOS) {
     const dir = dirs[name];
     if (!dir) { out.source_indexes.push({ repo: `${OWNER}/${name}`, commit: null, status: 'UNKNOWN' }); continue; }
     const b = gitShow(dir, ref, 'docs/silk/index.json');
     if (!b) { out.source_indexes.push({ repo: `${OWNER}/${name}`, commit: gitSha(dir, ref), status: 'NO_INDEX' }); continue; }
     const items = JSON.parse(b.toString('utf8')).items || [];
+    if (name === 'open-silk') for (const it of items) if (Array.isArray(it.property_refs) && it.property_refs.length) silkProps[it.id] = it.property_refs;
     const kinds = { business: 0, trust: 0 }; const ver = {};
     for (const it of items) { kinds[it.kind === 'trust' ? 'trust' : 'business'] += 1; ver[it.verification ?? 'unknown'] = (ver[it.verification ?? 'unknown'] || 0) + 1; }
     out.source_indexes.push({ repo: `${OWNER}/${name}`, commit: gitSha(dir, ref), status: 'OK', items: items.length, kinds, verification_declared: ver, ids: items.map((x) => x.id).sort() });
+  }
+  const silkDir = dirs['open-silk'];
+  if (!silkDir) out.experience = { status: 'UNKNOWN', items: [] };
+  else if (gitSha(silkDir, ref) !== gitSha(silkDir, 'HEAD')) out.experience = { status: 'REF_MISMATCH', commit: gitSha(silkDir, ref), items: [] };
+  else {
+    const kho = Object.fromEntries(SOURCE_REPOS.filter((n) => n !== 'open-silk' && dirs[n]).map((n) => [n, dirs[n]]));
+    const recs = ledgerRecords(silkDir, kho);
+    const commit = gitSha(silkDir, ref);
+    out.experience = recs ? { status: 'OK', commit, repos_declared: Object.keys(kho).sort(), items: experienceFrom(recs, { commit, silkProps }) } : { status: 'UNKNOWN', commit, items: [] };
   }
   return out;
 }
@@ -105,5 +151,6 @@ if (isMain(import.meta.url)) {
   const snap = snapshot({ dirs, ref: arg('ref', 'origin/main'), publisher: arg('publisher', 'bizcity-platform') });
   writeFileSync(p('catalog/upstream-snapshot.json'), JSON.stringify(snap, null, 2) + '\n');
   console.log(`snapshot: ${snap.published_silks.length} Silk đã công bố (chữ ký ${snap.publisher?.signature_state ?? 'UNKNOWN'}, thế hệ ${snap.publisher?.generation ?? '?'}), ` +
-    snap.source_indexes.map((s) => `${s.repo.split('/')[1]} ${s.items ?? s.status}`).join(', '));
+    snap.source_indexes.map((s) => `${s.repo.split('/')[1]} ${s.items ?? s.status}`).join(', ') +
+    `; kinh nghiệm ${snap.experience?.status ?? 'UNKNOWN'}: ${snap.experience?.items?.length ?? 0} bài học nối Silk, ${(snap.experience?.items ?? []).filter((x) => x.loop.closed).length} vòng khép kín`);
 }

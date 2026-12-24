@@ -31,13 +31,20 @@ export function search(query, { catalog = readJson(p('catalog/catalog.json')), s
   }) // Silk chỉ hiện khi khớp một cụm từ (≥ 2 tiếng hoặc một từ khoá riêng ≥ 4 ký tự) hoặc thuộc chủ đề đã tìm thấy: tránh khớp lỏng một tiếng.
     .filter((x) => x.score >= THRESHOLD && (inTopics.has(x.ref) || x.matched.some((h) => tokens(h).length >= 2 || h.length >= 4))).sort((a, b) => b.score - a.score || a.ref.localeCompare(b.ref)).slice(0, limit);
 
+  // [2026-12-24 02:30 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP — tra bài học đã nối Silk (theo mã L-…, Silk, test hay chữ mô tả lỗi): agent thấy lỗi đã gặp + test tính chất trước khi làm
+  const failures = ((snap.experience && snap.experience.items) || []).map((x) => {
+    const { s, hit } = scoreDoc(q, qt, [x.failure_ref, x.legacy_id || '', ...x.silks, ...x.property_refs], [x.summary || '', x.category || '', ...x.silks, ...x.tests.map((t) => t.split('/').pop())]);
+    return { failure_ref: x.failure_ref, status: x.status, learning_state: x.learning_state, control_proof: x.control_proof, silks: x.silks, property_refs: x.property_refs, tests: x.tests, loop: x.loop, summary: x.summary, url: x.url, score: s, matched: hit };
+  }).filter((x) => x.score >= THRESHOLD && (x.matched.length > 0 || x.score >= THRESHOLD + 2)).sort((a, b) => b.score - a.score || a.failure_ref.localeCompare(b.failure_ref)).slice(0, limit);
+
   const warnings = [];
   const top = topics[0];
   if (top?.policy_sensitive) warnings.push('POLICY: chủ đề phụ thuộc chính sách (thuế, chế độ kế toán, hiệu lực, chính sách nội bộ). Open BA không đặt thuế suất, tài khoản hay dung sai; hỏi người có thẩm quyền và đọc văn bản còn hiệu lực.');
   if (top && !top.silks.length) warnings.push('NO_SILK: chưa có Silk cho chủ đề này. Tri thức mới đi Native Intake ở repo nghiệp vụ: silk.mjs dupes "<ý định>" rồi REUSE / EVOLVE / CREATE / NO-OP.');
   if (top && top.silks.length && !silks.some((x) => top.silks.includes(x.ref))) warnings.push('UNPUBLISHED: có Silk ở repo nguồn nhưng chưa công bố kèm đồng ý; đọc tại repo nguồn, đừng chép chữ.');
+  if (failures.some((f) => !f.loop.closed)) warnings.push('OPEN_FAILURE: có bài học chưa khép vòng (chưa sửa, chưa có test, hoặc chưa có đối chứng đỏ/xanh) — đọc dòng ở Failure Ledger trước khi làm; đừng coi là đã được bảo vệ.');
   if (silks.length) warnings.push('SOURCE: trạng thái kiểm chứng do repo nguồn khai, Open BA không chứng nhận. Kiểm phiên bản và chữ ký thư viện trước khi dựa vào.');
-  return { query, status: topics.length || silks.length ? 'FOUND' : 'NOT_FOUND', topics, silks, warnings };
+  return { query, status: topics.length || silks.length || failures.length ? 'FOUND' : 'NOT_FOUND', topics, silks, failures, warnings };
 }
 
 if (isMain(import.meta.url)) {
@@ -50,6 +57,7 @@ if (isMain(import.meta.url)) {
   console.log(`${r.status}: "${query}"`);
   for (const t of r.topics) console.log(`  chủ đề ${t.code.padEnd(22)} ${t.vi} [${t.status}${t.p0 ? ', P0' : ''}${t.policy_sensitive ? ', ⚖' : ''}] điểm ${t.score}`);
   for (const s of r.silks) console.log(`  silk   ${s.ref} — ${s.title} (kiểm: ${s.verification ?? 'không rõ'})\n         ${s.url}`);
+  for (const f of r.failures) console.log(`  lỗi   ${f.failure_ref} [${f.status}; học: ${f.learning_state}; đối chứng: ${f.control_proof}${f.loop.closed ? '; vòng khép kín' : ''}] → ${f.silks.join(', ')}${f.property_refs.length ? ` (property ${f.property_refs.join(', ')})` : ''}\n         test: ${f.tests.join(' · ') || '—'}`);
   for (const w of r.warnings) console.log(`  ! ${w}`);
   process.exit(r.status === 'FOUND' ? 0 : 3);
 }

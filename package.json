@@ -1,6 +1,6 @@
 {
   "name": "open-ba",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open BA (Open Business Analysis): open-source business analysis library for developers and AI building business management software.",
   "private": true,
   "type": "module",
