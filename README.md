@@ -23,9 +23,10 @@ Open BA gom những nghiệp vụ **đã được giải quyết** về một ch
 | Trust Silk ở các repo | 32 | 0 |
 | Đã công bố kèm đồng ý, thư viện có ký | 13 (chữ ký VERIFIED) | 0 |
 | Đã kiểm chứng bằng bằng chứng (M2+) | 0 | 0 |
-| Bài học trong Failure Ledger (open-silk) | 217 | +8 |
+| Bài học trong Failure Ledger (open-silk) | 219 | +10 |
 | Bài học đã nối Silk, có trong chỉ mục này | 11 | UNKNOWN |
-| Vòng học khép kín (đã sửa + test + đối chứng đỏ/xanh + Silk + chỉ mục) | 7 | UNKNOWN |
+| Bài học đã chứng minh đỏ/xanh (LL3) | 7 | UNKNOWN |
+| Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 0 · LL5 0 · LL6 0 · LL7 0 | |
 | Bản đồ chủ đề đã có nội dung | 12/120 ô | 0 |
 | Câu tra vàng | 12/12 | |
 

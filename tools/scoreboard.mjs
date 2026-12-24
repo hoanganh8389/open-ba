@@ -6,6 +6,7 @@
 //   - M1–M5: bizcity-platform tools/silk.mjs maturity --json (chạy trên từng repo nguồn)
 //   - Failure Ledger: open-silk tools/kiem-loi-da-gap.mjs --tang-truong --json
 //   - tra cứu: eval/golden-intents.json
+//   - các đoạn vòng học LL1–LL7: bizcity-platform tools/silk.mjs loop --json (Silk Thread §1c, PHASE-003 FL-07) // [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1
 // Thiếu nguồn ⇒ null (UNKNOWN), không bao giờ đoán. SKIP không phải PASS. Kỹ năng L2 không phải Silk M2; con trỏ không phải dùng lại;
 // bản đồ lỗi không phải bài học Failure Ledger.
 // [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — scoreboard từ bằng chứng thật, tách mục tiêu với số đã kiểm
@@ -18,6 +19,14 @@ import { resolveDirs, SOURCE_REPOS } from './sync-sources.mjs';
 
 /** Mục tiêu do chủ dự án đặt. Là mục tiêu, không phải số đã đạt. */
 export const TARGET = { vi: 'Hàng ngàn tình huống nghiệp vụ', en: 'Thousands of business cases', note: 'mục tiêu do chủ dự án đặt, chưa đạt; không phải số đã kiểm chứng' };
+
+// [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — tóm tắt `learning_loop@1` cho scoreboard: số bài học đạt tới từng đoạn + từng bài học, đoạn, lý do chặn. Không đọc được ⇒ status UNKNOWN, không quay về số cũ.
+const STAGES = ['LL1', 'LL2', 'LL3', 'LL4', 'LL5', 'LL6', 'LL7'];
+export function loopSummary(r) {
+  if (!r || r.schema !== 'learning_loop@1' || !r.summary?.reached) return { status: 'UNKNOWN', reached: null, lessons: null, items: [] };
+  return { status: 'OK', measured_at: r.measured_at ?? {}, lessons: r.summary.lessons, reached: Object.fromEntries(STAGES.map((k) => [k, r.summary.reached[k] ?? 0])),
+    items: r.items.map((x) => ({ failure_ref: x.failure_ref, stage: x.stage, next: x.next, next_state: x.next ? x.stages[x.next] : null, blocking: x.blocking ?? [] })) };
+}
 
 function runJson(cmd, argv, cwd) {
   try { return JSON.parse(execFileSync(cmd, argv, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], timeout: 300000 })); } catch { return null; }
@@ -65,6 +74,10 @@ export function measure({ sources = null } = {}) {
     linked_to_silk: exCount(() => true), fixed_with_test: exCount((x) => x.loop.tested), red_green: exCount((x) => x.loop.proven),
     verified: exCount((x) => x.loop.verified), closed_loops: exCount((x) => x.loop.closed), with_property: exCount((x) => x.property_refs.length > 0),
     open: exCount((x) => !x.loop.closed), closed_refs: ex ? ex.filter((x) => x.loop.closed).map((x) => x.failure_ref) : null };
+  // [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — đoạn LL1–LL7 do Platform tính (một định nghĩa cho mọi repo); Open BA chỉ đọc
+  const silkDir = dirs['open-silk'];
+  const loopArgs = silkDir ? ['loop', '--repo', silkDir, ...SOURCE_REPOS.filter((n) => n !== 'open-silk' && dirs[n]).flatMap((n) => ['--with', `hoanganh8389/${n}=${dirs[n]}`]), '--open-ba', p('.'), '--json'] : null;
+  experience.loop = loopSummary(platform && loopArgs ? runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), ...loopArgs], platform) : null);
   const ev = evalSearch();
   const idx = snap.source_indexes.filter((s) => s.status === 'OK');
   const idxKnown = idx.length === SOURCE_REPOS.length;
@@ -104,7 +117,7 @@ export function withGrowth(sb, history) {
     m2_plus: d(sb.silks.m2_plus, prev.silks?.m2_plus),
     topics_covered: d(sb.topics.covered, prev.topics?.covered),
     fl_lessons: d(sb.failure_ledger?.lessons ?? null, prev.failure_ledger?.lessons ?? null),
-    closed_loops: d(sb.experience?.closed_loops ?? null, prev.experience?.closed_loops ?? null),
+    proven_ll3: d(sb.experience?.loop?.reached?.LL3 ?? null, prev.experience?.loop_reached?.LL3 ?? null), // [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — lần đo cũ đếm "khép kín" theo định nghĩa khác ⇒ không so (UNKNOWN)
     linked_to_silk: d(sb.experience?.linked_to_silk ?? null, prev.experience?.linked_to_silk ?? null),
   } : null;
   return sb;
@@ -128,7 +141,8 @@ export function readmeBlock(sb, lang = 'vi') {
       `| Verified from evidence (M2+) | ${n(sb.silks.m2_plus)} | ${g ? sign(g.m2_plus) : '—'} |`,
       `| Failure Ledger lessons (open-silk) | ${n(sb.failure_ledger?.lessons)} | ${g ? sign(g.fl_lessons) : '—'} |`,
       `| Lessons linked to a Silk, indexed here | ${n(sb.experience?.linked_to_silk)} | ${g ? sign(g.linked_to_silk) : '—'} |`,
-      `| Closed learning loops (fixed + test + red/green control + Silk + indexed) | ${n(sb.experience?.closed_loops)} | ${g ? sign(g.closed_loops) : '—'} |`,
+      `| Lessons proven by red/green control (LL3) | ${n(sb.experience?.loop?.reached?.LL3)} | ${g ? sign(g.proven_ll3) : '—'} |`,
+      `| Learning loop beyond LL3: verified run · published · reused · adaptive | LL4 ${n(sb.experience?.loop?.reached?.LL4)} · LL5 ${n(sb.experience?.loop?.reached?.LL5)} · LL6 ${n(sb.experience?.loop?.reached?.LL6)} · LL7 ${n(sb.experience?.loop?.reached?.LL7)} | |`,
       `| Topic map covered | ${sb.topics.covered}/${sb.topics.slots} topic slots | ${g ? sign(g.topics_covered) : '—'} |`,
       `| Golden search intents | ${sb.search.passed}/${sb.search.cases} | |`,
       '',
@@ -147,12 +161,23 @@ export function readmeBlock(sb, lang = 'vi') {
     `| Đã kiểm chứng bằng bằng chứng (M2+) | ${n(sb.silks.m2_plus)} | ${g ? sign(g.m2_plus) : '—'} |`,
     `| Bài học trong Failure Ledger (open-silk) | ${n(sb.failure_ledger?.lessons)} | ${g ? sign(g.fl_lessons) : '—'} |`,
     `| Bài học đã nối Silk, có trong chỉ mục này | ${n(sb.experience?.linked_to_silk)} | ${g ? sign(g.linked_to_silk) : '—'} |`,
-    `| Vòng học khép kín (đã sửa + test + đối chứng đỏ/xanh + Silk + chỉ mục) | ${n(sb.experience?.closed_loops)} | ${g ? sign(g.closed_loops) : '—'} |`,
+    `| Bài học đã chứng minh đỏ/xanh (LL3) | ${n(sb.experience?.loop?.reached?.LL3)} | ${g ? sign(g.proven_ll3) : '—'} |`,
+    `| Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 ${n(sb.experience?.loop?.reached?.LL4)} · LL5 ${n(sb.experience?.loop?.reached?.LL5)} · LL6 ${n(sb.experience?.loop?.reached?.LL6)} · LL7 ${n(sb.experience?.loop?.reached?.LL7)} | |`,
     `| Bản đồ chủ đề đã có nội dung | ${sb.topics.covered}/${sb.topics.slots} ô | ${g ? sign(g.topics_covered) : '—'} |`,
     `| Câu tra vàng | ${sb.search.passed}/${sb.search.cases} | |`,
     '',
     'Số "có" và số "đã kiểm chứng" cố ý tách hai dòng: một Silk chỉ được tính là đã kiểm chứng khi công cụ trưởng thành của Platform thấy bằng chứng (M2 trở lên).',
   ].join('\n');
+}
+
+// [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — bảng đoạn LL1–LL7 (bizcity-platform `silk.mjs loop`): mỗi bài học một dòng, đoạn đạt + đoạn kế + lý do chặn
+export function loopSection(l) {
+  const head = ['### Các đoạn của vòng học (bizcity-platform `silk.mjs loop`, Silk Thread §1c)', ''];
+  if (!l || l.status !== 'OK') return [...head, 'UNKNOWN — chưa chạy được `silk.mjs loop` (cần --sources có bizcity-platform và open-silk).'];
+  const at = Object.entries(l.measured_at).map(([r, c]) => `${r.split('/').pop()} \`${String(c).slice(0, 10)}\``).join(', ');
+  return [...head, `${l.lessons} bài học; đạt tới ${STAGES.map((k) => `${k} ${l.reached[k]}`).join(' · ')} (đo ở ${at || 'UNKNOWN'}).`, '',
+    '| Bài học | Đoạn | Đoạn kế | Chặn bởi |', '|---|---|---|---|',
+    ...l.items.map((x) => `| ${x.failure_ref} | ${x.stage ?? '—'} | ${x.next ? `${x.next} ${x.next_state}` : 'đủ bảy đoạn'} | ${x.blocking.length ? x.blocking.map((b) => `\`${b}\``).join(', ') : '—'} |`)];
 }
 
 export function scoreboardMarkdown(sb) {
@@ -166,7 +191,8 @@ export function scoreboardMarkdown(sb) {
     f ? `${f.lessons} mã bài học; đã sửa có test ${f.fixed_with_test}/${f.fixed}; verified ${f.verified ? `${f.verified.num}/${f.verified.den}` : 'UNKNOWN'} (commit ${String(f.commit).slice(0, 10)}).` : 'UNKNOWN — chưa chạy được công cụ của open-silk.',
     '', '## Vòng học (Failure Ledger → test → Silk → Open BA)', '',
     sb.experience?.linked_to_silk === null || sb.experience?.linked_to_silk === undefined ? `UNKNOWN — kinh nghiệm ${sb.experience?.status ?? 'UNKNOWN'} (cần open-silk đúng --ref khi sync).`
-      : `${sb.experience.linked_to_silk} bài học nối Silk; đã sửa có test ${sb.experience.fixed_with_test}; đối chứng đỏ/xanh ${sb.experience.red_green}; có property ${sb.experience.with_property}; verified bằng biên nhận chạy ${sb.experience.verified}; **vòng khép kín ${sb.experience.closed_loops}**${sb.experience.closed_refs?.length ? ` (${sb.experience.closed_refs.join(', ')})` : ''}; còn mở ${sb.experience.open}. Ghi chú: "khép kín" chưa phải "đã dùng lại ở repo khác" (BA-REUSE).`,
+      : `${sb.experience.linked_to_silk} bài học nối Silk; đã sửa có test ${sb.experience.fixed_with_test}; đối chứng đỏ/xanh ${sb.experience.red_green}; có property ${sb.experience.with_property}; verified bằng biên nhận chạy ${sb.experience.verified}; đối chứng còn hiệu lực ở ảnh chụp ${sb.experience.closed_loops}${sb.experience.closed_refs?.length ? ` (${sb.experience.closed_refs.join(', ')})` : ''}; còn mở ${sb.experience.open}. Ghi chú: "khép kín" chưa phải "đã dùng lại ở repo khác" (BA-REUSE).`,
+    '', ...loopSection(sb.experience?.loop),
     '', '## Độ tươi', '',
     `Nơi công bố ${n(sb.freshness.publisher)}, thế hệ ${n(sb.freshness.generation)}, chữ ký ${sb.freshness.signature_state}, ký lúc ${n(sb.freshness.generated_at)} (${n(sb.freshness.age_days)} ngày${sb.freshness.stale ? ', CŨ' : ''}).`,
     '', '## Chỉ số chưa đo', '',
@@ -184,7 +210,7 @@ if (isMain(import.meta.url)) {
     writeFileSync(p('catalog/scoreboard.json'), JSON.stringify(sb, null, 2) + '\n');
     writeFileSync(p('catalog/SCOREBOARD.md'), scoreboardMarkdown(sb));
     const keep = history.filter((h) => h.date !== sb.date);
-    const slim = { date: sb.date, topics: { covered: sb.topics.covered }, silks: { source_index_business: sb.silks.source_index_business, source_index_trust: sb.silks.source_index_trust, published_with_consent: sb.silks.published_with_consent, m2_plus: sb.silks.m2_plus }, failure_ledger: sb.failure_ledger ? { lessons: sb.failure_ledger.lessons } : null, experience: { linked_to_silk: sb.experience?.linked_to_silk ?? null, closed_loops: sb.experience?.closed_loops ?? null }, search: { passed: sb.search.passed, cases: sb.search.cases } };
+    const slim = { date: sb.date, topics: { covered: sb.topics.covered }, silks: { source_index_business: sb.silks.source_index_business, source_index_trust: sb.silks.source_index_trust, published_with_consent: sb.silks.published_with_consent, m2_plus: sb.silks.m2_plus }, failure_ledger: sb.failure_ledger ? { lessons: sb.failure_ledger.lessons } : null, experience: { linked_to_silk: sb.experience?.linked_to_silk ?? null, closed_loops: sb.experience?.closed_loops ?? null, loop_reached: sb.experience?.loop?.reached ?? null }, search: { passed: sb.search.passed, cases: sb.search.cases } };
     writeFileSync(histFile, [...keep, slim].sort((a, b) => a.date.localeCompare(b.date)).map((h) => JSON.stringify(h)).join('\n') + '\n');
     for (const [f, lang] of [['README.md', 'vi'], ['README.en.md', 'en']]) if (existsSync(p(f))) writeFileSync(p(f), replaceBlock(readFileSync(p(f), 'utf8'), 'open-ba:scoreboard', readmeBlock(sb, lang)));
     console.log(`đã ghi scoreboard ${sb.date}`);

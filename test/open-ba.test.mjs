@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { buildCatalog } from '../tools/build-catalog.mjs';
 import { search } from '../tools/search.mjs';
 import { experienceFrom } from '../tools/sync-sources.mjs';
-import { readmeBlock, withGrowth, TARGET } from '../tools/scoreboard.mjs';
+import { loopSection, loopSummary, readmeBlock, withGrowth, TARGET } from '../tools/scoreboard.mjs';
 import { readJson, p, norm, playbooks, replaceBlock } from '../tools/lib.mjs';
 
 test('bản đồ: 20 nhóm × 6 chủ đề, không lỗi khuôn', () => {
@@ -117,4 +117,26 @@ test('tra cứu: agent tìm được lỗi đã gặp theo mã và theo mô tả
   assert.ok(open.failures.some((f) => f.failure_ref === 'open-silk:L-3'));
   assert.ok(open.warnings.some((w) => w.startsWith('OPEN_FAILURE:')));
   assert.equal(search('lịch thi đấu bóng đá tuần này', { snap }).status, 'NOT_FOUND');
+});
+
+// [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — scoreboard đọc `silk.mjs loop --json`: nhãn theo đoạn, thiếu nguồn ⇒ UNKNOWN (không quay về số "khép kín" cũ)
+test('vòng học: scoreboard đếm theo đoạn LL1–LL7 của Platform, thiếu nguồn là UNKNOWN', () => {
+  const reached = { LL1: 11, LL2: 11, LL3: 7, LL4: 0, LL5: 0, LL6: 0, LL7: 0 };
+  const r = { schema: 'learning_loop@1', measured_at: { 'hoanganh8389/open-silk': 'd6a2fa829f1b' }, summary: { lessons: 11, reached },
+    items: [{ failure_ref: 'open-silk:L-233', stage: 'LL3', next: 'LL4', stages: { LL4: 'UNKNOWN' }, blocking: ['NO_RUN_RECEIPT'] }, { failure_ref: 'open-silk:L-211', stage: 'LL2', next: 'LL3', stages: { LL3: 'FAIL' }, blocking: ['NO_CONTROL'] }] };
+  const l = loopSummary(r);
+  assert.equal(l.status, 'OK'); assert.deepEqual(l.reached, reached);
+  assert.equal(l.items[0].next_state, 'UNKNOWN');
+  assert.equal(loopSummary(null).status, 'UNKNOWN'); assert.equal(loopSummary({ schema: 'khác' }).reached, null, 'sai schema ⇒ không tin');
+  const md = loopSection(l).join('\n');
+  assert.match(md, /LL3 7/); assert.match(md, /\| open-silk:L-233 \| LL3 \| LL4 UNKNOWN \| `NO_RUN_RECEIPT` \|/);
+  assert.match(loopSection(loopSummary(null)).join('\n'), /UNKNOWN/);
+  const sb = (loop) => ({ date: '2026-12-25', target: TARGET, silks: {}, topics: { covered: 1, slots: 2 }, search: { passed: 1, cases: 1 }, freshness: { signature_state: 'VERIFIED' }, experience: { linked_to_silk: 11, closed_loops: 7, loop } });
+  const vi = readmeBlock(sb(l), 'vi'); const en = readmeBlock(sb(l), 'en');
+  assert.ok(!/khép kín/.test(vi) && !/Closed learning loops/.test(en), 'không còn nhãn "khép kín" không kèm đoạn');
+  assert.match(vi, /đỏ\/xanh \(LL3\) \| 7 /); assert.match(vi, /LL4 0 · LL5 0 · LL6 0 · LL7 0/); assert.match(en, /\(LL3\) \| 7 /);
+  assert.match(readmeBlock(sb(loopSummary(null)), 'vi'), /\(LL3\) \| UNKNOWN /, 'không chạy được loop ⇒ UNKNOWN, không lấy closed_loops cũ');
+  const g = withGrowth(sb(l), [{ date: '2026-12-24', experience: { closed_loops: 7 } }]).growth;
+  assert.equal(g.proven_ll3, null, 'lần đo cũ khác định nghĩa ⇒ không so');
+  assert.equal(withGrowth(sb(l), [{ date: '2026-12-24', experience: { loop_reached: { LL3: 6 } } }]).growth.proven_ll3, 1);
 });

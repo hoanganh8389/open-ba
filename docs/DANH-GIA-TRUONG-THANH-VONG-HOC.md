@@ -71,6 +71,8 @@ Mốc so sánh: ngày 2026-12-20 (open-silk PHASE-009 `60-SILK-MATURITY-SCOREBOA
 
 ### N5 — Hai thước đo vênh nhau
 
+> **Đã xử lý (2026-12-24):** chủ duyệt bảy đoạn LL1–LL7 (bizcity-platform Silk Thread §1c, PHASE-003 FL-07). "Vòng khép kín" của Open BA nay là **LL3** (đối chứng đỏ/xanh), đo bằng `silk.mjs loop`; cột "Nối Silk" của Failure Ledger tính từ hai chiều (open-silk #962: 0/199 → 11/199). Số bên dưới giữ nguyên làm ảnh chụp. <!-- [2026-12-24 10:12 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 -->
+
 - "Bài học nối Silk": Open BA đếm 11 (bài học có ghi `trust.<tên>` hoặc tên tệp kiểm), cột "Nối Silk" của Failure Ledger đếm 0 / 199 (theo định nghĩa khác).
 - "Vòng học khép kín": Open BA đếm 7 (sửa + test + đối chứng + Silk + chỉ mục), chuẩn M5 đếm 0 (cần chạy lại sau ≥ 3 ngày và một vòng NO-OP).
 - Cần một định nghĩa chung, nếu không mỗi bảng báo một con số và người đọc không biết tin bảng nào.
