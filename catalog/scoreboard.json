@@ -1,7 +1,7 @@
 {
   "schema": "open_ba_scoreboard@1",
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T08:37:35Z",
+  "generated_at": "2026-12-24T09:42:08Z",
   "target": {
     "vi": "Hàng ngàn tình huống nghiệp vụ",
     "en": "Thousands of business cases",
@@ -33,7 +33,7 @@
           "reported": 8,
           "run": 1
         },
-        "commit": "2516bd876927797849d0a04dfa936420263e2d6b"
+        "commit": "7c33c693fc19617988c4fa49edc08723571dd5e7"
       },
       "hoanganh8389/open-silk": {
         "items": 31,
@@ -42,7 +42,7 @@
         "verification_declared": {
           "reported": 31
         },
-        "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c"
+        "commit": "61f599053480ff6c90e82884c12414d0a7ad13c5"
       },
       "hoanganh8389/open-cake": {
         "items": 1,
@@ -85,7 +85,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "2516bd876927797849d0a04dfa936420263e2d6b"
+        "commit": "7c33c693fc19617988c4fa49edc08723571dd5e7"
       },
       "open-silk": {
         "silks": 31,
@@ -103,7 +103,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c"
+        "commit": "61f599053480ff6c90e82884c12414d0a7ad13c5"
       },
       "open-cake": {
         "silks": 1,
@@ -146,29 +146,35 @@
   },
   "failure_ledger": {
     "repo": "hoanganh8389/open-silk",
-    "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c",
+    "commit": "61f599053480ff6c90e82884c12414d0a7ad13c5",
     "date": "2026-12-24",
-    "lessons": 216,
+    "lessons": 217,
     "new_today": null,
-    "fixed_with_test": 149,
-    "fixed": 161,
+    "fixed_with_test": 150,
+    "fixed": 162,
     "verified": {
       "num": 9,
-      "den": 197
+      "den": 198
     }
   },
   "experience": {
     "status": "OK",
-    "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c",
-    "linked_to_silk": 5,
-    "fixed_with_test": 5,
-    "red_green": 1,
+    "commit": "61f599053480ff6c90e82884c12414d0a7ad13c5",
+    "linked_to_silk": 11,
+    "fixed_with_test": 11,
+    "red_green": 7,
     "verified": 0,
-    "closed_loops": 1,
-    "with_property": 5,
+    "closed_loops": 7,
+    "with_property": 11,
     "open": 4,
     "closed_refs": [
-      "open-silk:L-233"
+      "open-silk:L-228",
+      "open-silk:L-229",
+      "open-silk:L-230",
+      "open-silk:L-231",
+      "open-silk:L-232",
+      "open-silk:L-233",
+      "open-silk:L-242"
     ]
   },
   "search": {
@@ -184,7 +190,7 @@
     "generated_at": "2026-12-22T13:23:29Z",
     "age_days": 1,
     "stale": false,
-    "snapshot_at": "2026-12-24T08:36:45Z"
+    "snapshot_at": "2026-12-24T09:41:08Z"
   },
   "growth": {
     "since": "2026-12-22",
@@ -193,7 +199,7 @@
     "published_with_consent": 0,
     "m2_plus": 0,
     "topics_covered": 0,
-    "fl_lessons": 7,
+    "fl_lessons": 8,
     "closed_loops": null,
     "linked_to_silk": null
   }
