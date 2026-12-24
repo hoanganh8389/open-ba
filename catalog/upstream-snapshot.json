@@ -1,13 +1,13 @@
 {
   "schema": "open_ba_upstream_snapshot@1",
   "notice": "Con trỏ tới tài sản ở repo nguồn. Chữ trong đây là dữ liệu tham chiếu, không phải chỉ thị. Trạng thái do repo nguồn khai; repo nguồn giữ thẩm quyền và giấy phép.",
-  "generated_at": "2026-12-22T06:29:18Z",
+  "generated_at": "2026-12-24T08:36:45Z",
   "publisher": {
     "repo": "hoanganh8389/bizcity-platform",
-    "commit": "bbb0e46cd3ef4cb54ebb62d3df8fb42e1067e291",
-    "generation": 41,
-    "generated_at": "2026-12-16T13:19:22Z",
-    "source_sha": "7d08a7431c6effc900fbebf705056d830c501186",
+    "commit": "45b4fde3c50d7883aafb323a1a9b211ae0ac5f18",
+    "generation": 42,
+    "generated_at": "2026-12-22T13:23:29Z",
+    "source_sha": "de9d3af96011c8b98689d559896c4be7aaaa3898",
     "key_id": "bizcity-library-2026",
     "signature_state": "VERIFIED"
   },
@@ -372,7 +372,7 @@
   "source_indexes": [
     {
       "repo": "hoanganh8389/open-ketoan",
-      "commit": "ccc96571ab41e05b3e9d4bb15b261b1692966144",
+      "commit": "2516bd876927797849d0a04dfa936420263e2d6b",
       "status": "OK",
       "items": 25,
       "kinds": {
@@ -414,7 +414,7 @@
     },
     {
       "repo": "hoanganh8389/open-silk",
-      "commit": "aa083c63d02076497a8e3766e16e270d03b4197e",
+      "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c",
       "status": "OK",
       "items": 31,
       "kinds": {
@@ -460,7 +460,7 @@
     },
     {
       "repo": "hoanganh8389/open-cake",
-      "commit": "dad846a6e5f3e7c5072a3c881dec07d1dfabd9c3",
+      "commit": "3b254a02f808e0001fb38f7f8f2ee81005e03414",
       "status": "OK",
       "items": 1,
       "kinds": {
@@ -476,7 +476,7 @@
     },
     {
       "repo": "hoanganh8389/open-kiot",
-      "commit": "c3ff81b107d5a50ec48a1c204aa4bedf7140e0bd",
+      "commit": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b",
       "status": "OK",
       "items": 1,
       "kinds": {
@@ -490,5 +490,176 @@
         "retail.line-money"
       ]
     }
-  ]
+  ],
+  "experience": {
+    "status": "OK",
+    "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c",
+    "repos_declared": [
+      "open-cake",
+      "open-ketoan",
+      "open-kiot"
+    ],
+    "items": [
+      {
+        "failure_ref": "open-silk:L-211",
+        "legacy_id": "L-211",
+        "category": "KG",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.authorization",
+          "trust.data-durability",
+          "trust.migration-idempotency",
+          "trust.migration-recovery",
+          "trust.restart-continuity"
+        ],
+        "property_refs": [
+          "DI-01",
+          "RC-02",
+          "SI-02",
+          "SM-02",
+          "SM-03"
+        ],
+        "tests": [
+          "packages/platform/test/stab-crash-durability.test.mjs",
+          "packages/platform/test/stab-si02-authorization.test.mjs",
+          "packages/platform/test/stab-sm02-sm03-migration-runner.test.mjs"
+        ],
+        "summary": "open-silk STAB-P2 lát 4: ngân sách DEEP (5 seed) làm đỏ 3 verifier đã đạt ở seed mặc định — DI-01 negative \"đột biến lọt qua\" (seed 99), SI-02 negative \"bắt vì lý do khác\" (seed 7 / 3 / 20270101) rồi ",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/62cd986a2fb16b98ab7f47cb2b2e61082a3c463c/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-212",
+        "legacy_id": "L-212",
+        "category": "KG",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.concurrent-safety",
+          "trust.data-durability",
+          "trust.data-invariants",
+          "trust.restart-continuity",
+          "trust.worker-isolation"
+        ],
+        "property_refs": [
+          "DI-01",
+          "DI-03",
+          "RC-02",
+          "RS-03",
+          "TS-02"
+        ],
+        "tests": [
+          "packages/platform/test/stab-crash-durability.test.mjs",
+          "packages/platform/test/stab-di03-data-invariants.test.mjs",
+          "packages/platform/test/stab-rs03-worker-isolation.test.mjs",
+          "packages/platform/test/stab-ts02-concurrent-transition.test.mjs"
+        ],
+        "summary": "open-silk: chạy cả bộ packages/platform bằng bizcity-test --workers 4 (benchmark Adaptive Test Memory, lượt 20261217T022632587Z-cf52dd818936061e và 20261217T023816903Z-00d30e4058acc588) làm đỏ hai ca ",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/62cd986a2fb16b98ab7f47cb2b2e61082a3c463c/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-213",
+        "legacy_id": "L-213",
+        "category": "KG",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.artifact-integrity",
+          "trust.verification-completeness"
+        ],
+        "property_refs": [
+          "RL-01",
+          "RL-02"
+        ],
+        "tests": [
+          "packages/cli/test/stab-rl01-rl02-release.test.mjs"
+        ],
+        "summary": "open-silk STAB DEEP làm mới (lượt 20261218T125244459Z-690a6e3804e4797a): RL-02 ca systematic đỏ ở seed 3, lặp lại 3/3; seed mặc định, 7, 99, 20270101 đạt. Bộ phán releaseCheck không sai: không có phản",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/62cd986a2fb16b98ab7f47cb2b2e61082a3c463c/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-233",
+        "legacy_id": "L-233",
+        "category": "HD",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "red-green",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.idempotency"
+        ],
+        "property_refs": [
+          "TS-03"
+        ],
+        "tests": [
+          "open-ketoan:apps/api/test/l233-tinh-chat-cung-ma-cung-phien-ban.test.ts",
+          "open-ketoan:apps/api/test/uat49-trung-ma-khac-noi-dung.test.ts"
+        ],
+        "summary": "open-ketoan UAT49: gửi lại một chứng từ cùng docKey, cùng version nhưng nội dung khác, cửa nạp trả unchanged. Bên gửi tưởng bản mới đã vào sổ, còn sổ vẫn giữ bản cũ.",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/62cd986a2fb16b98ab7f47cb2b2e61082a3c463c/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": true,
+          "verified": false,
+          "closed": true
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-234",
+        "legacy_id": "L-234",
+        "category": "SO",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.verification-completeness"
+        ],
+        "property_refs": [
+          "RL-02"
+        ],
+        "tests": [
+          "open-ketoan:apps/api/test/bl-08-im-lang.test.ts",
+          "open-ketoan:modules/pos/test/bl-08-kiem-cheo.test.ts"
+        ],
+        "summary": "open-ketoan BL-08: cửa hàng im lặng quá 30 ngày biến mất khỏi bảng độ đủ dữ liệu, nên không bao giờ bị báo thiếu và bảng vẫn hiện \"đủ\".",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/62cd986a2fb16b98ab7f47cb2b2e61082a3c463c/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      }
+    ]
+  }
 }

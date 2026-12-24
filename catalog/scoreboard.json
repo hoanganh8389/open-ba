@@ -1,7 +1,7 @@
 {
   "schema": "open_ba_scoreboard@1",
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T06:38:05Z",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T08:37:35Z",
   "target": {
     "vi": "Hàng ngàn tình huống nghiệp vụ",
     "en": "Thousands of business cases",
@@ -33,7 +33,7 @@
           "reported": 8,
           "run": 1
         },
-        "commit": "ccc96571ab41e05b3e9d4bb15b261b1692966144"
+        "commit": "2516bd876927797849d0a04dfa936420263e2d6b"
       },
       "hoanganh8389/open-silk": {
         "items": 31,
@@ -42,7 +42,7 @@
         "verification_declared": {
           "reported": 31
         },
-        "commit": "aa083c63d02076497a8e3766e16e270d03b4197e"
+        "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c"
       },
       "hoanganh8389/open-cake": {
         "items": 1,
@@ -51,7 +51,7 @@
         "verification_declared": {
           "reported": 1
         },
-        "commit": "dad846a6e5f3e7c5072a3c881dec07d1dfabd9c3"
+        "commit": "3b254a02f808e0001fb38f7f8f2ee81005e03414"
       },
       "hoanganh8389/open-kiot": {
         "items": 1,
@@ -60,7 +60,7 @@
         "verification_declared": {
           "none": 1
         },
-        "commit": "c3ff81b107d5a50ec48a1c204aa4bedf7140e0bd"
+        "commit": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b"
       }
     },
     "published_with_consent": 13,
@@ -70,11 +70,11 @@
     "m5": 0,
     "maturity_by_repo": {
       "open-ketoan": {
-        "silks": 25,
-        "business": 24,
+        "silks": 27,
+        "business": 26,
         "trust": 1,
         "levels": {
-          "below M1": 25,
+          "below M1": 27,
           "M1": 0,
           "M2": 0,
           "M3": 0,
@@ -85,7 +85,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "ccc96571ab41e05b3e9d4bb15b261b1692966144"
+        "commit": "2516bd876927797849d0a04dfa936420263e2d6b"
       },
       "open-silk": {
         "silks": 31,
@@ -103,7 +103,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "aa083c63d02076497a8e3766e16e270d03b4197e"
+        "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c"
       },
       "open-cake": {
         "silks": 1,
@@ -121,7 +121,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "dad846a6e5f3e7c5072a3c881dec07d1dfabd9c3"
+        "commit": "3b254a02f808e0001fb38f7f8f2ee81005e03414"
       },
       "open-kiot": {
         "silks": 1,
@@ -139,23 +139,37 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "c3ff81b107d5a50ec48a1c204aa4bedf7140e0bd"
+        "commit": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b"
       }
     },
     "verified_cross_repo_reuse": 0
   },
   "failure_ledger": {
     "repo": "hoanganh8389/open-silk",
-    "commit": "aa083c63d02076497a8e3766e16e270d03b4197e",
-    "date": "2026-12-22",
-    "lessons": 209,
+    "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c",
+    "date": "2026-12-24",
+    "lessons": 216,
     "new_today": null,
-    "fixed_with_test": 142,
-    "fixed": 154,
+    "fixed_with_test": 149,
+    "fixed": 161,
     "verified": {
-      "num": 11,
-      "den": 190
+      "num": 9,
+      "den": 197
     }
+  },
+  "experience": {
+    "status": "OK",
+    "commit": "62cd986a2fb16b98ab7f47cb2b2e61082a3c463c",
+    "linked_to_silk": 5,
+    "fixed_with_test": 5,
+    "red_green": 1,
+    "verified": 0,
+    "closed_loops": 1,
+    "with_property": 5,
+    "open": 4,
+    "closed_refs": [
+      "open-silk:L-233"
+    ]
   },
   "search": {
     "cases": 12,
@@ -165,12 +179,22 @@
   },
   "freshness": {
     "publisher": "hoanganh8389/bizcity-platform",
-    "generation": 41,
+    "generation": 42,
     "signature_state": "VERIFIED",
-    "generated_at": "2026-12-16T13:19:22Z",
-    "age_days": 5,
+    "generated_at": "2026-12-22T13:23:29Z",
+    "age_days": 1,
     "stale": false,
-    "snapshot_at": "2026-12-22T06:29:18Z"
+    "snapshot_at": "2026-12-24T08:36:45Z"
   },
-  "growth": null
+  "growth": {
+    "since": "2026-12-22",
+    "source_index_business": 0,
+    "source_index_trust": 0,
+    "published_with_consent": 0,
+    "m2_plus": 0,
+    "topics_covered": 0,
+    "fl_lessons": 7,
+    "closed_loops": null,
+    "linked_to_silk": null
+  }
 }
