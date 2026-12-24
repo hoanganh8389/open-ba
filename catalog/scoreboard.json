@@ -1,7 +1,7 @@
 {
   "schema": "open_ba_scoreboard@1",
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T15:11:44Z",
+  "generated_at": "2026-12-24T16:48:50Z",
   "target": {
     "vi": "Hàng ngàn tình huống nghiệp vụ",
     "en": "Thousands of business cases",
@@ -33,7 +33,7 @@
           "reported": 8,
           "run": 1
         },
-        "commit": "007b535ef03a03575f07ae475fb41638cb1d53d3"
+        "commit": "ddd6f820041e6477afcfee2231d20b6f497a5084"
       },
       "hoanganh8389/open-silk": {
         "items": 31,
@@ -42,7 +42,7 @@
         "verification_declared": {
           "reported": 31
         },
-        "commit": "8e0b2c56aec15bacc03d3552931413b0fdaf9703"
+        "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb"
       },
       "hoanganh8389/open-cake": {
         "items": 1,
@@ -85,7 +85,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "007b535ef03a03575f07ae475fb41638cb1d53d3"
+        "commit": "ddd6f820041e6477afcfee2231d20b6f497a5084"
       },
       "open-silk": {
         "silks": 31,
@@ -103,7 +103,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "8e0b2c56aec15bacc03d3552931413b0fdaf9703"
+        "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb"
       },
       "open-cake": {
         "silks": 1,
@@ -146,24 +146,24 @@
   },
   "failure_ledger": {
     "repo": "hoanganh8389/open-silk",
-    "commit": "8e0b2c56aec15bacc03d3552931413b0fdaf9703",
+    "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
     "date": "2026-12-24",
-    "lessons": 219,
+    "lessons": 226,
     "new_today": null,
-    "fixed_with_test": 151,
-    "fixed": 163,
+    "fixed_with_test": 154,
+    "fixed": 166,
     "verified": {
       "num": 9,
-      "den": 199
+      "den": 202
     }
   },
   "experience": {
     "status": "OK",
-    "commit": "8e0b2c56aec15bacc03d3552931413b0fdaf9703",
+    "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
     "linked_to_silk": 11,
     "fixed_with_test": 11,
     "red_green": 7,
-    "verified": 0,
+    "verified": 7,
     "closed_loops": 7,
     "with_property": 11,
     "open": 4,
@@ -179,8 +179,8 @@
     "loop": {
       "status": "OK",
       "measured_at": {
-        "hoanganh8389/open-silk": "8e0b2c56aec15bacc03d3552931413b0fdaf9703",
-        "hoanganh8389/open-ketoan": "007b535ef03a03575f07ae475fb41638cb1d53d3",
+        "hoanganh8389/open-silk": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
+        "hoanganh8389/open-ketoan": "ddd6f820041e6477afcfee2231d20b6f497a5084",
         "hoanganh8389/open-cake": "3b254a02f808e0001fb38f7f8f2ee81005e03414",
         "hoanganh8389/open-kiot": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b"
       },
@@ -189,7 +189,7 @@
         "LL1": 11,
         "LL2": 11,
         "LL3": 7,
-        "LL4": 0,
+        "LL4": 7,
         "LL5": 0,
         "LL6": 0,
         "LL7": 0
@@ -224,56 +224,56 @@
         },
         {
           "failure_ref": "open-silk:L-228",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-229",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-230",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-231",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-232",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-233",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
@@ -287,11 +287,11 @@
         },
         {
           "failure_ref": "open-silk:L-242",
-          "stage": "LL3",
-          "next": "LL4",
+          "stage": "LL4",
+          "next": "LL5",
           "next_state": "UNKNOWN",
           "blocking": [
-            "NO_RUN_RECEIPT"
+            "SCOPE_NOT_REVIEWED"
           ]
         }
       ]
@@ -310,7 +310,7 @@
     "generated_at": "2026-12-22T13:23:29Z",
     "age_days": 2,
     "stale": false,
-    "snapshot_at": "2026-12-24T15:10:15Z"
+    "snapshot_at": "2026-12-24T16:47:55Z"
   },
   "growth": {
     "since": "2026-12-22",
@@ -319,7 +319,7 @@
     "published_with_consent": 0,
     "m2_plus": 0,
     "topics_covered": 0,
-    "fl_lessons": 10,
+    "fl_lessons": 17,
     "proven_ll3": null,
     "linked_to_silk": null
   }
