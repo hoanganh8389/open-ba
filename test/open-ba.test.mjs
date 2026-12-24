@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCatalog } from '../tools/build-catalog.mjs';
 import { search } from '../tools/search.mjs';
+import { experienceFrom } from '../tools/sync-sources.mjs';
 import { readmeBlock, withGrowth, TARGET } from '../tools/scoreboard.mjs';
 import { readJson, p, norm, playbooks, replaceBlock } from '../tools/lib.mjs';
 
@@ -85,4 +86,35 @@ test('scoreboard: tăng trưởng so với ngày trước đó, không so với 
 test('khối README: thay giữa marker, không có marker thì giữ nguyên', () => {
   assert.equal(replaceBlock('a\n<!-- x:start -->\ncũ\n<!-- x:end -->\nb', 'x', 'mới'), 'a\n<!-- x:start -->\nmới\n<!-- x:end -->\nb');
   assert.equal(replaceBlock('không marker', 'x', 'mới'), 'không marker');
+});
+
+// [2026-12-24 02:31 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP — vòng học Failure Ledger → test tính chất → Silk → Open BA: chỉ con trỏ, khép kín cần đối chứng đỏ/xanh
+const REC = (o = {}) => ({ failureId: 'open-silk:L-233', legacyId: 'L-233', category: 'HD', status: 'đã sửa', learningState: 'candidate', controlProof: 'red-green', rootCauseStatus: 'hypothesis',
+  silks: ['trust.idempotency'], testRefs: [{ name: 'open-ketoan:apps/api/test/l233-tinh-chat.test.ts', status: 'found', paths: ['apps/api/test/l233-tinh-chat.test.ts'] }],
+  symptom: 'gửi lại một chứng từ cùng `docKey`, cùng `version` nhưng nội dung khác, cửa nạp trả `unchanged`. ' + 'x'.repeat(400), rootCause: 'BÍ MẬT không được chép', fix: 'không chép', ...o });
+
+test('kinh nghiệm: chỉ bài học nối Silk; chỉ con trỏ; vòng khép kín cần đã sửa + test + đối chứng đỏ/xanh', () => {
+  const ex = experienceFrom([REC(), REC({ failureId: 'open-silk:L-1', legacyId: 'L-1', silks: [] }), REC({ failureId: 'open-silk:L-2', legacyId: 'L-2', controlProof: 'none' }), REC({ failureId: 'open-silk:L-3', legacyId: 'L-3', status: 'mở' })],
+    { commit: 'a'.repeat(40), silkProps: { 'trust.idempotency': ['TS-03'] } });
+  assert.deepEqual(ex.map((x) => x.failure_ref), ['open-silk:L-2', 'open-silk:L-233', 'open-silk:L-3'], 'bài học chưa nối Silk không vào chỉ mục');
+  const l233 = ex.find((x) => x.failure_ref === 'open-silk:L-233');
+  assert.equal(l233.loop.closed, true); assert.deepEqual(l233.property_refs, ['TS-03']);
+  assert.ok(l233.summary.length <= 200 && !l233.summary.includes('`'));
+  for (const k of ['rootCause', 'fix', 'root_cause', 'symptom']) assert.ok(!(k in l233), `không chép ${k}`);
+  assert.equal(ex.find((x) => x.failure_ref === 'open-silk:L-2').loop.closed, false, 'không có đối chứng đỏ/xanh ⇒ chưa khép');
+  assert.equal(ex.find((x) => x.failure_ref === 'open-silk:L-3').loop.closed, false, 'chưa sửa ⇒ chưa khép');
+  assert.equal(l233.loop.verified, false, 'verified chỉ khi có biên nhận chạy (learningState), không suy từ đối chứng');
+});
+
+test('tra cứu: agent tìm được lỗi đã gặp theo mã và theo mô tả, kèm Silk + test; lỗi chưa khép thì có cảnh báo', () => {
+  const snap = { published_silks: [], experience: { status: 'OK', items: experienceFrom([REC(), REC({ failureId: 'open-silk:L-3', legacyId: 'L-3', status: 'mở', controlProof: 'none', symptom: 'chốt ngày bán khi còn ca chưa nộp tiền' })], { silkProps: { 'trust.idempotency': ['TS-03'] } }) } };
+  const byId = search('L-233', { snap });
+  assert.equal(byId.status, 'FOUND'); assert.equal(byId.failures[0].failure_ref, 'open-silk:L-233');
+  assert.deepEqual(byId.failures[0].silks, ['trust.idempotency']); assert.ok(byId.failures[0].tests[0].startsWith('open-ketoan:'));
+  const byText = search('gửi lại chứng từ cùng docKey cùng version nội dung khác', { snap });
+  assert.equal(byText.failures[0]?.failure_ref, 'open-silk:L-233');
+  const open = search('chốt ngày bán còn ca chưa nộp tiền', { snap });
+  assert.ok(open.failures.some((f) => f.failure_ref === 'open-silk:L-3'));
+  assert.ok(open.warnings.some((w) => w.startsWith('OPEN_FAILURE:')));
+  assert.equal(search('lịch thi đấu bóng đá tuần này', { snap }).status, 'NOT_FOUND');
 });
