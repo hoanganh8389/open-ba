@@ -2,6 +2,9 @@
 
 ## Chưa phát hành
 
+<!-- [2026-12-25 08:17 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 -->
+- CUTOVER: ADR-0008 duyệt 2026-12-25, C1 ở bizcity-platform #316. Q-OBA-1 khoá cũ với `key_id` mới: `config/trusted-keys.json` thêm `open-ba-library-2026` (cùng khoá công khai, gắn `hoanganh8389/open-ba`). Q-OBA-2 theo đề xuất.
+
 <!-- [2026-12-25 07:49 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES -->
 - Trang nghiệp vụ, bước 1 (docs/TRANG-NGHIEP-VU.md mục 8): hợp đồng nguồn trang `open_ba_page_source@1` (docs/OPEN-BA-PAGE-v1.md), bộ kiểm `tools/pages.mjs` chạy trong `npm run check`, nguồn trang đầu tiên `trang/multi.internal.json` (chuyển kho nội bộ và loại trừ nội bộ, số liệu mẫu), mockup `docs/mockups/trang-nghiep-vu.html`. Chữ là dữ liệu (không HTML, không link ngoài `sources`), chặn số giống mã số thuế, không ghi trạng thái tay. Chưa dựng mô hình trang, chưa có gì trên bizcity.vn.
 
