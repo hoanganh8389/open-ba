@@ -1,7 +1,7 @@
 {
   "schema": "open_ba_scoreboard@1",
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T16:48:50Z",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T12:32:23Z",
   "target": {
     "vi": "Hàng ngàn tình huống nghiệp vụ",
     "en": "Thousands of business cases",
@@ -21,19 +21,19 @@
     "p0_reviewed": 0
   },
   "silks": {
-    "source_index_business": 26,
+    "source_index_business": 29,
     "source_index_trust": 32,
     "source_index_by_repo": {
       "hoanganh8389/open-ketoan": {
-        "items": 25,
-        "business": 24,
+        "items": 28,
+        "business": 27,
         "trust": 1,
         "verification_declared": {
-          "none": 16,
-          "reported": 8,
-          "run": 1
+          "none": 17,
+          "reported": 9,
+          "run": 2
         },
-        "commit": "ddd6f820041e6477afcfee2231d20b6f497a5084"
+        "commit": "70de1a3ecf87c8f7600e717d20abef6557888325"
       },
       "hoanganh8389/open-silk": {
         "items": 31,
@@ -42,7 +42,7 @@
         "verification_declared": {
           "reported": 31
         },
-        "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb"
+        "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d"
       },
       "hoanganh8389/open-cake": {
         "items": 1,
@@ -70,11 +70,11 @@
     "m5": 0,
     "maturity_by_repo": {
       "open-ketoan": {
-        "silks": 27,
-        "business": 26,
+        "silks": 28,
+        "business": 27,
         "trust": 1,
         "levels": {
-          "below M1": 27,
+          "below M1": 28,
           "M1": 0,
           "M2": 0,
           "M3": 0,
@@ -85,7 +85,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "ddd6f820041e6477afcfee2231d20b6f497a5084"
+        "commit": "70de1a3ecf87c8f7600e717d20abef6557888325"
       },
       "open-silk": {
         "silks": 31,
@@ -103,7 +103,7 @@
         "m4_plus": 0,
         "m5": 0,
         "verified_cross_repo_reuse": 0,
-        "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb"
+        "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d"
       },
       "open-cake": {
         "silks": 1,
@@ -146,41 +146,45 @@
   },
   "failure_ledger": {
     "repo": "hoanganh8389/open-silk",
-    "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
-    "date": "2026-12-24",
+    "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
+    "date": "2026-12-25",
     "lessons": 226,
     "new_today": null,
     "fixed_with_test": 154,
     "fixed": 166,
     "verified": {
-      "num": 9,
+      "num": 11,
       "den": 202
     }
   },
   "experience": {
     "status": "OK",
-    "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
+    "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
     "linked_to_silk": 11,
     "fixed_with_test": 11,
-    "red_green": 7,
-    "verified": 7,
-    "closed_loops": 7,
+    "red_green": 11,
+    "verified": 11,
+    "closed_loops": 11,
     "with_property": 11,
-    "open": 4,
+    "open": 0,
     "closed_refs": [
+      "open-silk:L-211",
+      "open-silk:L-212",
+      "open-silk:L-213",
       "open-silk:L-228",
       "open-silk:L-229",
       "open-silk:L-230",
       "open-silk:L-231",
       "open-silk:L-232",
       "open-silk:L-233",
+      "open-silk:L-234",
       "open-silk:L-242"
     ],
     "loop": {
       "status": "OK",
       "measured_at": {
-        "hoanganh8389/open-silk": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
-        "hoanganh8389/open-ketoan": "ddd6f820041e6477afcfee2231d20b6f497a5084",
+        "hoanganh8389/open-silk": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
+        "hoanganh8389/open-ketoan": "70de1a3ecf87c8f7600e717d20abef6557888325",
         "hoanganh8389/open-cake": "3b254a02f808e0001fb38f7f8f2ee81005e03414",
         "hoanganh8389/open-kiot": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b"
       },
@@ -188,8 +192,8 @@
       "reached": {
         "LL1": 11,
         "LL2": 11,
-        "LL3": 7,
-        "LL4": 7,
+        "LL3": 11,
+        "LL4": 11,
         "LL5": 0,
         "LL6": 0,
         "LL7": 0
@@ -197,29 +201,29 @@
       "items": [
         {
           "failure_ref": "open-silk:L-211",
-          "stage": "LL2",
-          "next": "LL3",
-          "next_state": "FAIL",
+          "stage": "LL4",
+          "next": "LL5",
+          "next_state": "UNKNOWN",
           "blocking": [
-            "NO_CONTROL"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-212",
-          "stage": "LL2",
-          "next": "LL3",
-          "next_state": "FAIL",
+          "stage": "LL4",
+          "next": "LL5",
+          "next_state": "UNKNOWN",
           "blocking": [
-            "NO_CONTROL"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
           "failure_ref": "open-silk:L-213",
-          "stage": "LL2",
-          "next": "LL3",
-          "next_state": "FAIL",
+          "stage": "LL4",
+          "next": "LL5",
+          "next_state": "UNKNOWN",
           "blocking": [
-            "NO_CONTROL"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
@@ -278,11 +282,11 @@
         },
         {
           "failure_ref": "open-silk:L-234",
-          "stage": "LL2",
-          "next": "LL3",
-          "next_state": "FAIL",
+          "stage": "LL4",
+          "next": "LL5",
+          "next_state": "UNKNOWN",
           "blocking": [
-            "NO_CONTROL"
+            "SCOPE_NOT_REVIEWED"
           ]
         },
         {
@@ -310,17 +314,17 @@
     "generated_at": "2026-12-22T13:23:29Z",
     "age_days": 2,
     "stale": false,
-    "snapshot_at": "2026-12-24T16:47:55Z"
+    "snapshot_at": "2026-12-25T12:30:35Z"
   },
   "growth": {
-    "since": "2026-12-22",
-    "source_index_business": 0,
+    "since": "2026-12-24",
+    "source_index_business": 3,
     "source_index_trust": 0,
     "published_with_consent": 0,
     "m2_plus": 0,
     "topics_covered": 0,
-    "fl_lessons": 17,
-    "proven_ll3": null,
-    "linked_to_silk": null
+    "fl_lessons": 0,
+    "proven_ll3": 4,
+    "linked_to_silk": 0
   }
 }
