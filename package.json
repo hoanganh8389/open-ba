@@ -13,6 +13,7 @@
     "eval": "node tools/eval.mjs",
     "scoreboard": "node tools/scoreboard.mjs",
     "pages": "node tools/build-pages.mjs",
-    "check": "node tools/build-catalog.mjs --check && node tools/eval.mjs && node tools/pages.mjs --check && node tools/build-pages.mjs --check && node --test \"test/*.test.mjs\""
+    "check": "node tools/build-catalog.mjs --check && node tools/eval.mjs && node tools/pages.mjs --check && node tools/build-pages.mjs --check && node --test \"test/*.test.mjs\"",
+    "mirror": "node tools/library-mirror.mjs"
   }
 }

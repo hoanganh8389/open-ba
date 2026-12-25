@@ -2,6 +2,9 @@
 
 ## Chưa phát hành
 
+<!-- [2026-12-25 08:22 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C3 -->
+- CUTOVER C3: `library/` chiếu từ thư viện đã ký của Platform (thế hệ 42 @ `de9d3af9`, 82 tệp) bằng `tools/library-mirror.mjs` (`npm run mirror`); `library/manifest.json` của open-ba thế hệ 43, ký `open-ba-library-2026` bằng công cụ Platform. `.gitattributes`: `library/** -text`. Plugin vẫn đọc Platform tới C4.
+
 <!-- [2026-12-25 08:17 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 -->
 - CUTOVER: ADR-0008 duyệt 2026-12-25, C1 ở bizcity-platform #316. Q-OBA-1 khoá cũ với `key_id` mới: `config/trusted-keys.json` thêm `open-ba-library-2026` (cùng khoá công khai, gắn `hoanganh8389/open-ba`). Q-OBA-2 theo đề xuất.
 

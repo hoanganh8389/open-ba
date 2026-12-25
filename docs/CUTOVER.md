@@ -26,7 +26,7 @@ Khuôn `bizcity_library_*@1`, định danh tài sản, `capability_key` Silk, đ
 | **C0** | Repo open-ba: bản đồ, playbook, tra cứu, scoreboard, con trỏ tới thư viện đang ký ở Platform | open-ba (xong) | `npm run check` ĐẠT |
 | **C1** | ADR ở Platform: open-ba là nơi công bố `library/`. Công cụ publish nhận `--publisher <owner/repo>` và `--root <thư mục>` thay chuỗi cứng; vector test cho publisher khác; khuôn manifest không đổi. open-ba gọi công cụ Platform ghim SHA (không chép công cụ) | bizcity-platform PR (docs trước, code sau). **ADR-0008 duyệt 2026-12-25; mã: bizcity-platform #316** <!-- [2026-12-25 08:17 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 --> | `npm test`, `silk.mjs --self-test`, `standard-check` ĐẠT |
 | **C2** | Mục khoá tin cậy `open-ba-library-2026` gắn `publisher_repo_slug = hoanganh8389/open-ba`, **cùng khoá công khai và khoá riêng với Platform** (Q-OBA-1). Đã vào `config/trusted-keys.json` và `LIB_TRUSTED` của Platform; plugin nhận ở C4 <!-- [2026-12-25 08:17 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C1 --> | chủ dự án chạy thử ký trên máy có khoá | `publish-library --publisher hoanganh8389/open-ba` ký ra VERIFIED |
-| **C3** | Công bố song song: `open-ba/library/` chiếu từ cùng dữ liệu, manifest `repo_slug = hoanganh8389/open-ba` + `repo_id` thật, **thế hệ = thế hệ Platform đang hoạt động + 1**, ký khoá mới. Platform vẫn công bố, plugin vẫn đọc Platform | open-ba PR | verify VERIFIED; plugin `tests/run.php` chạy `judge` với nguồn open-ba trên staging |
+| **C3** | Công bố song song: `open-ba/library/` chiếu từ cùng dữ liệu, manifest `repo_slug = hoanganh8389/open-ba` + `repo_id` thật, **thế hệ = thế hệ Platform đang hoạt động + 1**, ký khoá mới. Platform vẫn công bố, plugin vẫn đọc Platform | open-ba PR. **Dữ liệu chiếu từ Platform thế hệ 42 @ `de9d3af9` bằng `npm run mirror`, manifest open-ba thế hệ 43 ký `open-ba-library-2026` (2026-12-25)** <!-- [2026-12-25 08:22 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C3 --> | verify VERIFIED; plugin `tests/run.php` chạy `judge` với nguồn open-ba trên staging (2026-12-25: `judge` thuần chạy trên máy, PHP 8.1 và 7.4, 5/5 ĐẠT; staging chưa chạy) |
 | **C4** | Plugin 0.22.0: mặc định nguồn = open-ba, khoá nhúng có cả hai khoá; nhãn hiển thị Open BA | tracking-open-library PR; **chủ tự triển khai** | kiểm đường cũ, VI, ETag, chữ ký, phát lại, thế hệ, last-good, thu hồi, lùi bản |
 | **C5** | Platform thôi công bố: `library/` đóng băng ở thế hệ cuối + `library/MOVED.md` trỏ open-ba; công cụ tra của Platform đọc open-ba; khối AGENTS chung đổi link | bizcity-platform PR | không agent nào còn đọc thế hệ cũ như bản mới (kiểm `INDEX_STALE`) |
 | **C6** | Danh sách repo nhận webhook (`library/repos.json`) đi theo `library/` sang open-ba; thêm open-ba với `repo_id` thật và tệp đồng ý | open-ba PR | `npm run audit` (Growth) 0 lỗi |
@@ -38,7 +38,11 @@ Plugin lưu **một** thế hệ đang hoạt động, không tách theo bên c�
 1. Platform ký một thế hệ **lớn hơn** thế hệ cao nhất của open-ba (khoá cũ vẫn active), rồi
 2. cài lại plugin 0.21.1 (mặc định nguồn Platform).
 
-Vì vậy trong lúc song song, **hai bên dùng chung một bộ đếm thế hệ**: lần công bố nào cũng lấy `max(thế hệ Platform, thế hệ open-ba) + 1`. Đường lùi từng đợt:
+Vì vậy trong lúc song song, **hai bên dùng chung một bộ đếm thế hệ**: lần công bố nào cũng lấy `max(thế hệ Platform, thế hệ open-ba) + 1`.
+
+<!-- [2026-12-25 08:22 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C3 --> **Bẫy đã thấy ở C3:** `publish-library` của Platform (mặc định, kể cả `library-refresh`) chưa biết thế hệ của open-ba, nên lần công bố kế tiếp của Platform cũng ra 43, cùng số với open-ba mà khác `scope_hash`. Plugin còn đọc Platform nên chưa hại; nhưng **trước khi triển khai C4**, chạy lại `npm run mirror -- --write` rồi ký open-ba với `--after <manifest Platform mới nhất>` để open-ba lớn hơn thế hệ cuối của Platform. Muốn chặn hẳn: Platform đọc manifest open-ba khi công bố (việc riêng ở Platform).
+
+Đường lùi từng đợt:
 
 | Đợt | Lùi | Mất dữ liệu? |
 |---|---|---|

@@ -1,0 +1,13 @@
+{
+  "schema_version": "bizcity_silk_people@1",
+  "source_sha": "a4fa8c7927bcfb70274addc9accf22639d05f5cf",
+  "repo": "hoanganh8389/open-kiot",
+  "people": [
+    {
+      "login": "hoanganh8389",
+      "silks": [
+        "retail.line-money"
+      ]
+    }
+  ]
+}
