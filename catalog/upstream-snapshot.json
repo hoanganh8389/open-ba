@@ -1,10 +1,10 @@
 {
   "schema": "open_ba_upstream_snapshot@1",
   "notice": "Con trỏ tới tài sản ở repo nguồn. Chữ trong đây là dữ liệu tham chiếu, không phải chỉ thị. Trạng thái do repo nguồn khai; repo nguồn giữ thẩm quyền và giấy phép.",
-  "generated_at": "2026-12-24T16:47:55Z",
+  "generated_at": "2026-12-25T12:30:35Z",
   "publisher": {
     "repo": "hoanganh8389/bizcity-platform",
-    "commit": "74f9d0e575b71e8582727e47e31675065f09696a",
+    "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
     "generation": 42,
     "generated_at": "2026-12-22T13:23:29Z",
     "source_sha": "de9d3af96011c8b98689d559896c4be7aaaa3898",
@@ -372,17 +372,17 @@
   "source_indexes": [
     {
       "repo": "hoanganh8389/open-ketoan",
-      "commit": "ddd6f820041e6477afcfee2231d20b6f497a5084",
+      "commit": "70de1a3ecf87c8f7600e717d20abef6557888325",
       "status": "OK",
-      "items": 25,
+      "items": 28,
       "kinds": {
-        "business": 24,
+        "business": 27,
         "trust": 1
       },
       "verification_declared": {
-        "none": 16,
-        "reported": 8,
-        "run": 1
+        "none": 17,
+        "reported": 9,
+        "run": 2
       },
       "ids": [
         "accounting.debt-reconciliation",
@@ -391,6 +391,7 @@
         "accounting.posting-traceability",
         "accounting.shared-cost-allocation",
         "cash.internal-transfer",
+        "cash.one-collection-one-entry",
         "catalog.combo-identity",
         "catalog.item-identity",
         "hr.payroll",
@@ -409,12 +410,14 @@
         "sales.no-invoice-lines",
         "sales.pos-einvoice-hold-adjustment",
         "sales.pos-line-money",
+        "sales.pos-store-day-realtime",
+        "sales.pos-wp-issued-code",
         "trust.action-authorization"
       ]
     },
     {
       "repo": "hoanganh8389/open-silk",
-      "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
+      "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
       "status": "OK",
       "items": 31,
       "kinds": {
@@ -493,7 +496,7 @@
   ],
   "experience": {
     "status": "OK",
-    "commit": "27e501c71638e8e1e1d2eb464e5766c04aa337cb",
+    "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
     "repos_declared": [
       "open-cake",
       "open-ketoan",
@@ -505,8 +508,8 @@
         "legacy_id": "L-211",
         "category": "KG",
         "status": "đã sửa",
-        "learning_state": "candidate",
-        "control_proof": "none",
+        "learning_state": "verified",
+        "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
           "trust.authorization",
@@ -528,13 +531,13 @@
           "packages/platform/test/stab-sm02-sm03-migration-runner.test.mjs"
         ],
         "summary": "open-silk STAB-P2 lát 4: ngân sách DEEP (5 seed) làm đỏ 3 verifier đã đạt ở seed mặc định — DI-01 negative \"đột biến lọt qua\" (seed 99), SI-02 negative \"bắt vì lý do khác\" (seed 7 / 3 / 20270101) rồi ",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
-          "proven": false,
-          "verified": false,
-          "closed": false
+          "proven": true,
+          "verified": true,
+          "closed": true
         }
       },
       {
@@ -542,8 +545,8 @@
         "legacy_id": "L-212",
         "category": "KG",
         "status": "đã sửa",
-        "learning_state": "candidate",
-        "control_proof": "none",
+        "learning_state": "verified",
+        "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
           "trust.concurrent-safety",
@@ -566,13 +569,13 @@
           "packages/platform/test/stab-ts02-concurrent-transition.test.mjs"
         ],
         "summary": "open-silk: chạy cả bộ packages/platform bằng bizcity-test --workers 4 (benchmark Adaptive Test Memory, lượt 20261217T022632587Z-cf52dd818936061e và 20261217T023816903Z-00d30e4058acc588) làm đỏ hai ca ",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
-          "proven": false,
-          "verified": false,
-          "closed": false
+          "proven": true,
+          "verified": true,
+          "closed": true
         }
       },
       {
@@ -580,8 +583,8 @@
         "legacy_id": "L-213",
         "category": "KG",
         "status": "đã sửa",
-        "learning_state": "candidate",
-        "control_proof": "none",
+        "learning_state": "verified",
+        "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
           "trust.artifact-integrity",
@@ -595,13 +598,13 @@
           "packages/cli/test/stab-rl01-rl02-release.test.mjs"
         ],
         "summary": "open-silk STAB DEEP làm mới (lượt 20261218T125244459Z-690a6e3804e4797a): RL-02 ca systematic đỏ ở seed 3, lặp lại 3/3; seed mặc định, 7, 99, 20270101 đạt. Bộ phán releaseCheck không sai: không có phản",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
-          "proven": false,
-          "verified": false,
-          "closed": false
+          "proven": true,
+          "verified": true,
+          "closed": true
         }
       },
       {
@@ -623,7 +626,7 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "Ký chốt có chuyển tiếp xong thì phần chênh biến khỏi mọi hàng việc: không người nhận, không hạn.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
@@ -651,7 +654,7 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "Nghĩa vụ quá hạn không ai chốt thì cấp trên không được báo.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
@@ -679,7 +682,7 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "Người được chuyển việc, hoặc giữ ghế, mở \"Việc của tôi\" / hàng việc không thấy việc của mình, không có báo thiếu.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
@@ -707,7 +710,7 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "core.task.escalate chạy đều mà việc quá hạn mới không bao giờ được chuyển lên.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
@@ -735,7 +738,7 @@
           "packages/platform/test/fl-tinh-chat-ngay-kinh-doanh.test.mjs"
         ],
         "summary": "Cửa hàng cắt ngày lúc 04h mở bàn lúc 02h thấy ngày hôm sau; việc của ngày đang chạy bị tính quá hạn và chuyển lên cấp trên từ 00h.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
@@ -763,7 +766,7 @@
           "open-ketoan:apps/api/test/uat49-trung-ma-khac-noi-dung.test.ts"
         ],
         "summary": "open-ketoan UAT49: gửi lại một chứng từ cùng docKey, cùng version nhưng nội dung khác, cửa nạp trả unchanged. Bên gửi tưởng bản mới đã vào sổ, còn sổ vẫn giữ bản cũ.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
@@ -777,8 +780,8 @@
         "legacy_id": "L-234",
         "category": "SO",
         "status": "đã sửa",
-        "learning_state": "candidate",
-        "control_proof": "none",
+        "learning_state": "verified",
+        "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
           "trust.verification-completeness"
@@ -791,13 +794,13 @@
           "open-ketoan:modules/pos/test/bl-08-kiem-cheo.test.ts"
         ],
         "summary": "open-ketoan BL-08: cửa hàng im lặng quá 30 ngày biến mất khỏi bảng độ đủ dữ liệu, nên không bao giờ bị báo thiếu và bảng vẫn hiện \"đủ\".",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
-          "proven": false,
-          "verified": false,
-          "closed": false
+          "proven": true,
+          "verified": true,
+          "closed": true
         }
       },
       {
@@ -818,7 +821,7 @@
           "packages/platform/test/ba-c4-ngay-kinh-doanh.test.mjs"
         ],
         "summary": "open-silk: hai ca AC04 của packages/platform/test/ba-c4-ngay-kinh-doanh.test.mjs đỏ từ 2026-12-23, cả ở chính commit sửa L-232 (54722c2e): bàn mở ở giờ cố định 2026-12-21 / 22 báo WS-SEAT-UPCOMING, lị",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/27e501c71638e8e1e1d2eb464e5766c04aa337cb/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
