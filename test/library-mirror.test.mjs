@@ -14,6 +14,8 @@ test('library-mirror: diff thấy tệp thêm, đổi, thừa; manifest.json kh�
     writeFileSync(join(root, 'library/index.json'), 'cu');
     writeFileSync(join(root, 'library/thua.json'), 'x');
     writeFileSync(join(root, 'library/_silk/a.json'), 'giu');
+    mkdirSync(join(root, 'library/_ba'), { recursive: true }); // [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b — library/_ba/ của open-ba: không tính là thừa
+    writeFileSync(join(root, 'library/_ba/index.json'), '{}');
     assert.deepEqual(localFiles(root), ['library/_silk/a.json', 'library/index.json', 'library/thua.json']);
     const want = new Map([['library/index.json', Buffer.from('moi')], ['library/_silk/a.json', Buffer.from('giu')], ['library/_silk/b.json', Buffer.from('b')]]);
     assert.deepEqual(diff(want, root), { add: ['library/_silk/b.json'], change: ['library/index.json'], remove: ['library/thua.json'] });

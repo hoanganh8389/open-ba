@@ -85,7 +85,7 @@ Mockup cách trang hiện trên bizcity.vn: [`docs/mockups/trang-nghiep-vu.html`
 
 <!-- [2026-12-25 07:55 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — bước 2: chốt open_ba_page@1 theo bản dựng thật -->
 
-Tệp: `catalog/pages/<topic>.json` và mục lục `catalog/pages/index.json` (`open_ba_pages_index@1`: 20 miền, mọi chủ đề, `page` là đường dẫn hoặc `null`). Dựng bằng `npm run pages`; `node tools/build-pages.mjs --check` (trong `npm run check`) báo lỗi khi bản đã commit lệch bản dựng lại. Bản dựng không chứa giờ chạy: cùng nguồn ra cùng byte.
+Tệp: `library/_ba/<topic>.json` và mục lục `library/_ba/index.json` <!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b --> (trước 2b ở `catalog/pages/`) (`open_ba_pages_index@1`: 20 miền, mọi chủ đề, `page` là đường dẫn hoặc `null`). Dựng bằng `npm run pages`; `node tools/build-pages.mjs --check` (trong `npm run check`) báo lỗi khi bản đã commit lệch bản dựng lại. Bản dựng không chứa giờ chạy: cùng nguồn ra cùng byte.
 
 Đầu vào duy nhất ngoài nguồn trang là snapshot do `npm run sync` ghi. Bộ dựng không đọc repo nguồn, không gọi mạng.
 
@@ -125,5 +125,5 @@ Silk là `public` khi nằm trong thư viện có ký, chữ ký `VERIFIED` và 
 
 ### 4.3 Chưa có
 
-- Ký và công bố `library/_ba/` (cần CUTOVER C3: open-ba có khoá và thế hệ riêng). Đến lúc đó plugin chưa được đọc `catalog/pages/`.
+- ~~Ký và công bố `library/_ba/`~~: xong ở 2b <!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b -->: `library/_ba/` nằm trong manifest có ký của open-ba. Plugin đọc được từ C4 (đổi nguồn sang open-ba); trước đó nó vẫn đọc Platform.
 - Bản tiếng Anh của nội dung trang: nguồn trang chỉ có tiếng Việt (`language: "vi"`). Nhãn và tên miền / chủ đề đã có tiếng Anh. Trang `/en/` hiện nội dung tiếng Việt kèm thông báo cho tới khi nguồn trang có bản dịch.

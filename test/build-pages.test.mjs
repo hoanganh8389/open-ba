@@ -72,11 +72,11 @@ test('chữ ký thư viện không VERIFIED hoặc bản băm hỏng ⇒ không 
   }
 });
 
-test('dựng lại từ cùng nguồn ra đúng byte, khớp catalog/pages đã commit', () => {
+test('dựng lại từ cùng nguồn ra đúng byte, khớp library/_ba đã commit', () => {
   const a = buildAll(); const b = buildAll();
   assert.deepEqual(a.errors, []);
   assert.deepEqual([...a.files], [...b.files]);
-  for (const [f, s] of a.files) assert.equal(readFileSync(p('catalog/pages', f), 'utf8'), s, f);
+  for (const [f, s] of a.files) assert.equal(readFileSync(p('library/_ba', f), 'utf8'), s, f);
   const idx = JSON.parse(a.files.get('index.json'));
   assert.equal(idx.topics, rows.length);
   assert.equal(idx.domains.flatMap((d) => d.topics).filter((t) => t.page).length, idx.pages);

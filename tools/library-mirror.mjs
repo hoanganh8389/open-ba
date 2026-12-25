@@ -14,6 +14,8 @@ import { p, isMain } from './lib.mjs';
 import { signatureState } from './sync-sources.mjs';
 
 const MANIFEST = 'library/manifest.json';
+// [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b — library/_ba/ là của riêng open-ba (mô hình trang nghiệp vụ): bộ chiếu không đụng, Platform không được có
+export const OWN = 'library/_ba/';
 const PLATFORM = 'hoanganh8389/bizcity-platform';
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const git = (dir, args, enc = 'utf8') => execFileSync('git', ['-C', dir, ...args], { encoding: enc, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -24,7 +26,7 @@ export function localFiles(root = p()) {
   if (!existsSync(base)) return out;
   const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); if (e.isDirectory()) walk(f); else out.push(relative(root, f).replace(/\\/g, '/')); } };
   walk(base);
-  return out.filter((f) => f !== MANIFEST).sort();
+  return out.filter((f) => f !== MANIFEST && !f.startsWith(OWN)).sort();
 }
 
 /** Đọc manifest Platform ở ref, kiểm chữ ký, lấy từng tệp ở source_sha và so băm. Trả { manifest, files: Map<đường, Buffer>, errors }. */
@@ -38,6 +40,7 @@ export function readPlatform(platformDir, ref = 'origin/main') {
   if (state !== 'VERIFIED') errors.push(`chữ ký manifest Platform: ${state} (cần VERIFIED bằng config/trusted-keys.json)`);
   const files = new Map();
   for (const f of m.files ?? []) {
+    if (f.path.startsWith(OWN)) { errors.push(`${f.path}: Platform không được công bố ${OWN} (của open-ba)`); continue; }
     if (!/^library\/[A-Za-z0-9._/-]+$/.test(f.path) || f.path.split('/').some((s) => s === '..' || s === '.' || s === '') || f.path === MANIFEST) { errors.push(`đường tệp lạ trong manifest: ${f.path}`); continue; }
     let b; try { b = git(platformDir, ['show', `${m.source_sha}:${f.path}`], 'buffer'); } catch { errors.push(`${f.path}: không có ở ${String(m.source_sha).slice(0, 8)}`); continue; }
     if (b.length !== f.size || sha256(b) !== f.sha256) { errors.push(`${f.path}: băm / cỡ khác manifest`); continue; }

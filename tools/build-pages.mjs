@@ -1,5 +1,5 @@
 // Dựng mô hình trang nghiệp vụ open_ba_page@1 từ trang/<chủ đề>.json + catalog/upstream-snapshot.json (docs/OPEN-BA-PAGE-v1.md mục 4).
-//   node tools/build-pages.mjs           ghi catalog/pages/<chủ đề>.json và catalog/pages/index.json
+//   node tools/build-pages.mjs           ghi library/_ba/<chủ đề>.json và library/_ba/index.json (công bố có ký cùng library/, 2b)
 //   node tools/build-pages.mjs --check   chỉ so: bản đã ghi lệch bản dựng lại ⇒ thoát mã 1 (CI)
 // Trạng thái tiến độ suy từ bằng chứng (deriveStatus), không ai gõ tay. Nội dung Silk không chép: trang chỉ mang con trỏ,
 // tên và ý định của Silk đã công bố kèm đồng ý; plugin lấy chữ quy tắc từ bản Silk có ký nó đã giữ.
@@ -13,7 +13,8 @@ import { checkSource } from './pages.mjs';
 
 export const PAGE_SCHEMA = 'open_ba_page@1';
 export const INDEX_SCHEMA = 'open_ba_pages_index@1';
-const OUT = p('catalog/pages');
+// [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b — mô hình trang nằm trong library/ của open-ba (ký cùng manifest), không còn bản ở catalog/pages
+const OUT = p('library/_ba');
 
 /** Một chỗ duy nhất cho chữ của nhãn: plugin không tự đặt chữ khác. */
 export const STATUS = {
@@ -160,9 +161,9 @@ if (isMain(import.meta.url)) {
   const extra = onDisk.filter((f) => !files.has(f));
   if (check) {
     if (drift.length || extra.length) {
-      for (const f of drift) console.error(`catalog/pages/${f}: lệch bản dựng lại`);
-      for (const f of extra) console.error(`catalog/pages/${f}: không có nguồn trang`);
-      console.error('MÔ HÌNH TRANG KHÔNG ĐẠT: chạy node tools/build-pages.mjs rồi commit'); process.exit(1);
+      for (const f of drift) console.error(`library/_ba/${f}: lệch bản dựng lại`);
+      for (const f of extra) console.error(`library/_ba/${f}: không có nguồn trang`);
+      console.error('MÔ HÌNH TRANG KHÔNG ĐẠT: chạy node tools/build-pages.mjs, commit, rồi ký lại manifest (docs/CUTOVER.md)'); process.exit(1);
     }
     console.log(`MÔ HÌNH TRANG ĐẠT: ${files.size - 1} trang`);
   } else {
