@@ -2,7 +2,9 @@
 
 <!-- [2026-12-25 07:37 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — phân tích và đề xuất: menu /open-ba/ và trang nghiệp vụ sinh tự động từ Silk -->
 
-**Trạng thái: đề xuất, chờ chủ dự án quyết (mục 9).** Chưa có mã. Không đổi đường dẫn website, không triển khai.
+**Trạng thái: đã chốt** (chủ dự án 2026-12-25: "đồng ý theo đề xuất", cả sáu câu ở mục 9). Đang làm bước 1 (mục 8). Không đổi đường dẫn website, không triển khai tự động.
+
+<!-- [2026-12-25 07:41 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — chủ chốt cả sáu câu theo đề xuất -->
 
 ## 1. Yêu cầu
 
@@ -74,7 +76,7 @@ Kết luận: Silk hiện chỉ đủ dữ liệu cho khoảng một phần ba t
 
 ```text
 open-ketoan: Silk (.silk.md, sharing: library) + quy tắc + bằng chứng
-open-ba:     trang/<topic>.md  (chủ đề, Silk dùng, luồng, bảng hai sổ, màn, ví dụ)  ── nguồn, người viết
+open-ba:     trang/<topic>.json  (chủ đề, Silk dùng, luồng, bảng hai sổ, màn, ví dụ)  ── nguồn, người viết
                  │  npm run build (open-ba)
                  ▼
 catalog/pages/<topic>.json   open_ba_page@1  (sinh, không sửa tay; Silk chưa đồng ý ⇒ chỉ còn tên + link repo)
@@ -143,16 +145,18 @@ Trang không bao giờ ghi "đã lên hệ thống" khi không có nguồn chứ
 
 | Bước | Việc | Repo | Kiểm |
 |---|---|---|---|
-| 1 | Hợp đồng `open_ba_page@1` (schema + ví dụ) và nguồn trang đầu tiên `trang/multi.internal.md`, dựng từ playbook có sẵn + Silk đã đồng ý; mockup HTML của trang `/open-ba/` và một trang chủ đề, đủ ca bình thường / thiếu dữ liệu / Silk chưa đồng ý | open-ba | `npm run check`; chủ duyệt mockup |
+| 1 | Hợp đồng `open_ba_page@1` (schema + ví dụ) và nguồn trang đầu tiên `trang/multi.internal.json`, dựng từ playbook có sẵn + Silk đã đồng ý; mockup HTML của trang `/open-ba/` và một trang chủ đề, đủ ca bình thường / thiếu dữ liệu / Silk chưa đồng ý | open-ba | `npm run check`; chủ duyệt mockup |
 | 2 | `npm run build` sinh `catalog/pages/*.json`, gồm trạng thái suy từ bằng chứng; công bố có ký vào `library/_ba/` | open-ba (sau C3) hoặc bizcity-platform | vector test cho mô hình trang; verify VERIFIED |
 | 3 | Plugin: đồng bộ `_ba`, luật `/open-ba/…`, khuôn vẽ các phần tử cho phép, bản vi / en | tracking-open-library | `tests/run.php`; tự kiểm trên trình duyệt (bảng PASS / FAIL / SKIP) |
 | 4 | Chủ dự án triển khai, thêm mục menu; ghi kết quả | bizcity.vn | kiểm từ ngoài: trang 200, không có HTML lạ, nhãn trạng thái đúng |
 
 Song song, ở open-ketoan (lane nghiệp vụ, không thuộc việc này): đồng ý cho hai Silk còn `repo`, lập Silk cho ACC99L / ACC99H.
 
-## 9. Điều cần quyết
+## 9. Điều đã quyết
 
-| Mã | Câu hỏi | Đề xuất | Chặn bước |
+Chủ dự án chốt ngày 2026-12-25: cả sáu câu theo cột Đề xuất.
+
+| Mã | Câu hỏi | Đã chốt (theo đề xuất) | Chặn bước |
 |---|---|---|---|
 | Q-BA-1 | Có đăng nội dung nghiệp vụ dựa trên tài liệu của khách hàng không, và ở mức nào? | Chỉ dùng làm khuôn; trang công khai dùng số và tên mẫu | 1 |
 | Q-BA-2 | Làm trước hay sau khi chuyển nơi công bố (C1–C4)? | Bước 1 làm ngay (chỉ ở open-ba); bước 2–3 sau C3, để không làm hai lần | 2 |
