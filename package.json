@@ -12,6 +12,6 @@
     "search": "node tools/search.mjs",
     "eval": "node tools/eval.mjs",
     "scoreboard": "node tools/scoreboard.mjs",
-    "check": "node tools/build-catalog.mjs --check && node tools/eval.mjs && node --test \"test/*.test.mjs\""
+    "check": "node tools/build-catalog.mjs --check && node tools/eval.mjs && node tools/pages.mjs --check && node --test \"test/*.test.mjs\""
   }
 }

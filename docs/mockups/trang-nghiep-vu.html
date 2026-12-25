@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- [2026-12-25 07:47 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — bước 1: mockup /open-ba/ và /open-ba/multi/internal/ (bình thường · thiếu nguồn trang · Silk chưa công khai · điện thoại) -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Trang nghiệp vụ Open BA trên bizcity.vn</title>
+<style>
+  :root { --ink:#1d2430; --mute:#5b6575; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff; --brand:#1f5fbf;
+          --ok:#1f7a45; --okbg:#e6f4ec; --warn:#8a5a00; --warnbg:#fdf3dc; --bad:#a3221b; --badbg:#fbe7e5;
+          --info:#1f5fbf; --infobg:#e7effb; --mutebg:#eef0f3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--brand); }
+  .mock-bar { position:sticky; top:0; z-index:5; background:#222b38; color:#fff; padding:8px 16px; font-size:13px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .mock-bar b { margin-right:6px; }
+  .mock-bar a { color:#cfe0ff; text-decoration:none; padding:3px 8px; border:1px solid #4a5870; border-radius:4px; }
+  .state { display:none; }
+  .state:target, #landing.default { display:block; }
+  body:has(.state:target) #landing.default:not(:target) { display:none; }
+  .site { max-width:1080px; margin:0 auto; padding:0 16px 48px; }
+  .site-head { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--line); margin-bottom:20px; font-size:14px; }
+  .site-head nav a { margin-left:14px; text-decoration:none; color:var(--ink); }
+  .site-head nav a.on { color:var(--brand); font-weight:600; border-bottom:2px solid var(--brand); }
+  .crumb { font-size:13px; color:var(--mute); margin-bottom:6px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:19px; margin:28px 0 10px; } h3 { font-size:15px; margin:0 0 8px; }
+  .lead { color:var(--mute); max-width:760px; }
+  .sample { display:inline-block; font-size:12px; padding:2px 8px; border-radius:10px; background:var(--warnbg); color:var(--warn); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .card .meta { font-size:13px; color:var(--mute); }
+  .badge { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; font-weight:600; white-space:nowrap; }
+  .t-ok { background:var(--okbg); color:var(--ok); } .t-warn { background:var(--warnbg); color:var(--warn); }
+  .t-bad { background:var(--badbg); color:var(--bad); } .t-info { background:var(--infobg); color:var(--info); } .t-mute { background:var(--mutebg); color:var(--mute); }
+  .btn { display:inline-block; font-size:12px; padding:3px 10px; border:1px solid var(--brand); color:var(--brand); border-radius:4px; background:#fff; cursor:default; }
+  table { width:100%; border-collapse:collapse; background:var(--card); font-size:14px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f0f2f6; font-weight:600; font-size:13px; }
+  .tw { overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:8px 0 14px; }
+  .tw table { border:0; }
+  .flow { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+  .flow li { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px 10px 44px; position:relative; }
+  .flow li::before { counter-increment:s; content:counter(s); position:absolute; left:12px; top:10px; width:22px; height:22px; border-radius:50%; background:var(--brand); color:#fff; font-size:12px; text-align:center; line-height:22px; }
+  .actor { font-weight:600; } .rule { font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--mute); }
+  .screen { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:14px; }
+  .screen-head { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; margin-bottom:10px; }
+  .kpi { border:1px solid var(--line); border-radius:6px; padding:8px 10px; } .kpi b { font-size:18px; display:block; }
+  .kpi.warn { border-left:4px solid var(--warn); } .kpi.bad { border-left:4px solid var(--bad); } .kpi.info { border-left:4px solid var(--info); }
+  .note { font-size:13px; color:var(--mute); background:#f8f9fb; border-left:3px solid var(--line); padding:6px 10px; margin:6px 0; }
+  .silk { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); }
+  .placeholder { color:var(--mute); font-style:italic; }
+  .empty { text-align:center; padding:40px 16px; background:var(--card); border:1px dashed var(--line); border-radius:8px; }
+  .foot { font-size:13px; color:var(--mute); border-top:1px solid var(--line); margin-top:28px; padding-top:12px; }
+  .phone { width:390px; max-width:100%; margin:0 auto; border:10px solid #222b38; border-radius:28px; background:var(--bg); overflow:hidden; }
+  .phone .site { padding:0 12px 24px; } .phone h1 { font-size:21px; } .phone .site-head nav { display:none; }
+  .legend { font-size:13px; color:var(--mute); margin:8px 0 18px; }
+  .design-note { background:#fff8e6; border:1px solid #f0dca8; border-radius:8px; padding:10px 14px; font-size:13px; margin:16px 0; }
+</style>
+</head>
+<body>
+
+<div class="mock-bar">
+  <b>MOCKUP — dữ liệu ví dụ, không phải trang thật</b>
+  <a href="#landing">/open-ba/</a>
+  <a href="#topic">/open-ba/multi/internal/</a>
+  <a href="#missing">Chủ đề chưa có nguồn trang</a>
+  <a href="#consent">Silk chưa công khai</a>
+  <a href="#mobile">Điện thoại</a>
+</div>
+
+<!-- ================= 1. /open-ba/ ================= -->
+<section id="landing" class="state default">
+<div class="site">
+  <header class="site-head"><strong>bizcity.vn</strong>
+    <nav><a href="#">Sản phẩm</a><a href="#">Open Library</a><a class="on" href="#landing">Open BA</a><a href="#">Blog</a></nav></header>
+  <div class="crumb">bizcity.vn › Open BA</div>
+  <h1>Open BA · Thư viện phân tích nghiệp vụ</h1>
+  <p class="lead">Mỗi trang nghiệp vụ dựng từ Silk đã công khai và nguồn trang trong repo open-ba: luồng, sổ sách, màn theo vai và tiến độ suy từ bằng chứng. 20 miền, 120 chủ đề.</p>
+  <div class="design-note">Ghi chú thiết kế: mục <b>Open BA</b> trên menu chính do chủ dự án thêm khi triển khai, đặt cạnh Open Library (Q-BA-5). Danh sách miền và chủ đề lấy từ <code>catalog/domains.tsv</code>. Các đường <code>/open-library/…</code> vẫn giữ song song (Q-OBA-3). Bản tiếng Anh ở <code>/en/open-ba/</code> (Q-BA-3).</div>
+
+  <h2>Miền nghiệp vụ</h2>
+  <div class="grid">
+    <div class="card"><h3><a href="#topic">Đa đơn vị và nội bộ</a></h3><div class="meta">6 chủ đề · <span class="badge t-ok">1 có trang</span></div></div>
+    <div class="card"><h3>Kho và giá vốn</h3><div class="meta">6 chủ đề · <span class="badge t-mute">chưa có trang</span></div></div>
+    <div class="card"><h3>Hoá đơn và thuế</h3><div class="meta">6 chủ đề · <span class="badge t-mute">chưa có trang</span></div></div>
+    <div class="card"><h3>Công nợ</h3><div class="meta">6 chủ đề · <span class="badge t-mute">chưa có trang</span></div></div>
+    <div class="card"><h3>Quỹ và ngân hàng</h3><div class="meta">6 chủ đề · <span class="badge t-mute">chưa có trang</span></div></div>
+    <div class="card"><h3>Sổ cái và khoá sổ</h3><div class="meta">6 chủ đề · <span class="badge t-mute">chưa có trang</span></div></div>
+    <div class="card"><h3>Bán lẻ tại cửa hàng</h3><div class="meta">6 chủ đề · <span class="badge t-mute">chưa có trang</span></div></div>
+    <div class="card"><h3>… 13 miền khác</h3><div class="meta">Mua hàng, Sản xuất, Nhân sự và lương, …</div></div>
+  </div>
+
+  <h2>Đa đơn vị và nội bộ</h2>
+  <div class="tw"><table>
+    <tr><th>Chủ đề</th><th>Trang nghiệp vụ</th><th>Silk liên quan</th></tr>
+    <tr><td>Cây tổ chức: công ty, chi nhánh, cửa hàng, kho</td><td><a href="#missing">Chưa có trang</a></td><td>—</td></tr>
+    <tr><td><a href="#topic">Giao dịch nội bộ (136/336)</a></td><td><span class="badge t-ok">Có trang</span></td><td>3 (1 công khai)</td></tr>
+    <tr><td>Giao dịch giữa các công ty trong nhóm</td><td>Chưa có trang</td><td>—</td></tr>
+    <tr><td>Hợp nhất và loại trừ nội bộ</td><td>Chưa có trang</td><td>—</td></tr>
+    <tr><td>Phạm vi hạch toán, tách biệt đơn vị dữ liệu</td><td>Chưa có trang</td><td>—</td></tr>
+    <tr><td>Chốt trách nhiệm theo ngày</td><td>Chưa có trang</td><td>—</td></tr>
+  </table></div>
+  <div class="foot">Dựng từ open-ba@<code>419b399c</code> · trạng thái suy từ bằng chứng, không gõ tay · <a href="#">Cách đóng góp một trang</a></div>
+</div>
+</section>
+
+<!-- ================= 2. /open-ba/multi/internal/ — bình thường ================= -->
+<section id="topic" class="state">
+<div class="site">
+  <header class="site-head"><strong>bizcity.vn</strong>
+    <nav><a href="#">Sản phẩm</a><a href="#">Open Library</a><a class="on" href="#landing">Open BA</a><a href="#">Blog</a></nav></header>
+  <div class="crumb"><a href="#landing">Open BA</a> › Đa đơn vị và nội bộ › Giao dịch nội bộ</div>
+  <h1>Chuyển kho nội bộ và loại trừ nội bộ</h1>
+  <p><span class="sample">Số liệu minh hoạ</span></p>
+  <p class="lead">Người dùng chỉ lập một phiếu chuyển kho; sổ nội bộ ghi cả hai đầu, báo cáo nhiều đơn vị loại trừ phần nội bộ để không cộng trùng; chứng từ sổ thuế giữa hai đơn vị khác MST do bot sinh thay việc lập tay hằng ngày.</p>
+
+  <h2>Silk làm nền</h2>
+  <div class="card">
+    <div class="silk"><span class="badge t-ok">Công khai</span><div><b>inventory.stock-transfer</b> · 0.3.0 · open-ketoan<br><span class="meta">Phiếu chuyển kho hai đầu, nhận nhiều lần</span></div></div>
+    <div class="silk"><span class="badge t-mute">Chưa công khai</span><div><b>accounting.internal-unit-boundary</b> · open-ketoan<br><span class="meta">Cùng hay khác đơn vị công nợ · <a href="#consent">vì sao chỉ hiện tên?</a></span></div></div>
+    <div class="silk" style="border:0"><span class="badge t-mute">Chưa công khai</span><div><b>cash.internal-transfer</b> · open-ketoan<br><span class="meta">Chuyển tiền nội bộ, bên nhận xác nhận</span></div></div>
+  </div>
+
+  <h2>Luồng nghiệp vụ</h2>
+  <ol class="flow">
+    <li><span class="actor">Kho bên xuất</span>: lập một phiếu chuyển kho ghi cả hai đầu, duyệt xuất.<br>→ Phiếu ở trạng thái đang chuyển. <span class="rule">stock-transfer#R01 · #R09</span></li>
+    <li><span class="actor">Hệ thống</span>: ghi hàng đang đi đường; bảng loại trừ xếp cặp hai đơn vị vào nhóm đang chuyển.<br>→ Không báo lệch khi hàng còn trên đường. <span class="rule">stock-transfer#R01</span></li>
+    <li><span class="actor">Kho bên nhận</span>: nhận đủ, nhận nhiều lần, hoặc lập biên bản chênh lệch.<br>→ Sổ ghi theo số thực nhận; công nợ nội bộ hai phía khi khác đơn vị. <span class="rule">stock-transfer#R05 · #R07</span></li>
+    <li><span class="actor">Kế toán trụ sở</span>: cuối kỳ soát bảng loại trừ theo từng cặp đơn vị, chốt Lần hợp nhất có duyệt.<br>→ Báo cáo nhiều đơn vị không cộng trùng phần nội bộ. <span class="rule">internal-unit-boundary#R04 (chưa công khai)</span></li>
+    <li><span class="actor">Bot sổ thuế</span>: mỗi ngày, mỗi cặp đơn vị khác MST: hoá đơn bán buôn và phiếu nhập mua theo giá vốn tạm tính.<br>→ Kế toán chỉ rà rồi phát hành. <span class="rule">stock-transfer#R06</span></li>
+  </ol>
+  <p class="legend">Bấm mã quy tắc để mở nội dung quy tắc. <span class="placeholder">Nội dung lấy từ Silk khi dựng (bước 2); mockup chỉ hiện mã.</span></p>
+
+  <h2>Sổ sách</h2>
+  <h3>Sổ nội bộ (quản trị)</h3>
+  <div class="tw"><table>
+    <tr><th>Trường hợp</th><th>Chứng từ</th><th>Ghi sổ</th><th>Căn cứ</th></tr>
+    <tr><td>Cùng đơn vị công nợ (chi nhánh sang cửa hàng của nó)</td><td>Phiếu chuyển kho</td><td>Kho đi sang kho đến; chưa nhận thì qua hàng đang chuyển (khoá goods_in_transit, mặc định 1579).</td><td><span class="badge t-info">Silk</span></td></tr>
+    <tr><td>Khác đơn vị công nợ</td><td>Phiếu chuyển kho (vẫn một phiếu)</td><td>Bên xuất ghi phải thu nội bộ hàng (khoá internal_receivable_goods, mặc định 13681). Bên nhận ghi phải trả nội bộ khi đơn vị bật chính sách mapping.</td><td><span class="badge t-info">Silk</span></td></tr>
+    <tr><td>Chưa xác định được đơn vị bên kia</td><td>Phiếu chuyển kho một đầu</td><td>Vẫn ghi lượng, không định khoản giá trị; khoá kỳ bị chặn tới khi khai ánh xạ.</td><td><span class="badge t-info">Silk</span></td></tr>
+    <tr><td>Hàng trả về</td><td>Phiếu chuyển kho chiều ngược</td><td>Như các dòng trên, theo chiều ngược.</td><td><span class="badge t-mute">Theo tài liệu mẫu</span></td></tr>
+    <tr><td>Tiền trả nợ nội bộ</td><td>Phiếu chuyển tiền nội bộ, bên nhận xác nhận</td><td>Bên gửi ghi ngay; bên nhận ghi khi xác nhận.</td><td><span class="badge t-info">Silk</span></td></tr>
+  </table></div>
+  <h3>Sổ thuế (do bot sinh)</h3>
+  <div class="tw"><table>
+    <tr><th>Trường hợp</th><th>Chứng từ</th><th>Ghi sổ</th><th>Căn cứ</th></tr>
+    <tr><td>Khác MST</td><td>Bên xuất: hoá đơn bán buôn, khách là đơn vị nhận. Bên nhận: phiếu nhập mua, nhà cung cấp là đơn vị bán</td><td>Theo giá vốn tạm tính; gộp mỗi ngày mỗi cặp; có mã nối phiếu chuyển kho gốc.</td><td><span class="badge t-mute">Theo tài liệu mẫu</span></td></tr>
+    <tr><td>Cùng MST</td><td>Phiếu chuyển kho kèm phiếu xuất kho kiêm vận chuyển nội bộ điện tử</td><td>Không có hoá đơn bán buôn.</td><td><span class="badge t-mute">Theo tài liệu mẫu</span></td></tr>
+    <tr><td>Hàng trả về khác MST</td><td>Hoá đơn bán buôn tại bên trả, phiếu nhập mua tại bên nhận lại</td><td>Như dòng khác MST, chiều ngược.</td><td><span class="badge t-mute">Theo tài liệu mẫu</span></td></tr>
+  </table></div>
+
+  <h2>Màn theo vai</h2>
+  <div class="screen">
+    <div class="screen-head"><div><b>Phiếu chuyển kho: nhận nhiều lần</b> <span class="meta">· Kho bên nhận</span></div><span class="badge t-ok">Màn có trên phần mềm</span></div>
+    <div class="tw"><table><tr><th>Số phiếu</th><th>Từ</th><th>SL gửi</th><th>Đã nhận</th><th>Thao tác</th></tr>
+      <tr><td>CK-0101</td><td>Kho chi nhánh A</td><td>200</td><td>150</td><td><span class="btn">Nhận tiếp</span></td></tr>
+      <tr><td>CK-0107</td><td>Kho chi nhánh A</td><td>90</td><td>0</td><td><span class="btn">Nhận đủ</span></td></tr></table></div>
+  </div>
+  <div class="screen">
+    <div class="screen-head"><div><b>Bàn làm việc nội bộ toàn chuỗi</b> <span class="meta">· Kế toán trụ sở</span></div><span class="badge t-warn">Màn mẫu đề xuất</span></div>
+    <div class="kpis">
+      <div class="kpi"><b>38 phiếu</b>Chuyển kho đang chuyển · 1,42 tỷ</div>
+      <div class="kpi warn"><b>4 phiếu</b>Quá 3 ngày chưa nhận</div>
+      <div class="kpi bad"><b>1 cặp</b>Chưa khớp · lệch 12,6 triệu</div>
+      <div class="kpi"><b>2 khoản</b>Chuyển tiền chờ xác nhận · 600 triệu</div>
+    </div>
+    <h3>Ma trận nội bộ trong tháng</h3>
+    <div class="tw"><table><tr><th>Đơn vị</th><th>Trụ sở</th><th>Chi nhánh A</th><th>Chi nhánh B</th></tr>
+      <tr><td>Trụ sở</td><td>—</td><td><span class="badge t-ok">Khớp</span></td><td><span class="badge t-bad">Lệch 12,6 tr</span></td></tr>
+      <tr><td>Chi nhánh A</td><td><span class="badge t-ok">Khớp</span></td><td>—</td><td><span class="badge t-warn">Đang chuyển 305 tr</span></td></tr>
+      <tr><td>Chi nhánh B</td><td><span class="badge t-bad">Lệch 12,6 tr</span></td><td><span class="badge t-warn">Đang chuyển 305 tr</span></td><td>—</td></tr></table></div>
+  </div>
+  <div class="screen">
+    <div class="screen-head"><div><b>Bảng loại trừ nội bộ theo cặp đơn vị</b> <span class="meta">· Kế toán trụ sở</span></div><span class="badge t-warn">Màn mẫu đề xuất</span></div>
+    <div class="note">Mã phần mềm đã có màn này (ACC99L) nhưng chưa có Silk mô tả, nên trang ghi là màn mẫu. Nhãn đổi khi có Silk.</div>
+    <div class="tw"><table><tr><th>Cặp</th><th>Loại</th><th>Bên A</th><th>Bên B</th><th>Trạng thái</th></tr>
+      <tr><td>A – B</td><td>Công nợ nội bộ</td><td>48,30 tỷ</td><td>48,30 tỷ</td><td><span class="badge t-ok">Khớp</span></td></tr>
+      <tr><td>A – B</td><td>Hàng đang chuyển</td><td>305,0 tr</td><td>0</td><td><span class="badge t-warn">Đang chuyển</span></td></tr>
+      <tr><td>Trụ sở – B</td><td>Công nợ (thu hộ)</td><td>842,6 tr</td><td>830,0 tr</td><td><span class="badge t-bad">Chưa khớp</span></td></tr></table></div>
+  </div>
+  <p class="legend">Hai màn mẫu còn lại (kế toán chi nhánh bên xuất, bên nhận) vẽ cùng khuôn; mockup lược bớt.</p>
+
+  <h2>Tiến độ</h2>
+  <div class="tw"><table>
+    <tr><th>Hạng mục</th><th>Nội dung</th><th>Trạng thái</th><th>Bằng chứng</th></tr>
+    <tr><td>Phiếu chuyển kho hai đầu</td><td>Một phiếu, nhận nhiều lần, biên bản chênh lệch, quyền theo phía.</td><td><span class="badge t-ok">Đã có, chưa kiểm lại</span></td><td>Silk stock-transfer</td></tr>
+    <tr><td>Ranh giới đơn vị công nợ</td><td>Cùng hay khác đơn vị theo ánh xạ có ngày hiệu lực.</td><td><span class="badge t-ok">Đã có, chưa kiểm lại</span></td><td>Silk (chưa công khai)</td></tr>
+    <tr><td>Phiếu chuyển tiền nội bộ</td><td>Bên nhận bấm xác nhận; chưa xác nhận thì xếp đang chuyển.</td><td><span class="badge t-ok">Đã có, chưa kiểm lại</span></td><td>Silk (chưa công khai)</td></tr>
+    <tr><td>Bảng loại trừ nội bộ và Lần hợp nhất</td><td>Ghép cặp đơn vị từ sổ cái, chốt số có duyệt mỗi kỳ.</td><td><span class="badge t-info">Có mã, chưa có Silk</span></td><td>open-ketoan · LoaiTruNoiBoPage.tsx</td></tr>
+    <tr><td>Hoá đơn bán buôn theo lý do</td><td>Bán buôn khách hàng, xuất bán chi nhánh khác MST, trả hàng nội bộ.</td><td><span class="badge t-info">Có mã, chưa có Silk</span></td><td>open-ketoan · BanBuonPage.tsx</td></tr>
+    <tr><td>Bot sổ thuế</td><td>Tự sinh hoá đơn bán buôn, phiếu nhập mua, phiếu xuất kho kiêm vận chuyển nội bộ.</td><td><span class="badge t-mute">Kế hoạch</span></td><td>—</td></tr>
+    <tr><td>Nối Lần hợp nhất vào BCTC tổng hợp</td><td>Phối hợp nhóm báo cáo tài chính.</td><td><span class="badge t-mute">Kế hoạch</span></td><td>—</td></tr>
+  </table></div>
+  <p class="legend">Nhãn trạng thái là ví dụ: bước 2 suy từ Silk và biên nhận, không ai gõ tay. Ba Silk hiện ghi "Đã có, chưa kiểm lại" vì chưa có biên nhận LL4 cho chúng.</p>
+
+  <h2>Việc kế tiếp</h2>
+  <ul>
+    <li>Bot sổ thuế: từ phiếu chuyển kho khác MST sinh hoá đơn bán buôn bên xuất và phiếu nhập mua bên nhận, gộp mỗi ngày mỗi cặp đơn vị.</li>
+    <li>Bàn làm việc nội bộ cho kế toán trụ sở và kế toán chi nhánh (các màn mẫu ở trên).</li>
+    <li>Nối Lần hợp nhất vào báo cáo tài chính tổng hợp.</li>
+  </ul>
+
+  <div class="foot">
+    Số liệu, tên đơn vị và số phiếu trên trang là mẫu. Màn "có trên phần mềm" chỉ khi Silk chứng minh.<br>
+    Nguồn: <a href="#">Luồng loại trừ nội bộ (open-ketoan@70de1a3e)</a> · <a href="#">Silk chuyển kho</a> · <a href="#">Playbook giao dịch nội bộ (open-ba@419b399c)</a><br>
+    Dựng từ <code>trang/multi.internal.json</code> · open_ba_page@1 · <a href="#">English</a>
+  </div>
+</div>
+</section>
+
+<!-- ================= 3. Chủ đề chưa có nguồn trang ================= -->
+<section id="missing" class="state">
+<div class="site">
+  <header class="site-head"><strong>bizcity.vn</strong>
+    <nav><a href="#">Sản phẩm</a><a href="#">Open Library</a><a class="on" href="#landing">Open BA</a><a href="#">Blog</a></nav></header>
+  <div class="crumb"><a href="#landing">Open BA</a> › Đa đơn vị và nội bộ › Cây tổ chức</div>
+  <h1>Cây tổ chức: công ty, chi nhánh, cửa hàng, kho</h1>
+  <div class="empty">
+    <p><span class="badge t-mute">Chưa có trang nghiệp vụ</span></p>
+    <p>Chủ đề này đã có trong bản đồ nghiệp vụ nhưng chưa ai viết nguồn trang.<br>Trang không bịa luồng hay trạng thái khi chưa có nguồn.</p>
+    <p><a href="#">Đọc playbook của chủ đề</a> · <a href="#">Viết nguồn trang (trang/multi.org-tree.json)</a></p>
+  </div>
+  <div class="design-note">Ghi chú thiết kế: ca này trả HTTP 200 với nội dung trống có hướng dẫn, không trả 404, vì chủ đề có thật trong <code>catalog/domains.tsv</code>. Mã chủ đề không có trong catalog thì trả 404.</div>
+</div>
+</section>
+
+<!-- ================= 4. Silk chưa công khai ================= -->
+<section id="consent" class="state">
+<div class="site">
+  <header class="site-head"><strong>bizcity.vn</strong>
+    <nav><a href="#">Sản phẩm</a><a href="#">Open Library</a><a class="on" href="#landing">Open BA</a><a href="#">Blog</a></nav></header>
+  <div class="crumb"><a href="#topic">Giao dịch nội bộ</a> › Silk</div>
+  <h1>accounting.internal-unit-boundary</h1>
+  <p><span class="badge t-mute">Silk chưa công khai</span></p>
+  <div class="card">
+    <p>Silk này thuộc open-ketoan và đang ở <code>sharing: repo</code>: người được ghi công chưa đồng ý đưa nội dung ra thư viện chung.</p>
+    <p>Trang chỉ hiện tên, repo và vai của Silk trong luồng. Ý định và nội dung quy tắc không hiện; mã quy tắc (ví dụ <span class="rule">#R04</span>) vẫn hiện để tra.</p>
+    <p class="meta">Khi Silk chuyển sang <code>sharing: library</code>, lần dựng kế tiếp tự đưa nội dung lên; không ai phải sửa trang.</p>
+  </div>
+</div>
+</section>
+
+<!-- ================= 5. Điện thoại ================= -->
+<section id="mobile" class="state">
+<div style="padding:20px 0">
+<div class="phone"><div class="site">
+  <header class="site-head"><strong>bizcity.vn</strong><span>☰</span></header>
+  <div class="crumb"><a href="#landing">Open BA</a> › Giao dịch nội bộ</div>
+  <h1>Chuyển kho nội bộ và loại trừ nội bộ</h1>
+  <p><span class="sample">Số liệu minh hoạ</span></p>
+  <p class="lead">Người dùng chỉ lập một phiếu chuyển kho; sổ nội bộ ghi cả hai đầu; bot sinh chứng từ sổ thuế.</p>
+  <h2>Luồng nghiệp vụ</h2>
+  <ol class="flow">
+    <li><span class="actor">Kho bên xuất</span>: lập một phiếu, duyệt xuất.</li>
+    <li><span class="actor">Hệ thống</span>: ghi hàng đang đi đường.</li>
+    <li><span class="actor">Kho bên nhận</span>: nhận đủ hoặc nhiều lần.</li>
+  </ol>
+  <h2>Màn theo vai</h2>
+  <div class="screen">
+    <div class="screen-head"><b>Bàn làm việc nội bộ</b><span class="badge t-warn">Màn mẫu đề xuất</span></div>
+    <div class="kpis"><div class="kpi warn"><b>4 phiếu</b>Quá 3 ngày chưa nhận</div><div class="kpi bad"><b>1 cặp</b>Chưa khớp</div></div>
+    <div class="tw"><table><tr><th>Đơn vị</th><th>Trụ sở</th><th>CN A</th><th>CN B</th></tr>
+      <tr><td>Trụ sở</td><td>—</td><td><span class="badge t-ok">Khớp</span></td><td><span class="badge t-bad">Lệch</span></td></tr></table></div>
+  </div>
+  <p class="legend">Bảng rộng cuộn ngang trong khung; KPI xuống một cột.</p>
+</div></div>
+</div>
+</section>
+
+</body>
+</html>
