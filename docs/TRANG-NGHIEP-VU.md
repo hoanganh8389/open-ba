@@ -79,7 +79,7 @@ open-ketoan: Silk (.silk.md, sharing: library) + quy tắc + bằng chứng
 open-ba:     trang/<topic>.json  (chủ đề, Silk dùng, luồng, bảng hai sổ, màn, ví dụ)  ── nguồn, người viết
                  │  npm run build (open-ba)
                  ▼
-catalog/pages/<topic>.json   open_ba_page@1  (sinh, không sửa tay; Silk chưa đồng ý ⇒ chỉ còn tên + link repo)
+library/_ba/<topic>.json    open_ba_page@1  (sinh, không sửa tay; Silk chưa đồng ý ⇒ chỉ còn tên + link repo)
                  │  công bố có ký (bizcity-platform hiện nay; open-ba sau C3)
                  ▼
 library/_ba/<topic>.json ──▶ plugin đồng bộ, kiểm chữ ký ──▶ /open-ba/<chủ đề>/  (+ bản /vi/ hoặc /en/ theo Q-BA-3)
@@ -147,7 +147,7 @@ Trang không bao giờ ghi "đã lên hệ thống" khi không có nguồn chứ
 |---|---|---|---|
 | 1 | Hợp đồng `open_ba_page@1` (schema + ví dụ) và nguồn trang đầu tiên `trang/multi.internal.json`, dựng từ playbook có sẵn + Silk đã đồng ý; mockup HTML của trang `/open-ba/` và một trang chủ đề, đủ ca bình thường / thiếu dữ liệu / Silk chưa đồng ý | open-ba | `npm run check`; chủ duyệt mockup |
 | 2a | `npm run pages` sinh `catalog/pages/*.json` (`open_ba_page@1`), trạng thái suy từ bằng chứng. **Xong 2026-12-25** <!-- [2026-12-25 07:56 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — chủ duyệt mockup, làm bước 2 phần không cần C3 --> | open-ba | `npm run check` (`build-pages --check`, vector test) |
-| 2b | Công bố có ký vào `library/_ba/` | open-ba (sau C3) | verify VERIFIED |
+| 2b | Công bố có ký vào `library/_ba/`. **Xong 2026-12-25** <!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b --> | open-ba (sau C3) | verify VERIFIED |
 | 3 | Plugin: đồng bộ `_ba`, luật `/open-ba/…`, khuôn vẽ các phần tử cho phép, bản vi / en | tracking-open-library | `tests/run.php`; tự kiểm trên trình duyệt (bảng PASS / FAIL / SKIP) |
 | 4 | Chủ dự án triển khai, thêm mục menu; ghi kết quả | bizcity.vn | kiểm từ ngoài: trang 200, không có HTML lạ, nhãn trạng thái đúng |
 

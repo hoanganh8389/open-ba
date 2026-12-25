@@ -2,6 +2,9 @@
 
 ## Chưa phát hành
 
+<!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b -->
+- Trang nghiệp vụ, bước 2b: mô hình trang chuyển từ `catalog/pages/` vào `library/_ba/` và được ký cùng manifest của open-ba. `library-mirror` không đụng `library/_ba/` và từ chối nếu Platform có thư mục đó.
+
 <!-- [2026-12-25 08:22 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-CUTOVER C3 -->
 - CUTOVER C3: `library/` chiếu từ thư viện đã ký của Platform (thế hệ 42 @ `de9d3af9`, 82 tệp) bằng `tools/library-mirror.mjs` (`npm run mirror`); `library/manifest.json` của open-ba thế hệ 43, ký `open-ba-library-2026` bằng công cụ Platform. `.gitattributes`: `library/** -text`. Plugin vẫn đọc Platform tới C4.
 
