@@ -150,7 +150,7 @@ export function buildDistilled(topic, refs, { ctx, domain, snap, mapBytes }) {
     domain: { id: dom, vi: domain.domain_vi, en: domain.domain_en },
     topic_title: { vi: domain.topic_vi, en: domain.topic_en },
     title: domain.topic_vi,
-    summary: `Trang chắt tự động từ ${silks.length} Silk${nPub ? `, ${nPub} Silk đã công bố kèm đồng ý` : ', chưa Silk nào được công bố'}: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.`,
+    summary: `Trang chắt tự động từ ${silks.length} Silk${nPub ? `, ${nPub} Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký.` : ', chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố.'} Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.`,
     sample_data: true,
     silks, flow: [], ledgers: [], screens: [], progress,
     next: [

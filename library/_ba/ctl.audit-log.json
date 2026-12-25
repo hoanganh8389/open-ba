@@ -14,7 +14,7 @@
     "en": "Audit log and evidence"
   },
   "title": "Nhật ký thay đổi và bằng chứng",
-  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
   "sample_data": true,
   "silks": [
     {
