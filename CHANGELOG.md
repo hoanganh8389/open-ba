@@ -5,6 +5,10 @@
 <!-- [2026-12-25 07:49 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES -->
 - Trang nghiệp vụ, bước 1 (docs/TRANG-NGHIEP-VU.md mục 8): hợp đồng nguồn trang `open_ba_page_source@1` (docs/OPEN-BA-PAGE-v1.md), bộ kiểm `tools/pages.mjs` chạy trong `npm run check`, nguồn trang đầu tiên `trang/multi.internal.json` (chuyển kho nội bộ và loại trừ nội bộ, số liệu mẫu), mockup `docs/mockups/trang-nghiep-vu.html`. Chữ là dữ liệu (không HTML, không link ngoài `sources`), chặn số giống mã số thuế, không ghi trạng thái tay. Chưa dựng mô hình trang, chưa có gì trên bizcity.vn.
 
+<!-- [2026-12-25 07:56 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES -->
+- Trang nghiệp vụ, bước 2a (chủ duyệt mockup 2026-12-25): `npm run pages` (`tools/build-pages.mjs`) dựng `catalog/pages/<chủ đề>.json` theo `open_ba_page@1` và mục lục `catalog/pages/index.json`; `--check` nằm trong `npm run check`. Trạng thái tiến độ suy từ bằng chứng (Đã có, đã kiểm · Đã có, chưa kiểm lại · Mới có đặc tả · Có mã, chưa có Silk · Kế hoạch · Chưa đo), có câu lý do. Silk chỉ mang tên, ý định khi đã công bố kèm đồng ý và chữ ký VERIFIED; bản công bố cũ hơn nguồn bị đánh dấu `stale`. `sync-sources` ghi thêm trạng thái nguồn khai theo từng Silk (`declared`) và tệp mã có hay không (`code_refs`). Chưa ký `library/_ba/` (chờ CUTOVER C3).
+- `sync-sources`: repo app (open-ketoan, open-cake, open-kiot) có cây làm việc không ở `--ref` ⇒ kinh nghiệm `REF_MISMATCH` kèm `repos_off_ref` (trước đó công cụ đọc nhầm nhánh, test thành "inaccessible", bài học tụt về candidate mà không báo); gọi công cụ open-silk bằng đường thật, chạy qua junction không còn ra rỗng.
+
 ## 0.2.0 — 2026-12-24
 
 <!-- [2026-12-24 03:06 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP -->

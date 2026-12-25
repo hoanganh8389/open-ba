@@ -146,7 +146,8 @@ Trang không bao giờ ghi "đã lên hệ thống" khi không có nguồn chứ
 | Bước | Việc | Repo | Kiểm |
 |---|---|---|---|
 | 1 | Hợp đồng `open_ba_page@1` (schema + ví dụ) và nguồn trang đầu tiên `trang/multi.internal.json`, dựng từ playbook có sẵn + Silk đã đồng ý; mockup HTML của trang `/open-ba/` và một trang chủ đề, đủ ca bình thường / thiếu dữ liệu / Silk chưa đồng ý | open-ba | `npm run check`; chủ duyệt mockup |
-| 2 | `npm run build` sinh `catalog/pages/*.json`, gồm trạng thái suy từ bằng chứng; công bố có ký vào `library/_ba/` | open-ba (sau C3) hoặc bizcity-platform | vector test cho mô hình trang; verify VERIFIED |
+| 2a | `npm run pages` sinh `catalog/pages/*.json` (`open_ba_page@1`), trạng thái suy từ bằng chứng. **Xong 2026-12-25** <!-- [2026-12-25 07:56 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — chủ duyệt mockup, làm bước 2 phần không cần C3 --> | open-ba | `npm run check` (`build-pages --check`, vector test) |
+| 2b | Công bố có ký vào `library/_ba/` | open-ba (sau C3) | verify VERIFIED |
 | 3 | Plugin: đồng bộ `_ba`, luật `/open-ba/…`, khuôn vẽ các phần tử cho phép, bản vi / en | tracking-open-library | `tests/run.php`; tự kiểm trên trình duyệt (bảng PASS / FAIL / SKIP) |
 | 4 | Chủ dự án triển khai, thêm mục menu; ghi kết quả | bizcity.vn | kiểm từ ngoài: trang 200, không có HTML lạ, nhãn trạng thái đúng |
 
