@@ -148,7 +148,7 @@ Trang không bao giờ ghi "đã lên hệ thống" khi không có nguồn chứ
 | 1 | Hợp đồng `open_ba_page@1` (schema + ví dụ) và nguồn trang đầu tiên `trang/multi.internal.json`, dựng từ playbook có sẵn + Silk đã đồng ý; mockup HTML của trang `/open-ba/` và một trang chủ đề, đủ ca bình thường / thiếu dữ liệu / Silk chưa đồng ý | open-ba | `npm run check`; chủ duyệt mockup |
 | 2a | `npm run pages` sinh `catalog/pages/*.json` (`open_ba_page@1`), trạng thái suy từ bằng chứng. **Xong 2026-12-25** <!-- [2026-12-25 07:56 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — chủ duyệt mockup, làm bước 2 phần không cần C3 --> | open-ba | `npm run check` (`build-pages --check`, vector test) |
 | 2b | Công bố có ký vào `library/_ba/`. **Xong 2026-12-25** <!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b --> | open-ba (sau C3) | verify VERIFIED |
-| 3 | Plugin: đồng bộ `_ba`, luật `/open-ba/…`, khuôn vẽ các phần tử cho phép, bản vi / en | tracking-open-library | `tests/run.php`; tự kiểm trên trình duyệt (bảng PASS / FAIL / SKIP) |
+| 3 | Plugin: đồng bộ `_ba`, luật `/open-ba/…`, khuôn vẽ các phần tử cho phép, bản vi / en. **Xong 2026-12-25** (0.23.0, lên bizcity.vn). Trang chắt từ Silk cho mọi chủ đề có Silk: mục 4.4 của OPEN-BA-PAGE-v1 <!-- [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk --> | tracking-open-library | `tests/run.php`; tự kiểm trên trình duyệt (bảng PASS / FAIL / SKIP) |
 | 4 | Chủ dự án triển khai, thêm mục menu; ghi kết quả | bizcity.vn | kiểm từ ngoài: trang 200, không có HTML lạ, nhãn trạng thái đúng |
 
 Song song, ở open-ketoan (lane nghiệp vụ, không thuộc việc này): đồng ý cho hai Silk còn `repo`, lập Silk cho ACC99L / ACC99H.

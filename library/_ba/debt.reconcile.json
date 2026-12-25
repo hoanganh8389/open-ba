@@ -1,0 +1,77 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "debt.reconcile",
+  "path": "/open-ba/debt/reconcile/",
+  "language": "vi",
+  "domain": {
+    "id": "debt",
+    "vi": "Công nợ",
+    "en": "Receivables and payables"
+  },
+  "topic_title": {
+    "vi": "Đối trừ, đối chiếu và khớp công nợ",
+    "en": "Debt netting, confirmation and reconciliation"
+  },
+  "title": "Đối trừ, đối chiếu và khớp công nợ",
+  "summary": "Trang chắt tự động từ 1 Silk, 1 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.debt-reconciliation",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.debt-reconciliation",
+      "role": "Đối trừ, đối chiếu và khớp công nợ",
+      "public": true,
+      "version_source": "0.2.2",
+      "title": "Đối trừ, đối chiếu và khớp công nợ",
+      "intent": "Biết từng khoản nợ còn bao nhiêu, ghép tiền trả với chứng từ, in biên bản đối chiếu, sổ công nợ khớp sổ cái.",
+      "version_published": "0.1.0",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/accounting.debt-reconciliation.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "accounting-debt-reconciliation",
+      "item": "Đối trừ, đối chiếu và khớp công nợ",
+      "detail": "accounting.debt-reconciliation · bản thư viện 0.1.0",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:accounting.debt-reconciliation"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation implemented, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/debt.reconcile.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "bfa8ca37082e64f51f41841692957973799a2eccba3d3fa1d57f61574aa96e01",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

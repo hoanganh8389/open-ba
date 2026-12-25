@@ -1,0 +1,107 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "inv.transfer",
+  "path": "/open-ba/inv/transfer/",
+  "language": "vi",
+  "domain": {
+    "id": "inv",
+    "vi": "Kho và giá vốn",
+    "en": "Inventory and costing"
+  },
+  "topic_title": {
+    "vi": "Điều chuyển kho, yêu cầu điều chuyển",
+    "en": "Stock transfer and transfer requests"
+  },
+  "title": "Điều chuyển kho, yêu cầu điều chuyển",
+  "summary": "Trang chắt tự động từ 2 Silk, 2 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.stock-transfer",
+      "role": "Chuyển kho (KHO01)",
+      "public": true,
+      "version_source": "0.3.0",
+      "title": "Chuyển kho (KHO01)",
+      "intent": "Chuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.",
+      "version_published": "0.2.0",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.stock-transfer.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.transfer-request",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.transfer-request",
+      "role": "Đề nghị điều chuyển hàng hoá (KHO04)",
+      "public": true,
+      "version_source": "0.2.0",
+      "title": "Đề nghị điều chuyển hàng hoá (KHO04)",
+      "intent": "Cửa hàng đề nghị chuyển hàng giữa chi nhánh, được duyệt rồi mới lập phiếu chuyển kho.",
+      "version_published": "0.1.1",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.transfer-request.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "inventory-stock-transfer",
+      "item": "Chuyển kho (KHO01)",
+      "detail": "inventory.stock-transfer · bản thư viện 0.2.0",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:inventory.stock-transfer"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    },
+    {
+      "id": "inventory-transfer-request",
+      "item": "Đề nghị điều chuyển hàng hoá (KHO04)",
+      "detail": "inventory.transfer-request · bản thư viện 0.1.1",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:inventory.transfer-request"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation implemented, verification reported."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/inv.transfer.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "162c3179a891a846943272720679481418ec55d1ac3f9138ade06711a9d01652",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

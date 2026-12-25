@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "crm.loyalty",
+  "path": "/open-ba/crm/loyalty/",
+  "language": "vi",
+  "domain": {
+    "id": "crm",
+    "vi": "Khách hàng (CRM)",
+    "en": "Customer relationship"
+  },
+  "topic_title": {
+    "vi": "Thành viên, hạng, điểm thưởng",
+    "en": "Membership, tiers and loyalty points"
+  },
+  "title": "Thành viên, hạng, điểm thưởng",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:loyalty.sale-doc-points",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "loyalty.sale-doc-points",
+      "role": "Silk loyalty.sale-doc-points của open-ketoan",
+      "public": false,
+      "version_source": "0.1.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "loyalty-sale-doc-points",
+      "item": "loyalty.sale-doc-points",
+      "detail": "loyalty.sale-doc-points · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:loyalty.sale-doc-points"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/crm.loyalty.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk loyalty.sale-doc-points (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "cd17a2133e812afd179d40a70c8dc4eff53b191cd9108b792529cc4004c6a172",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { p, readTsv, readJson, isMain } from './lib.mjs';
+import { p, readTsv, readJson, isMain, playbooks } from './lib.mjs';
 import { checkSource } from './pages.mjs';
 
 export const PAGE_SCHEMA = 'open_ba_page@1';
@@ -124,8 +124,69 @@ export function buildPage(src, { ctx, domain, sourceBytes, snap }) {
   };
 }
 
+// [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk — chủ chốt 2026-12-25: chủ đề có Silk mà chưa có nguồn trang viết tay ⇒ trang chắt tự động (origin "silk").
+// Trang chắt chỉ mang con trỏ Silk + trạng thái suy từ bằng chứng; không luồng theo vai, bảng sổ, màn hình (không bịa).
+// Plugin tự lấy quy tắc, luồng, ví dụ, giới hạn của Silk đã công bố từ library/_silk/ có ký. Chủ đề không có Silk ⇒ Silk backlog.
+const slugId = (s) => s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'silk';
+export function buildDistilled(topic, refs, { ctx, domain, snap, mapBytes }) {
+  const silks = refs.map((ref) => {
+    const pub = ctx.published.get(ref); const { repo, id } = splitRef(ref);
+    return silkOf({ ref, role: pub ? pub.title : `Silk ${id} của ${repo.split('/')[1]}` }, ctx);
+  });
+  const [dom, slug] = topic.split('.');
+  const nPub = silks.filter((s) => s.public).length;
+  const seen = new Set();
+  const progress = silks.map((s) => {
+    let id = slugId(s.id); if (seen.has(id)) id = slugId(`${s.repo.split('/')[1]}-${s.id}`); seen.add(id);
+    const { status, why } = deriveStatus({ silk: s.ref }, ctx);
+    return {
+      id, item: s.public ? s.title : s.id,
+      detail: s.public ? `${s.id} · bản thư viện ${s.version_published}` : `${s.id} · bản nguồn ${s.version_source ?? '?'} · nội dung chưa công bố`,
+      evidence: { silk: s.ref }, status, status_label: STATUS[status], why,
+    };
+  });
+  return {
+    schema: PAGE_SCHEMA, origin: 'silk', topic, path: `/open-ba/${dom}/${slug}/`, language: 'vi',
+    domain: { id: dom, vi: domain.domain_vi, en: domain.domain_en },
+    topic_title: { vi: domain.topic_vi, en: domain.topic_en },
+    title: domain.topic_vi,
+    summary: `Trang chắt tự động từ ${silks.length} Silk${nPub ? `, ${nPub} Silk đã công bố kèm đồng ý` : ', chưa Silk nào được công bố'}: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.`,
+    sample_data: true,
+    silks, flow: [], ledgers: [], screens: [], progress,
+    next: [
+      `Viết nguồn trang trang/${topic}.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).`,
+      ...silks.filter((s) => !s.public).map((s) => `Người được ghi công đồng ý công bố Silk ${s.id} (${s.repo.split('/')[1]}) để trang hiện nội dung.`),
+    ],
+    sources: [],
+    built_from: {
+      page_source: 'catalog/silk-map.tsv',
+      page_source_sha256: createHash('sha256').update(mapBytes).digest('hex'),
+      snapshot_generated_at: snap?.generated_at ?? null,
+      publisher: snap?.publisher ? { repo: snap.publisher.repo, commit: snap.publisher.commit, generation: snap.publisher.generation, signature_state: snap.publisher.signature_state } : null,
+      sources: [...new Set(silks.map((s) => s.repo))].sort().map((repo) => ({ repo, commit: ctx.indexes.get(repo)?.commit ?? null })),
+    },
+  };
+}
+
+/** [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk — Silk backlog: chủ đề không có Silk nào, theo miền. Trả chuỗi Markdown (tệp sinh, không sửa tay). */
+export function backlogMd(rows, mapped, books) {
+  const miss = rows.filter((r) => !mapped.has(r.topic));
+  const L = ['# Silk backlog: chủ đề chưa có Silk', '', '<!-- Tệp sinh bằng `npm run pages` từ catalog/domains.tsv và catalog/silk-map.tsv. Không sửa tay. -->', '',
+    `${miss.length} / ${rows.length} chủ đề chưa có Silk nào, nên chưa có trang nghiệp vụ trên bizcity.vn/open-ba/ (trang không bịa luồng hay trạng thái khi không có nguồn).`, '',
+    'Cách đưa một chủ đề lên trang: viết Silk ở repo nghiệp vụ (ví dụ open-ketoan `docs/silk/`, qua Native Intake), thêm dòng `silk_ref` → `topic` vào `catalog/silk-map.tsv`, chạy `npm run sync` rồi `npm run pages`. Lần công bố kế tiếp có trang chắt từ Silk; Silk được đồng ý công bố thì trang hiện nội dung.', ''];
+  let dom = null;
+  for (const r of miss) {
+    if (r.domain !== dom) { dom = r.domain; L.push(`## ${r.domain_vi} (${r.domain})`, '', '| Chủ đề | Mã | Playbook |', '|---|---|---|'); }
+    const b = books.find((x) => x.file === `playbooks/${r.topic}.md`);
+    L.push(`| ${r.topic_vi} | \`${r.topic}\` | ${b ? `[có](../${b.file})` : '—'} |`);
+    const next = miss[miss.indexOf(r) + 1];
+    if (!next || next.domain !== r.domain) L.push('');
+  }
+  return L.join('\n');
+}
+
 /** Dựng mọi trang + mục lục. Trả { files: Map<tên tệp, chuỗi>, errors }. */
-export function buildAll({ pagesDir = p('trang'), snapFile = p('catalog/upstream-snapshot.json') } = {}) {
+export function buildAll({ pagesDir = p('trang'), snapFile = p('catalog/upstream-snapshot.json'), mapFile = p('catalog/silk-map.tsv') } = {}) {
   const rows = readTsv(p('catalog/domains.tsv'));
   const topics = new Set(rows.map((r) => r.topic));
   const snap = readJson(snapFile, null);
@@ -142,6 +203,17 @@ export function buildAll({ pagesDir = p('trang'), snapFile = p('catalog/upstream
     built.set(src.topic, page.path);
     files.set(`${src.topic}.json`, JSON.stringify(page, null, 2) + '\n');
   }
+  // ${S} — chủ đề có Silk mà chưa có nguồn trang ⇒ trang chắt
+  const map = existsSync(mapFile) ? readTsv(mapFile) : [];
+  const byTopic = new Map();
+  for (const m of map) { if (!topics.has(m.topic)) { errors.push(`silk-map.tsv:${m._line} chủ đề không có: ${m.topic}`); continue; } const a = byTopic.get(m.topic) ?? []; if (!a.includes(m.silk_ref)) a.push(m.silk_ref); byTopic.set(m.topic, a); }
+  for (const [topic, refs] of [...byTopic].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    if (built.has(topic)) continue;
+    const lines = map.filter((m) => m.topic === topic).map((m) => `${m.silk_ref}\t${m.topic}`).join('\n');
+    const page = buildDistilled(topic, refs, { ctx, domain: rows.find((r) => r.topic === topic), snap, mapBytes: Buffer.from(lines, 'utf8') });
+    built.set(topic, page.path);
+    files.set(`${topic}.json`, JSON.stringify(page, null, 2) + '\n');
+  }
   const domains = [];
   for (const r of rows) {
     let d = domains.find((x) => x.id === r.domain);
@@ -149,17 +221,19 @@ export function buildAll({ pagesDir = p('trang'), snapFile = p('catalog/upstream
     d.topics.push({ topic: r.topic, vi: r.topic_vi, en: r.topic_en, page: built.get(r.topic) ?? null });
   }
   files.set('index.json', JSON.stringify({ schema: INDEX_SCHEMA, pages: built.size, topics: rows.length, domains }, null, 2) + '\n');
-  return { files, errors };
+  return { files, errors, backlog: backlogMd(rows, byTopic, playbooks()) };
 }
 
 if (isMain(import.meta.url)) {
   const check = process.argv.includes('--check');
-  const { files, errors } = buildAll();
+  const { files, errors, backlog } = buildAll();
+  const BL = p('catalog/SILK-BACKLOG.md'); // ${S}
   if (errors.length) { for (const e of errors) console.error(e); console.error(`TRANG KHÔNG ĐẠT: ${errors.length} lỗi nguồn`); process.exit(1); }
   const onDisk = existsSync(OUT) ? readdirSync(OUT).filter((f) => f.endsWith('.json')) : [];
   const drift = [...files].filter(([f, s]) => !existsSync(join(OUT, f)) || readFileSync(join(OUT, f), 'utf8') !== s).map(([f]) => f);
   const extra = onDisk.filter((f) => !files.has(f));
   if (check) {
+    if (!existsSync(BL) || readFileSync(BL, 'utf8') !== backlog) { console.error('catalog/SILK-BACKLOG.md: lệch bản dựng lại'); drift.push('../../catalog/SILK-BACKLOG.md'); }
     if (drift.length || extra.length) {
       for (const f of drift) console.error(`library/_ba/${f}: lệch bản dựng lại`);
       for (const f of extra) console.error(`library/_ba/${f}: không có nguồn trang`);
@@ -170,6 +244,7 @@ if (isMain(import.meta.url)) {
     mkdirSync(OUT, { recursive: true });
     for (const f of extra) rmSync(join(OUT, f));
     for (const [f, s] of files) writeFileSync(join(OUT, f), s);
+    writeFileSync(BL, backlog);
     console.log(`đã dựng ${files.size - 1} trang, mục lục ${JSON.parse(files.get('index.json')).topics} chủ đề`);
   }
 }

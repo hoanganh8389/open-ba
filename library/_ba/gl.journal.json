@@ -1,0 +1,77 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "gl.journal",
+  "path": "/open-ba/gl/journal/",
+  "language": "vi",
+  "domain": {
+    "id": "gl",
+    "vi": "Sổ cái và khoá sổ",
+    "en": "General ledger and close"
+  },
+  "topic_title": {
+    "vi": "Bút toán, chứng từ gốc và truy vết",
+    "en": "Journal entries, source documents and traceability"
+  },
+  "title": "Bút toán, chứng từ gốc và truy vết",
+  "summary": "Trang chắt tự động từ 1 Silk, 1 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.posting-traceability",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.posting-traceability",
+      "role": "Hạch toán một cửa và truy vết chứng từ",
+      "public": true,
+      "version_source": "0.3.2",
+      "title": "Hạch toán một cửa và truy vết chứng từ",
+      "intent": "Mọi bút toán đi qua một cửa, không sửa xoá, lần ngược được về chứng từ gốc và chuỗi liên quan.",
+      "version_published": "0.1.1",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/accounting.posting-traceability.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "accounting-posting-traceability",
+      "item": "Hạch toán một cửa và truy vết chứng từ",
+      "detail": "accounting.posting-traceability · bản thư viện 0.1.1",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:accounting.posting-traceability"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/gl.journal.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "a4500c07ac889842aad847e3808031f1a420126717e7920aa16bc1896712b9bc",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

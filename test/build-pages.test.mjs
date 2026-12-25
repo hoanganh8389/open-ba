@@ -81,3 +81,32 @@ test('dựng lại từ cùng nguồn ra đúng byte, khớp library/_ba đã co
   assert.equal(idx.topics, rows.length);
   assert.equal(idx.domains.flatMap((d) => d.topics).filter((t) => t.page).length, idx.pages);
 });
+
+// [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk — trang chắt không bịa nội dung, Silk kín chỉ còn con trỏ, backlog đủ chủ đề không Silk
+test('buildDistilled: chỉ con trỏ + trạng thái, Silk kín không có tên / ý định, id tiến độ không trùng', async () => {
+  const { buildDistilled } = await import('../tools/build-pages.mjs');
+  const ctx = contextFrom(snap());
+  const dom = { domain_vi: 'Miền', domain_en: 'Domain', topic_vi: 'Chủ đề', topic_en: 'Topic' };
+  const pg = buildDistilled('gl.adjust', [`${K}:pub`, `${K}:priv`, `hoanganh8389/open-cake:priv`], { ctx, domain: dom, snap: snap(), mapBytes: Buffer.from('x') });
+  assert.equal(pg.origin, 'silk'); assert.equal(pg.path, '/open-ba/gl/adjust/'); assert.equal(pg.title, 'Chủ đề');
+  assert.deepEqual([pg.flow, pg.ledgers, pg.screens, pg.sources], [[], [], [], []]);
+  const [pub, priv] = pg.silks;
+  assert.equal(pub.public, true); assert.equal(pub.role, 'Công khai'); assert.equal(pub.stale, true);
+  assert.equal(priv.public, false); assert.equal(priv.title, undefined); assert.equal(priv.intent, undefined);
+  assert.deepEqual(pg.progress.map((g) => g.status), ['BUILT', 'VERIFIED', 'UNKNOWN']);
+  assert.equal(new Set(pg.progress.map((g) => g.id)).size, 3);
+  assert.ok(pg.progress.every((g) => /^[a-z0-9][a-z0-9-]{0,59}$/.test(g.id)));
+  assert.ok(pg.summary.length <= 400 && pg.next.every((n) => n.length <= 400));
+  assert.equal(pg.next.length, 1 + 2, 'một việc viết nguồn trang + mỗi Silk kín một việc xin đồng ý');
+  assert.equal(pg.built_from.page_source, 'catalog/silk-map.tsv');
+});
+
+test('backlog: đủ mọi chủ đề không có Silk, không lẫn chủ đề có Silk', async () => {
+  const { backlogMd } = await import('../tools/build-pages.mjs');
+  const md = backlogMd(rows, new Map([['multi.internal', ['x']]]), [{ file: 'playbooks/inv.fefo.md' }]);
+  const listed = [...md.matchAll(/\| `([a-z][a-z0-9-]*\.[a-z0-9-]+)` \|/g)].map((m) => m[1]);
+  assert.equal(listed.length, rows.length - 1);
+  assert.ok(!listed.includes('multi.internal'));
+  assert.match(md, /\| `inv\.fefo` \| \[có\]\(\.\.\/playbooks\/inv\.fefo\.md\) \|/);
+  const real = buildAll(); assert.match(real.backlog, /^# Silk backlog/);
+});

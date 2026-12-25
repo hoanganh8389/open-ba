@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "hr.payroll",
+  "path": "/open-ba/hr/payroll/",
+  "language": "vi",
+  "domain": {
+    "id": "hr",
+    "vi": "Nhân sự và lương",
+    "en": "People and payroll"
+  },
+  "topic_title": {
+    "vi": "Tính lương",
+    "en": "Payroll"
+  },
+  "title": "Tính lương",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:hr.payroll",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "hr.payroll",
+      "role": "Silk hr.payroll của open-ketoan",
+      "public": false,
+      "version_source": "0.8.1"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "hr-payroll",
+      "item": "hr.payroll",
+      "detail": "hr.payroll · bản nguồn 0.8.1 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:hr.payroll"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification run."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/hr.payroll.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk hr.payroll (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "57dd0b522540f1911729583c4b5c15264a6881595a146f4190fd9f7764921ac9",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

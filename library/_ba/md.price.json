@@ -1,0 +1,77 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "md.price",
+  "path": "/open-ba/md/price/",
+  "language": "vi",
+  "domain": {
+    "id": "md",
+    "vi": "Dữ liệu gốc",
+    "en": "Master data"
+  },
+  "topic_title": {
+    "vi": "Bảng giá, giá bán cố định theo tỷ lệ lãi",
+    "en": "Price lists and fixed selling prices"
+  },
+  "title": "Bảng giá, giá bán cố định theo tỷ lệ lãi",
+  "summary": "Trang chắt tự động từ 1 Silk, 1 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "pricing.fixed-selling-price",
+      "role": "Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)",
+      "public": true,
+      "version_source": "0.3.0",
+      "title": "Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)",
+      "intent": "Khai tỷ lệ lãi ở mặt hàng, phần mềm tự tính giá bán cố định gồm thuế cho từng đơn vị tính từ giá mua NCC cao nhất (chưa có thì giá vốn) và ghi vào bảng giá tự động; một giá toàn quốc hoặc mỗi chi nhánh một bảng.",
+      "version_published": "0.3.0",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/pricing.fixed-selling-price.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": false
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "pricing-fixed-selling-price",
+      "item": "Giá bán cố định theo giá mua NCC hoặc giá vốn và tỷ lệ lãi (TU-DONG)",
+      "detail": "pricing.fixed-selling-price · bản thư viện 0.3.0",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:pricing.fixed-selling-price"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/md.price.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "6406c5cc2077a0093b05785a5c9a7ffc177ffbbf6ccccfaacd2aab0a55a9e7cd",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

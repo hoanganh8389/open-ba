@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "multi.scope",
+  "path": "/open-ba/multi/scope/",
+  "language": "vi",
+  "domain": {
+    "id": "multi",
+    "vi": "Đa đơn vị và nội bộ",
+    "en": "Multi-unit and intercompany"
+  },
+  "topic_title": {
+    "vi": "Phạm vi hạch toán, tách biệt đơn vị dữ liệu",
+    "en": "Accounting scope versus tenant isolation"
+  },
+  "title": "Phạm vi hạch toán, tách biệt đơn vị dữ liệu",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-silk:trust.tenant-isolation",
+      "repo": "hoanganh8389/open-silk",
+      "id": "trust.tenant-isolation",
+      "role": "Silk trust.tenant-isolation của open-silk",
+      "public": false,
+      "version_source": "0.1.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "trust-tenant-isolation",
+      "item": "trust.tenant-isolation",
+      "detail": "trust.tenant-isolation · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-silk:trust.tenant-isolation"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/multi.scope.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk trust.tenant-isolation (open-silk) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "95f640b062653573d87851491fb543c2575ca7e1c003f39755a23275d0abb66f",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-silk",
+        "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3"
+      }
+    ]
+  }
+}
