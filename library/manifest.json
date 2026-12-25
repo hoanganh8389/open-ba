@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/open-ba",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "69abbe5b24a3d5ab24c4c41962e96bd998cb475e",
+  "source_sha": "28a34b6009f9b1591aa0dfadc940b91f76083133",
   "publisher": {
     "repo_slug": "hoanganh8389/open-ba",
-    "sha": "69abbe5b24a3d5ab24c4c41962e96bd998cb475e",
+    "sha": "28a34b6009f9b1591aa0dfadc940b91f76083133",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 43,
-  "scope_hash": "sha256:166bb4899180b0b01746638cbafd352431e14c393bf6cdb9beb1c7372760aa80",
+  "generation": 44,
+  "scope_hash": "sha256:9e2eb014da2ac14a95dd04aaa50e97381a1ffc51d85bad1317bf34ae946b1967",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -135,6 +135,16 @@
       "path": "library/_agent/synonyms.json",
       "size": 55962,
       "sha256": "27aff165f7c07819e26252425dff44a52c5cff5385b8bd68e00625e4bdceb183"
+    },
+    {
+      "path": "library/_ba/index.json",
+      "size": 24478,
+      "sha256": "abe329500eb83531d9178153ff3c405d7830d4c3ba9f3d4431dfe6ae29128c51"
+    },
+    {
+      "path": "library/_ba/multi.internal.json",
+      "size": 24189,
+      "sha256": "1de857c4335ad4581fb22e3b84c3caa7e4b14372677eac5f1a5e376f8488a3c4"
     },
     {
       "path": "library/_community/receipts.json",
@@ -438,10 +448,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-25T13:21:52Z",
+  "generated_at": "2026-12-25T13:34:00Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "open-ba-library-2026",
-    "value": "2TZQgKp9iOpHoVqqyRVdXI9NI3bMMrcSJfoT1QvNwWu4/aCXAVGS+fnQt0mdGcS7CKOMM1wQZY4UVViTZd53Bg=="
+    "value": "Xq8LLTPc98YoExI4eQuccsNHlLB0+zhAoSmZtisfsJsIHsyfDoRKDsET5gGNKppb6UOtnyMdtlgW7m1SGwcyAQ=="
   }
 }
