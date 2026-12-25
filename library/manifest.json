@@ -16,15 +16,15 @@
   "repo_slug": "hoanganh8389/open-ba",
   "snapshot": "merged",
   "release": null,
-  "source_sha": "5f3e05354256764fcd3f1c4711aa607fbf7c717d",
+  "source_sha": "723a850382b860530f5f663dd7fd66d14790d789",
   "publisher": {
     "repo_slug": "hoanganh8389/open-ba",
-    "sha": "5f3e05354256764fcd3f1c4711aa607fbf7c717d",
+    "sha": "723a850382b860530f5f663dd7fd66d14790d789",
     "tool": "bizcity-platform/library-activity",
     "tool_version": "1.0.0"
   },
-  "generation": 46,
-  "scope_hash": "sha256:097084b486723951595a26be36de99bab83dfdfcce18530f1f908ae2d2f0a4c3",
+  "generation": 47,
+  "scope_hash": "sha256:60c4d71544ac85787f8f861e45e0b3cd11329fca437ca8c46b058dcdb4decfcb",
   "files": [
     {
       "path": "library/_activity/open-ketoan.jsonl",
@@ -77,14 +77,134 @@
       "sha256": "27aff165f7c07819e26252425dff44a52c5cff5385b8bd68e00625e4bdceb183"
     },
     {
+      "path": "library/_ba/crm.loyalty.json",
+      "size": 2406,
+      "sha256": "1c40c27c15327e0d0993db5561aa8b5ce814daabc4cdafbc60884186bc28133f"
+    },
+    {
+      "path": "library/_ba/ctl.audit-log.json",
+      "size": 2409,
+      "sha256": "9d67d56c76caf34ce9ea888a6e713d59ef6d05d30e472f195780601a11171e32"
+    },
+    {
+      "path": "library/_ba/ctl.authz.json",
+      "size": 4462,
+      "sha256": "e8629204ced995c3e876f4244636020994446e8880d0f1732005c4a41c380efc"
+    },
+    {
+      "path": "library/_ba/ctl.investigation.json",
+      "size": 2401,
+      "sha256": "7abdc4931f2c731ab33d1c26232e44ee85a1bc3d52ed0a5e364d5ce6d957913d"
+    },
+    {
+      "path": "library/_ba/debt.reconcile.json",
+      "size": 2953,
+      "sha256": "647b81f57992759b7e4fc6fbba25469d01122a4b7012cd4a61a892aefba60c4c"
+    },
+    {
+      "path": "library/_ba/fpa.cost-center.json",
+      "size": 2504,
+      "sha256": "bb689ac87aa77ff535addd9358b82e7d120954a28c877bcb59b9a5e2aec12b66"
+    },
+    {
+      "path": "library/_ba/gl.adjust.json",
+      "size": 2509,
+      "sha256": "9ab0b72d5ce442443bd9a5f4db504391d774fa6033833345eae92fe9dc3856e6"
+    },
+    {
+      "path": "library/_ba/gl.journal.json",
+      "size": 2941,
+      "sha256": "45a1864abed1c6c021c429ddb69f24b160ceaea26bb20c92efbe97231495125f"
+    },
+    {
+      "path": "library/_ba/hr.payroll.json",
+      "size": 2217,
+      "sha256": "fd4a3a81edd52366a72e7e1ebc8438503c7d115c2968338b1fa569176be75023"
+    },
+    {
+      "path": "library/_ba/impl.opening-balance.json",
+      "size": 2427,
+      "sha256": "b92565df5f638df79b563680f28265a6df6d715ddb132e65d0abd8b5291896dc"
+    },
+    {
       "path": "library/_ba/index.json",
-      "size": 24478,
-      "sha256": "abe329500eb83531d9178153ff3c405d7830d4c3ba9f3d4431dfe6ae29128c51"
+      "size": 24968,
+      "sha256": "ca286222f26d129d14056dbf68ae62c76c842eeb5a2b8305cb9c5f067843696e"
+    },
+    {
+      "path": "library/_ba/inv.fefo.json",
+      "size": 2696,
+      "sha256": "a6af3775ca3a4545e8b91205e20edbce9e0d782c536165cd99e797e3bbd091ad"
+    },
+    {
+      "path": "library/_ba/inv.fifo.json",
+      "size": 4017,
+      "sha256": "54780a64629e84f7dd0870962cb2e7fe8cc12ce394bc18120ec2801fb8513a55"
+    },
+    {
+      "path": "library/_ba/inv.transfer.json",
+      "size": 4183,
+      "sha256": "73c9cd1b3d97a73c71be1f9baccf2ae60164d556e32efb075757fc681e5026e4"
+    },
+    {
+      "path": "library/_ba/md.combo.json",
+      "size": 2689,
+      "sha256": "2c755343f41708acf6144bbfda0b78628622f9180ee4788d877ca1c84f8d69fb"
+    },
+    {
+      "path": "library/_ba/md.item-identity.json",
+      "size": 2772,
+      "sha256": "19f316b01641b478233247df9f58f1e3957609e2c500dea98754f2efe821e1c5"
+    },
+    {
+      "path": "library/_ba/md.price.json",
+      "size": 3153,
+      "sha256": "ea2ff2598dd2cc70b4c72bbccb8d0fa9f6892b7cef1fc0fa9e3873670f756c07"
     },
     {
       "path": "library/_ba/multi.internal.json",
       "size": 24189,
       "sha256": "1de857c4335ad4581fb22e3b84c3caa7e4b14372677eac5f1a5e376f8488a3c4"
+    },
+    {
+      "path": "library/_ba/multi.scope.json",
+      "size": 2453,
+      "sha256": "700a2a76d2873bacb79a2638d3ead845a0815aa8607cffa1533e136ed50ba23b"
+    },
+    {
+      "path": "library/_ba/omni.order-to-ledger.json",
+      "size": 2377,
+      "sha256": "0a050edc123b00e0184720939201c7771ffd401275a43f222524fdaa9245a279"
+    },
+    {
+      "path": "library/_ba/p2p.po.json",
+      "size": 2334,
+      "sha256": "91aa8633c91a400e6a089258d45e6a9625f8eaf4900239acb3f1395dc513b3d0"
+    },
+    {
+      "path": "library/_ba/p2p.receipt.json",
+      "size": 2870,
+      "sha256": "ce66cbe0f803465fdc98baf9f5c0bb35b34bf942bf2f7433a9881cc4a4d04292"
+    },
+    {
+      "path": "library/_ba/pos.line-money.json",
+      "size": 4479,
+      "sha256": "e3737733dfe528e85abea9716da50b45062efc4a39ece1ca404b3e2b7d9440b3"
+    },
+    {
+      "path": "library/_ba/scm.replenishment.json",
+      "size": 2454,
+      "sha256": "1246cb074388dcda604692a11f7d6a3578648f9ac75f1736cbbeda0c0ae3484a"
+    },
+    {
+      "path": "library/_ba/tax.einvoice.json",
+      "size": 2341,
+      "sha256": "50a27ff0bfe5255f2d33c33aeee596cb43e783fc52426922050f63109f6da0aa"
+    },
+    {
+      "path": "library/_ba/tax.invoice-adjust.json",
+      "size": 2509,
+      "sha256": "b9b172b8fae963f9463d1c59b96161eb43c43e69af3b0776404ffb3a7f36bb1a"
     },
     {
       "path": "library/_community/receipts.json",
@@ -253,10 +373,10 @@
     }
   ],
   "evidence_refs": [],
-  "generated_at": "2026-12-25T13:45:21Z",
+  "generated_at": "2026-12-25T15:27:54Z",
   "signature": {
     "alg": "ed25519",
     "key_id": "open-ba-library-2026",
-    "value": "URPeNbsq/s4K/zKkO7LyGbc+WtoIJ2s7lr9N2jKFUq6ZFIR8lhtEU7nPKJ8DOl/ta6qiK3QdXdzOzRSftTRVCQ=="
+    "value": "ez091aGi5iJjjlI0wgm1o5QoRy0xIw6kH7Z5MgFRGDG87V7LrHqeDFc92cnMY8js4EznBANN2fCxmqIQwQ9yBA=="
   }
 }
