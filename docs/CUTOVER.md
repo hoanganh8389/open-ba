@@ -58,4 +58,4 @@ grep -nE "BOL_SOURCE_(BASE|REF|REPO)|BOL_TRUSTED_KEYS|BOL_ALLOWED_HOSTS" /www/ww
 
 - Q-OBA-1: dùng khoá mới `open-ba-library-2026` (đề xuất: mỗi bên công bố một khoá) hay ký lại bằng khoá cũ với `key_id` mới?
 - Q-OBA-2: sau C5, `library/` ở Platform giữ đóng băng bao lâu trước khi xoá (đề xuất: ít nhất một bản phát hành open-silk)?
-- Q-OBA-3: đường `/open-ba/` trên bizcity.vn: thêm song song và chuyển 301 từ `/open-library/` theo từng đường sau khi đã kiểm đủ, hay giữ `/open-library/` làm đường chính?
+- Q-OBA-3: đường `/open-ba/` trên bizcity.vn: thêm song song và chuyển 301 từ `/open-library/` theo từng đường sau khi đã kiểm đủ, hay giữ `/open-library/` làm đường chính? **Đã chốt 2026-12-25: giữ song song tới sau C4;** trang nghiệp vụ mới ở nhánh `/open-ba/` (docs/TRANG-NGHIEP-VU.md). <!-- [2026-12-25 07:41 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — Q-OBA-3 chốt theo đề xuất -->
