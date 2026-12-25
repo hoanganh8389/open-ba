@@ -7,7 +7,7 @@ Tài liệu này là hợp đồng của **nguồn trang** (`open_ba_page_source
 | Định dạng | Ai viết | Trạng thái |
 |---|---|---|
 | `open_ba_page_source@1` | Người viết nghiệp vụ, trong `trang/` | **Dùng được** (bước 1) |
-| `open_ba_page@1` | Công cụ dựng (`npm run build`), từ nguồn trang + Silk + bằng chứng | Phác thảo, chốt ở bước 2 (sau CUTOVER C3) |
+| `open_ba_page@1` | `npm run pages` (`tools/build-pages.mjs`), từ nguồn trang + `catalog/upstream-snapshot.json` | **Dùng được** (bước 2); chưa ký, ký cùng `library/` khi có CUTOVER C3 |
 
 ## 1. Nguyên tắc
 
@@ -81,21 +81,49 @@ Mỗi mục `progress` có `evidence` là **đúng một** trong:
 
 Mockup cách trang hiện trên bizcity.vn: [`docs/mockups/trang-nghiep-vu.html`](mockups/trang-nghiep-vu.html).
 
-## 4. `open_ba_page@1` (phác thảo, chốt ở bước 2)
+## 4. `open_ba_page@1`
 
-Công cụ dựng đọc nguồn trang, rồi thêm:
+<!-- [2026-12-25 07:55 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — bước 2: chốt open_ba_page@1 theo bản dựng thật -->
 
-- `silks[]`: tên, phiên bản, `sharing`, ý định và nội dung quy tắc, nhưng **chỉ khi Silk có `sharing: library`**. Silk chưa đồng ý chỉ còn `ref` và nhãn "Silk chưa công khai". Mọi quy tắc trỏ vào Silk đó cũng chỉ còn mã, không có chữ.
-- `progress[].status`: suy từ `evidence` theo bảng dưới (theo TRANG-NGHIEP-VU.md mục 5.4).
+Tệp: `catalog/pages/<topic>.json` và mục lục `catalog/pages/index.json` (`open_ba_pages_index@1`: 20 miền, mọi chủ đề, `page` là đường dẫn hoặc `null`). Dựng bằng `npm run pages`; `node tools/build-pages.mjs --check` (trong `npm run check`) báo lỗi khi bản đã commit lệch bản dựng lại. Bản dựng không chứa giờ chạy: cùng nguồn ra cùng byte.
 
-| Bằng chứng | Nhãn |
+Đầu vào duy nhất ngoài nguồn trang là snapshot do `npm run sync` ghi. Bộ dựng không đọc repo nguồn, không gọi mạng.
+
+| Khoá | Lấy từ |
 |---|---|
-| Silk `implementation: complete` và có biên nhận LL4 | Đã có, đã kiểm |
-| Silk `implementation: partial` hoặc `complete`, `verification: reported` | Đã có, chưa kiểm lại |
-| `code` | Có mã, chưa có Silk |
-| `plan` | Kế hoạch |
-| không đọc được nguồn | Chưa đo |
+| `path` | `/open-ba/<miền>/<phần sau dấu chấm>/`, ví dụ `/open-ba/multi/internal/` |
+| `domain`, `topic_title` | `catalog/domains.tsv` (vi, en) |
+| `title`, `summary`, `flow`, `ledgers`, `screens`, `next`, `sources` | nguồn trang, đã kiểm |
+| `silks[]` | `ref`, `repo`, `id`, `role`, `public`, `version_source`; khi `public` thêm `title`, `intent`, `version_published`, `url`, `consent`, `stale` |
+| `…rules[]` | `{ref, rule, public}` |
+| `progress[].status`, `status_label`, `why` | suy từ `evidence` (mục 4.2) |
+| `*_label` | chữ nhãn vi / en, một chỗ duy nhất trong `tools/build-pages.mjs` |
+| `built_from` | sha256 nguồn trang, giờ snapshot, bên công bố (commit, thế hệ, chữ ký), commit từng repo nguồn |
 
-- `built_from`: commit của open-ba và của mỗi repo nguồn, để dựng lại cho ra đúng bản đó.
+### 4.1 Silk công khai
 
-Mô hình trang được ký cùng `library/` và plugin chỉ đồng bộ bản đã kiểm (ADR-0004). Plugin không bao giờ đọc thẳng `trang/*.json`.
+Silk là `public` khi nằm trong thư viện có ký, chữ ký `VERIFIED` và bản băm khớp manifest. Thiếu một điều kiện thì mọi Silk của trang đều không công khai. Silk không công khai chỉ còn con trỏ và phiên bản nguồn khai; không có tên, ý định, link.
+
+`stale: true` khi bản đã công bố khác phiên bản nguồn đang khai (ví dụ công bố 0.2.0, nguồn 0.3.0). Trang nên báo "bản thư viện cũ hơn nguồn".
+
+**Khác bản phác:** mô hình không chép chữ quy tắc. Quy tắc chỉ mang mã (`R04`) và cờ `public`. Plugin lấy chữ quy tắc của Silk công khai từ bản Silk có ký nó đã đồng bộ (`library/_silk/`), để chữ quy tắc chỉ có một nguồn và `sync-sources` giữ đúng luật "chỉ con trỏ, không chép nội dung".
+
+### 4.2 Trạng thái tiến độ
+
+| Bằng chứng | Điều kiện (nguồn khai trong `docs/silk/index.json`) | `status` | Nhãn |
+|---|---|---|---|
+| `silk` | `implementation: implemented` và `verification: run` | `VERIFIED` | Đã có, đã kiểm |
+| `silk` | `implemented` hoặc `partial`, trường hợp còn lại | `BUILT` | Đã có, chưa kiểm lại |
+| `silk` | `spec-only` | `SPEC` | Mới có đặc tả |
+| `code` | tệp có ở commit nguồn (`code_refs` của snapshot) | `CODE` | Có mã, chưa có Silk |
+| `plan` | — | `PLAN` | Kế hoạch |
+| mọi dạng | không đọc được index, không có id, tệp không có, chưa đồng bộ, giá trị lạ | `UNKNOWN` | Chưa đo |
+
+`why` ghi lý do bằng một câu (ví dụ "Nguồn khai implementation partial, verification reported."). Vector: `test/build-pages.test.mjs`.
+
+**Khác bản phác:** điều kiện "đã kiểm" dùng `verification: run` do nguồn khai, không dùng biên nhận LL4. Biên nhận LL4 gắn với bài học và tệp test, chưa gắn với Silk; khi có liên kết đó thì thêm thành điều kiện chặt hơn, không nới.
+
+### 4.3 Chưa có
+
+- Ký và công bố `library/_ba/` (cần CUTOVER C3: open-ba có khoá và thế hệ riêng). Đến lúc đó plugin chưa được đọc `catalog/pages/`.
+- Bản tiếng Anh của nội dung trang: nguồn trang chỉ có tiếng Việt (`language: "vi"`). Nhãn và tên miền / chủ đề đã có tiếng Anh. Trang `/en/` hiện nội dung tiếng Việt kèm thông báo cho tới khi nguồn trang có bản dịch.

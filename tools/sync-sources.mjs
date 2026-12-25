@@ -8,6 +8,8 @@
 //     và so sha256 với manifest. Kiểm chữ ký bằng công cụ của Platform (tools/library-activity.mjs verify) với khoá tin cậy
 //     config/trusted-keys.json. Không có công cụ ⇒ signature_state = "UNKNOWN", không bao giờ tự ghi VERIFIED.
 //   - Index Silk của từng repo (docs/silk/index.json): chỉ ĐẾM theo loại và mức kiểm do nguồn khai, giữ danh sách id; không chép chữ.
+//     `declared` giữ trạng thái do nguồn khai của từng id (version, implementation, verification) để trang nghiệp vụ suy tiến độ. // [2026-12-25 07:52 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES
+//   - Con trỏ mã `{code}` trong trang/*.json: chỉ ghi tệp có hay không ở commit nguồn (`code_refs`), không đọc nội dung. // [2026-12-25 07:52 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES
 //   - Kinh nghiệm (Failure Ledger của open-silk, chạy chính công cụ `tools/kiem-loi-da-gap.mjs --json` của nó): chỉ các bài học đã nối
 //     với Silk — mã lỗi, trạng thái, mức học, đối chứng đỏ/xanh, Silk, property, test, tóm tắt ≤ 200 ký tự. Không đọc lại sổ bằng parser riêng.
 //     Thư mục open-silk không ở đúng --ref ⇒ `REF_MISMATCH`, không đoán. // [2026-12-24 02:30 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP
@@ -16,7 +18,7 @@
 // [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — con trỏ tới Silk đã công bố, có kiểm chữ ký
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { p, isMain } from './lib.mjs';
@@ -69,6 +71,8 @@ export function experienceFrom(recs, { commit = null, silkProps = {} } = {}) {
 
 /** Chạy công cụ của open-silk trên thư mục đã checkout; repo khác khai bằng --kho (cùng quy ước của công cụ). Không chạy được ⇒ null. */
 export function ledgerRecords(silkDir, kho = {}) {
+// [2026-12-25 07:59 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — đường thật: qua junction / symlink công cụ không nhận mình là chương trình chính và in rỗng
+  silkDir = realpathSync(silkDir);
   const argv = [join(silkDir, 'tools', 'kiem-loi-da-gap.mjs'), '--json', ...Object.entries(kho).flatMap(([n, d]) => ['--kho', `${n}=${d}`])];
   let out;
   try { out = execFileSync(process.execPath, argv, { cwd: silkDir, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], timeout: 300000 }); } catch (e) { out = e.stdout ? String(e.stdout) : ''; }
@@ -121,11 +125,17 @@ export function snapshot({ dirs, ref = 'origin/main', publisher = 'bizcity-platf
     if (name === 'open-silk') for (const it of items) if (Array.isArray(it.property_refs) && it.property_refs.length) silkProps[it.id] = it.property_refs;
     const kinds = { business: 0, trust: 0 }; const ver = {};
     for (const it of items) { kinds[it.kind === 'trust' ? 'trust' : 'business'] += 1; ver[it.verification ?? 'unknown'] = (ver[it.verification ?? 'unknown'] || 0) + 1; }
-    out.source_indexes.push({ repo: `${OWNER}/${name}`, commit: gitSha(dir, ref), status: 'OK', items: items.length, kinds, verification_declared: ver, ids: items.map((x) => x.id).sort() });
+    const declared = Object.fromEntries(items.map((x) => [x.id, { version: x.version ?? null, implementation: x.implementation ?? null, verification: x.verification ?? null }]).sort((a, b) => a[0].localeCompare(b[0])));
+    out.source_indexes.push({ repo: `${OWNER}/${name}`, commit: gitSha(dir, ref), status: 'OK', items: items.length, kinds, verification_declared: ver, ids: items.map((x) => x.id).sort(), declared });
   }
+  out.code_refs = codeRefs(dirs, ref);
   const silkDir = dirs['open-silk'];
   if (!silkDir) out.experience = { status: 'UNKNOWN', items: [] };
   else if (gitSha(silkDir, ref) !== gitSha(silkDir, 'HEAD')) out.experience = { status: 'REF_MISMATCH', commit: gitSha(silkDir, ref), items: [] };
+  // [2026-12-25 07:59 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — công cụ đọc cây làm việc của repo app: nhánh khác ⇒ test "inaccessible", bài học tụt về candidate mà không báo
+  else if (SOURCE_REPOS.some((n) => n !== 'open-silk' && dirs[n] && gitSha(dirs[n], ref) !== gitSha(dirs[n], 'HEAD'))) {
+    out.experience = { status: 'REF_MISMATCH', commit: gitSha(silkDir, ref), items: [], repos_off_ref: SOURCE_REPOS.filter((n) => n !== 'open-silk' && dirs[n] && gitSha(dirs[n], ref) !== gitSha(dirs[n], 'HEAD')) };
+  }
   else {
     const kho = Object.fromEntries(SOURCE_REPOS.filter((n) => n !== 'open-silk' && dirs[n]).map((n) => [n, dirs[n]]));
     const recs = ledgerRecords(silkDir, kho);
@@ -133,6 +143,23 @@ export function snapshot({ dirs, ref = 'origin/main', publisher = 'bizcity-platf
     out.experience = recs ? { status: 'OK', commit, repos_declared: Object.keys(kho).sort(), items: experienceFrom(recs, { commit, silkProps }) } : { status: 'UNKNOWN', commit, items: [] };
   }
   return out;
+}
+
+/** Con trỏ `{code: owner/repo:đường/dẫn}` trong trang/*.json → tệp có ở `ref` của repo nguồn không. Không đọc nội dung tệp. */
+// [2026-12-25 07:52 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES
+export function codeRefs(dirs, ref, pagesDir = p('trang')) {
+  const refs = new Set();
+  if (existsSync(pagesDir)) for (const f of readdirSync(pagesDir).filter((x) => x.endsWith('.json'))) {
+    try { for (const g of JSON.parse(readFileSync(join(pagesDir, f), 'utf8')).progress ?? []) if (typeof g?.evidence?.code === 'string') refs.add(g.evidence.code); } catch { /* nguồn trang hỏng: tools/pages.mjs báo */ }
+  }
+  return [...refs].sort().map((r) => {
+    const [full, path] = [r.slice(0, r.indexOf(':')), r.slice(r.indexOf(':') + 1)];
+    const name = full.split('/')[1]; const dir = dirs[name];
+    if (!dir || full.split('/')[0] !== OWNER || path.includes('..')) return { ref: r, commit: null, exists: null };
+    let exists = false;
+    try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${ref}:${path}`], { stdio: 'ignore' }); exists = true; } catch { exists = false; }
+    return { ref: r, commit: gitSha(dir, ref), exists };
+  });
 }
 
 /** --local <gốc>: tìm <gốc>/<tên repo>; open-ketoan có thể nằm ở <gốc>/open-ketoan-main. --src tên=thư mục để chỉ rõ. */

@@ -1,0 +1,772 @@
+{
+  "schema": "open_ba_page@1",
+  "topic": "multi.internal",
+  "path": "/open-ba/multi/internal/",
+  "language": "vi",
+  "domain": {
+    "id": "multi",
+    "vi": "Đa đơn vị và nội bộ",
+    "en": "Multi-unit and intercompany"
+  },
+  "topic_title": {
+    "vi": "Giao dịch nội bộ (136/336)",
+    "en": "Internal transactions (136/336)"
+  },
+  "title": "Chuyển kho nội bộ và loại trừ nội bộ",
+  "summary": "Người dùng chỉ lập một phiếu chuyển kho; sổ nội bộ ghi cả hai đầu, báo cáo nhiều đơn vị loại trừ phần nội bộ để không cộng trùng; chứng từ sổ thuế giữa hai đơn vị khác MST do bot sinh thay việc lập tay hằng ngày.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.stock-transfer",
+      "role": "Phiếu chuyển kho hai đầu, nhận nhiều lần",
+      "public": true,
+      "version_source": "0.3.0",
+      "title": "Chuyển kho (KHO01)",
+      "intent": "Chuyển hàng giữa kho hoặc chi nhánh: đầu xuất ghi xuất, đầu nhận xác nhận số thực nhận, giá trị đi qua hàng đang chuyển.",
+      "version_published": "0.2.0",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.stock-transfer.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.internal-unit-boundary",
+      "role": "Cùng hay khác đơn vị công nợ",
+      "public": false,
+      "version_source": "0.2.0"
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:cash.internal-transfer",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "cash.internal-transfer",
+      "role": "Chuyển tiền nội bộ, bên nhận xác nhận",
+      "public": false,
+      "version_source": "0.2.0"
+    }
+  ],
+  "flow": [
+    {
+      "id": "s1",
+      "actor": "Kho bên xuất",
+      "action": "Lập một phiếu chuyển kho ghi cả hai đầu, duyệt xuất.",
+      "result": "Phiếu ở trạng thái đang chuyển.",
+      "rules": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "rule": "R01",
+          "public": true
+        },
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "rule": "R09",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "actor": "Hệ thống",
+      "action": "Ghi hàng đang đi đường; bảng loại trừ xếp cặp hai đơn vị vào nhóm đang chuyển.",
+      "result": "Không báo lệch khi hàng còn trên đường.",
+      "rules": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "rule": "R01",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "actor": "Kho bên nhận",
+      "action": "Nhận đủ, nhận nhiều lần, hoặc lập biên bản chênh lệch.",
+      "result": "Sổ ghi theo số thực nhận; công nợ nội bộ hai phía khi khác đơn vị.",
+      "rules": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "rule": "R05",
+          "public": true
+        },
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "rule": "R07",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "actor": "Kế toán trụ sở",
+      "action": "Cuối kỳ soát bảng loại trừ theo từng cặp đơn vị, chốt Lần hợp nhất có duyệt.",
+      "result": "Báo cáo nhiều đơn vị không cộng trùng phần nội bộ.",
+      "rules": [
+        {
+          "ref": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary",
+          "rule": "R04",
+          "public": false
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "actor": "Bot sổ thuế",
+      "action": "Mỗi ngày, mỗi cặp đơn vị khác MST: hoá đơn bán buôn và phiếu nhập mua theo giá vốn tạm tính.",
+      "result": "Kế toán chỉ rà rồi phát hành.",
+      "rules": [
+        {
+          "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+          "rule": "R06",
+          "public": true
+        }
+      ]
+    }
+  ],
+  "ledgers": [
+    {
+      "id": "noi-bo",
+      "title": "Sổ nội bộ (quản trị)",
+      "rows": [
+        {
+          "case": "Cùng đơn vị công nợ (chi nhánh sang cửa hàng của nó)",
+          "documents": "Phiếu chuyển kho",
+          "entry": "Kho đi sang kho đến; chưa nhận thì qua hàng đang chuyển (khoá goods_in_transit, mặc định 1579).",
+          "basis": "silk",
+          "basis_label": {
+            "vi": "Silk",
+            "en": "Silk"
+          },
+          "rules": [
+            {
+              "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+              "rule": "R01",
+              "public": true
+            },
+            {
+              "ref": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary",
+              "rule": "R06",
+              "public": false
+            }
+          ]
+        },
+        {
+          "case": "Khác đơn vị công nợ",
+          "documents": "Phiếu chuyển kho (vẫn một phiếu)",
+          "entry": "Bên xuất ghi phải thu nội bộ hàng (khoá internal_receivable_goods, mặc định 13681). Bên nhận ghi phải trả nội bộ khi đơn vị bật chính sách mapping.",
+          "basis": "silk",
+          "basis_label": {
+            "vi": "Silk",
+            "en": "Silk"
+          },
+          "rules": [
+            {
+              "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+              "rule": "R01",
+              "public": true
+            },
+            {
+              "ref": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary",
+              "rule": "R01",
+              "public": false
+            }
+          ]
+        },
+        {
+          "case": "Chưa xác định được đơn vị bên kia",
+          "documents": "Phiếu chuyển kho một đầu",
+          "entry": "Vẫn ghi lượng, không định khoản giá trị; khoá kỳ bị chặn tới khi khai ánh xạ.",
+          "basis": "silk",
+          "basis_label": {
+            "vi": "Silk",
+            "en": "Silk"
+          },
+          "rules": [
+            {
+              "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+              "rule": "R08",
+              "public": true
+            },
+            {
+              "ref": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary",
+              "rule": "R04",
+              "public": false
+            }
+          ]
+        },
+        {
+          "case": "Hàng trả về",
+          "documents": "Phiếu chuyển kho chiều ngược",
+          "entry": "Như các dòng trên, theo chiều ngược.",
+          "basis": "template",
+          "basis_label": {
+            "vi": "Theo tài liệu mẫu",
+            "en": "From the sample document"
+          },
+          "rules": []
+        },
+        {
+          "case": "Tiền trả nợ nội bộ",
+          "documents": "Phiếu chuyển tiền nội bộ, bên nhận xác nhận",
+          "entry": "Bên gửi ghi ngay; bên nhận ghi khi xác nhận. Tài khoản trung gian theo khoá cấu hình (cash_in_transit, internal_receivable, internal_payable).",
+          "basis": "silk",
+          "basis_label": {
+            "vi": "Silk",
+            "en": "Silk"
+          },
+          "rules": [
+            {
+              "ref": "hoanganh8389/open-ketoan:cash.internal-transfer",
+              "rule": "R01",
+              "public": false
+            },
+            {
+              "ref": "hoanganh8389/open-ketoan:cash.internal-transfer",
+              "rule": "R02",
+              "public": false
+            },
+            {
+              "ref": "hoanganh8389/open-ketoan:cash.internal-transfer",
+              "rule": "R04",
+              "public": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-thue",
+      "title": "Sổ thuế (do bot sinh)",
+      "rows": [
+        {
+          "case": "Khác MST",
+          "documents": "Bên xuất: hoá đơn bán buôn, khách là đơn vị nhận. Bên nhận: phiếu nhập mua, nhà cung cấp là đơn vị bán",
+          "entry": "Theo giá vốn tạm tính; gộp mỗi ngày mỗi cặp; có mã nối phiếu chuyển kho gốc.",
+          "basis": "template",
+          "basis_label": {
+            "vi": "Theo tài liệu mẫu",
+            "en": "From the sample document"
+          },
+          "rules": [
+            {
+              "ref": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+              "rule": "R06",
+              "public": true
+            }
+          ]
+        },
+        {
+          "case": "Cùng MST",
+          "documents": "Phiếu chuyển kho kèm phiếu xuất kho kiêm vận chuyển nội bộ điện tử",
+          "entry": "Không có hoá đơn bán buôn.",
+          "basis": "template",
+          "basis_label": {
+            "vi": "Theo tài liệu mẫu",
+            "en": "From the sample document"
+          },
+          "rules": []
+        },
+        {
+          "case": "Hàng trả về khác MST",
+          "documents": "Hoá đơn bán buôn tại bên trả, phiếu nhập mua tại bên nhận lại",
+          "entry": "Như dòng khác MST, chiều ngược.",
+          "basis": "template",
+          "basis_label": {
+            "vi": "Theo tài liệu mẫu",
+            "en": "From the sample document"
+          },
+          "rules": []
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "phieu-chuyen-kho",
+      "role": "Kho bên nhận",
+      "title": "Phiếu chuyển kho: nhận nhiều lần",
+      "kind": "existing",
+      "kind_label": {
+        "vi": "Màn có trên phần mềm",
+        "en": "Screen in the software"
+      },
+      "evidence": "hoanganh8389/open-ketoan:inventory.stock-transfer",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Hàng chờ nhận",
+          "columns": [
+            "Số phiếu",
+            "Từ",
+            "SL gửi",
+            "Đã nhận",
+            "Thao tác"
+          ],
+          "rows": [
+            [
+              "CK-0101",
+              "Kho chi nhánh A",
+              "200",
+              "150",
+              {
+                "button": "Nhận tiếp"
+              }
+            ],
+            [
+              "CK-0107",
+              "Kho chi nhánh A",
+              "90",
+              "0",
+              {
+                "button": "Nhận đủ"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban-lam-viec-tru-so",
+      "role": "Kế toán trụ sở",
+      "title": "Bàn làm việc nội bộ toàn chuỗi",
+      "kind": "proposed",
+      "kind_label": {
+        "vi": "Màn mẫu đề xuất",
+        "en": "Proposed sample screen"
+      },
+      "evidence": null,
+      "blocks": [
+        {
+          "type": "kpi",
+          "items": [
+            {
+              "value": "38 phiếu",
+              "label": "Chuyển kho đang chuyển · 1,42 tỷ"
+            },
+            {
+              "value": "4 phiếu",
+              "label": "Quá 3 ngày chưa nhận",
+              "tone": "warn"
+            },
+            {
+              "value": "1 cặp",
+              "label": "Chưa khớp · lệch 12,6 triệu",
+              "tone": "bad"
+            },
+            {
+              "value": "2 khoản",
+              "label": "Chuyển tiền chờ xác nhận · 600 triệu"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Ma trận nội bộ trong tháng",
+          "columns": [
+            "Đơn vị",
+            "Trụ sở",
+            "Chi nhánh A",
+            "Chi nhánh B"
+          ],
+          "rows": [
+            [
+              "Trụ sở",
+              "—",
+              {
+                "badge": "Khớp",
+                "tone": "ok"
+              },
+              {
+                "badge": "Lệch 12,6 tr",
+                "tone": "bad"
+              }
+            ],
+            [
+              "Chi nhánh A",
+              {
+                "badge": "Khớp",
+                "tone": "ok"
+              },
+              "—",
+              {
+                "badge": "Đang chuyển 305 tr",
+                "tone": "warn"
+              }
+            ],
+            [
+              "Chi nhánh B",
+              {
+                "badge": "Lệch 12,6 tr",
+                "tone": "bad"
+              },
+              {
+                "badge": "Đang chuyển 305 tr",
+                "tone": "warn"
+              },
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Việc cần làm",
+          "columns": [
+            "Việc",
+            "Ở đâu",
+            "Thao tác"
+          ],
+          "rows": [
+            [
+              "Nhắc chi nhánh B ghi 2 giao dịch thu hộ",
+              "Trụ sở – Chi nhánh B",
+              {
+                "button": "Nhắn"
+              }
+            ],
+            [
+              "4 phiếu chuyển kho quá 3 ngày",
+              "Chi nhánh A – Chi nhánh B",
+              {
+                "button": "Xem"
+              }
+            ],
+            [
+              "Bảng loại trừ tháng trước chờ duyệt",
+              "Kỳ trước",
+              {
+                "button": "Duyệt"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bang-loai-tru",
+      "role": "Kế toán trụ sở",
+      "title": "Bảng loại trừ nội bộ theo cặp đơn vị",
+      "kind": "proposed",
+      "kind_label": {
+        "vi": "Màn mẫu đề xuất",
+        "en": "Proposed sample screen"
+      },
+      "evidence": null,
+      "blocks": [
+        {
+          "type": "note",
+          "text": "Mã phần mềm đã có màn này (ACC99L) nhưng chưa có Silk mô tả, nên trang ghi là màn mẫu. Nhãn đổi khi có Silk."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Cặp",
+            "Loại",
+            "Bên A",
+            "Bên B",
+            "Trạng thái"
+          ],
+          "rows": [
+            [
+              "A – B",
+              "Công nợ nội bộ",
+              "48,30 tỷ",
+              "48,30 tỷ",
+              {
+                "badge": "Khớp",
+                "tone": "ok"
+              }
+            ],
+            [
+              "A – B",
+              "Hàng đang chuyển",
+              "305,0 tr",
+              "0",
+              {
+                "badge": "Đang chuyển",
+                "tone": "warn"
+              }
+            ],
+            [
+              "Trụ sở – B",
+              "Công nợ (thu hộ)",
+              "842,6 tr",
+              "830,0 tr",
+              {
+                "badge": "Chưa khớp",
+                "tone": "bad"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban-lam-viec-ben-xuat",
+      "role": "Kế toán chi nhánh bên xuất",
+      "title": "Hàng đã xuất, công nợ nội bộ, sổ thuế chờ rà",
+      "kind": "proposed",
+      "kind_label": {
+        "vi": "Màn mẫu đề xuất",
+        "en": "Proposed sample screen"
+      },
+      "evidence": null,
+      "blocks": [
+        {
+          "type": "kpi",
+          "items": [
+            {
+              "value": "22 phiếu",
+              "label": "Đã xuất, chờ bên nhận · 0,96 tỷ"
+            },
+            {
+              "value": "48,30 tỷ",
+              "label": "Phải thu nội bộ chi nhánh B"
+            },
+            {
+              "value": "1 nhóm",
+              "label": "Sổ thuế hôm nay chờ rà",
+              "tone": "info"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Sổ thuế do bot sinh — rà rồi phát hành",
+          "columns": [
+            "Chứng từ",
+            "Cặp",
+            "Giá trị",
+            "Nguồn",
+            "Thao tác"
+          ],
+          "rows": [
+            [
+              "Hoá đơn bán buôn",
+              "A → B",
+              "121,5 tr",
+              "CK-0110 (+2)",
+              {
+                "button": "Phát hành"
+              }
+            ],
+            [
+              "Phiếu nhập mua (tại B)",
+              "A → B",
+              "121,5 tr",
+              "cùng nhóm",
+              {
+                "button": "Xem"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Giá là giá vốn tạm tính. Phiếu chuyển kho được lập điều chỉnh thì bot báo đổi phiên bản để lập hoá đơn điều chỉnh."
+        }
+      ]
+    },
+    {
+      "id": "ban-lam-viec-ben-nhan",
+      "role": "Kế toán chi nhánh bên nhận",
+      "title": "Nhận hàng, xác nhận tiền, phải trả nội bộ",
+      "kind": "proposed",
+      "kind_label": {
+        "vi": "Màn mẫu đề xuất",
+        "en": "Proposed sample screen"
+      },
+      "evidence": null,
+      "blocks": [
+        {
+          "type": "kpi",
+          "items": [
+            {
+              "value": "3 phiếu",
+              "label": "Hàng chờ nhận · 410 triệu",
+              "tone": "warn"
+            },
+            {
+              "value": "2 khoản",
+              "label": "Tiền chờ xác nhận"
+            },
+            {
+              "value": "48,30 tỷ",
+              "label": "Phải trả nội bộ chi nhánh A"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Tiền nội bộ chờ xác nhận",
+          "columns": [
+            "Số phiếu",
+            "Từ",
+            "Số tiền",
+            "Thao tác"
+          ],
+          "rows": [
+            [
+              "CT-0018",
+              "Trụ sở",
+              "400.000.000",
+              {
+                "button": "Xác nhận đã nhận"
+              }
+            ],
+            [
+              "CT-0021",
+              "Trụ sở",
+              "200.000.000",
+              {
+                "button": "Xác nhận đã nhận"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Chưa xác nhận thì bảng loại trừ xếp vào nhóm đang chuyển, không báo lệch."
+        }
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "id": "chuyen-kho",
+      "item": "Phiếu chuyển kho hai đầu",
+      "detail": "Một phiếu, nhận nhiều lần, biên bản chênh lệch, quyền theo phía.",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:inventory.stock-transfer"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    },
+    {
+      "id": "don-vi-cong-no",
+      "item": "Ranh giới đơn vị công nợ",
+      "detail": "Cùng hay khác đơn vị theo ánh xạ có ngày hiệu lực; thiếu ánh xạ thì chặn khoá kỳ.",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:accounting.internal-unit-boundary"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    },
+    {
+      "id": "chuyen-tien",
+      "item": "Phiếu chuyển tiền nội bộ",
+      "detail": "Bên nhận bấm xác nhận; chưa xác nhận thì xếp đang chuyển.",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:cash.internal-transfer"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    },
+    {
+      "id": "bang-loai-tru",
+      "item": "Bảng loại trừ nội bộ và Lần hợp nhất",
+      "detail": "Ghép cặp đơn vị từ sổ cái, chốt số có duyệt mỗi kỳ.",
+      "evidence": {
+        "code": "hoanganh8389/open-ketoan:apps/web/src/phan-he/ke-toan/loai-tru/LoaiTruNoiBoPage.tsx"
+      },
+      "status": "CODE",
+      "status_label": {
+        "vi": "Có mã, chưa có Silk",
+        "en": "Code exists, no Silk yet"
+      },
+      "why": "Tệp có ở commit 06933277; chưa có Silk mô tả."
+    },
+    {
+      "id": "hoa-don-ban-buon",
+      "item": "Hoá đơn bán buôn theo lý do",
+      "detail": "Bán buôn khách hàng, xuất bán chi nhánh khác MST, trả hàng nội bộ; kiêm xuất kho.",
+      "evidence": {
+        "code": "hoanganh8389/open-ketoan:apps/web/src/phan-he/ban-hang/ban-buon/BanBuonPage.tsx"
+      },
+      "status": "CODE",
+      "status_label": {
+        "vi": "Có mã, chưa có Silk",
+        "en": "Code exists, no Silk yet"
+      },
+      "why": "Tệp có ở commit 06933277; chưa có Silk mô tả."
+    },
+    {
+      "id": "bot-so-thue",
+      "item": "Bot sổ thuế",
+      "detail": "Tự sinh hoá đơn bán buôn, phiếu nhập mua, phiếu xuất kho kiêm vận chuyển nội bộ.",
+      "evidence": {
+        "plan": true
+      },
+      "status": "PLAN",
+      "status_label": {
+        "vi": "Kế hoạch",
+        "en": "Planned"
+      },
+      "why": "Chỉ có trong nguồn trang."
+    },
+    {
+      "id": "hop-nhat-bctc",
+      "item": "Nối Lần hợp nhất vào báo cáo tài chính tổng hợp",
+      "detail": "Phối hợp nhóm báo cáo tài chính.",
+      "evidence": {
+        "plan": true
+      },
+      "status": "PLAN",
+      "status_label": {
+        "vi": "Kế hoạch",
+        "en": "Planned"
+      },
+      "why": "Chỉ có trong nguồn trang."
+    }
+  ],
+  "next": [
+    "Bot sổ thuế: từ phiếu chuyển kho khác MST sinh hoá đơn bán buôn bên xuất và phiếu nhập mua bên nhận, gộp mỗi ngày mỗi cặp đơn vị, giá vốn tạm tính, có mã nối phiếu gốc.",
+    "Bàn làm việc nội bộ cho kế toán trụ sở và kế toán chi nhánh (các màn mẫu bên dưới).",
+    "Nối Lần hợp nhất vào báo cáo tài chính tổng hợp."
+  ],
+  "sources": [
+    {
+      "label": "Luồng loại trừ nội bộ (open-ketoan)",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/70de1a3ecf87c8f7600e717d20abef6557888325/docs/nghiep-vu/70-loai-tru-noi-bo.md"
+    },
+    {
+      "label": "Silk chuyển kho",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/70de1a3ecf87c8f7600e717d20abef6557888325/docs/silk/inventory.stock-transfer.silk.md"
+    },
+    {
+      "label": "Playbook giao dịch nội bộ (Open BA)",
+      "url": "https://github.com/hoanganh8389/open-ba/blob/419b399c92e6f05171b924eed65bb88ac024938c/playbooks/multi.internal.md"
+    }
+  ],
+  "built_from": {
+    "page_source": "trang/multi.internal.json",
+    "page_source_sha256": "43520871685b95e402a4caf86882706dd295644605941c6e1d46c693807c396f",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}
