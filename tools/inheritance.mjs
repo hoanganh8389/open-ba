@@ -142,6 +142,10 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
   }
   // Nghiệm thu thay thế (SR) nếu đích đã có
   const sr = json(show(tgt, ref, 'docs/nghiem-thu/SR-ACCEPTANCE.json'));
+  // [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — token / thời gian AI: tệp quan sát của opensilk-benchmarks có target = đích; gán theo phiên, không phải benchmark
+  const bench = dirs['opensilk-benchmarks'];
+  const obs = bench ? (git(bench, ['ls-tree', '--name-only', ref, 'observations/']) ?? '').split('\n').filter((f) => f.endsWith('.json')).map((f) => ({ f, c: json(show(bench, ref, f)) })).find((x) => x.c?.schema === 'silk_port_observation@1' && x.c.target === T) : null;
+  const ai = obs?.c?.totals ? { source: `${OWNER}/opensilk-benchmarks@${git(bench, ['rev-parse', '--short', ref])}:${obs.f}`, attribution: 'session', sessions: obs.c.sessions.length, total_tokens: obs.c.totals.total_tokens, uncached_tokens: obs.c.totals.uncached_tokens, output_tokens: obs.c.totals.output_tokens, wall_seconds: obs.c.totals.wall_seconds, measured_through: obs.c.sessions.map((s) => s.measured?.last).filter(Boolean).sort().pop() ?? null } : null;
   const firstCommit = (git(tgt, ['log', '--reverse', '--format=%cI', ref]) ?? '').split('\n')[0] || null;
 
   // Kế thừa sợi = liên kết sang sợi nguồn ĐÃ được chứng minh dùng lại (M4 xuyên repo); liên kết chỉ khai báo là "đã map", không tính điểm
@@ -170,7 +174,7 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
     port_started_at: firstCommit,
     port_elapsed_days: firstCommit ? Math.floor((now - Date.parse(firstCommit)) / DAY) : null,
     acceptance: sr?.items ? { verified: sr.items.filter((x) => x.status === 'verified').length, total: sr.items.length, cutover_seconds: sr.items.every((x) => x.status === 'verified') ? sr.items.reduce((a, x) => (a === null || x.cutover_seconds === null ? null : a + x.cutover_seconds), 0) : null } : null,
-    ai: null, // biên nhận token / thời gian ở opensilk-benchmarks — chưa có ⇒ UNKNOWN
+    ai, // opensilk-benchmarks observations/ — chưa có hoặc có phiên chưa đo ⇒ null (UNKNOWN)
   };
   for (const name of pair.sources) {
     const idx = dirs[name] ? json(show(dirs[name], ref, 'docs/silk/index.json')) : null;
@@ -206,7 +210,7 @@ export function inheritanceMarkdown(inh) {
       `| Độ trễ truyền thừa (trung vị, ngày) | ${v(k.propagation_lag_days_median)} |`,
       `| Port: bắt đầu · đã trôi (ngày) | ${v(k.port_started_at)} · ${v(k.port_elapsed_days)} |`,
       `| Nghiệm thu thay thế (SR) | ${k.acceptance ? `${k.acceptance.verified}/${k.acceptance.total} verified · cutover ${v(k.acceptance.cutover_seconds)} s` : 'UNKNOWN'} |`,
-      `| Thời gian / token AI | ${k.ai ? JSON.stringify(k.ai) : 'UNKNOWN (chưa có biên nhận ở opensilk-benchmarks)'} |`, '');
+      `| Thời gian / token AI (quan sát, gán theo phiên) | ${k.ai ? `${k.ai.sessions} phiên · ${k.ai.total_tokens} token (không cache ${k.ai.uncached_tokens}, output ${k.ai.output_tokens}) · ${k.ai.wall_seconds} s · đến ${k.ai.measured_through} · ${k.ai.source}` : 'UNKNOWN (chưa có số đo ở opensilk-benchmarks observations/)'} |`, '');
     const evs = r.pillars.flatMap((x) => x.evidence.map((e) => `- ${x.vi}: ${e}`));
     if (evs.length) out.push('Bằng chứng:', '', ...evs, '');
   }

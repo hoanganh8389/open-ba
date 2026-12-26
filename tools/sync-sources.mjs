@@ -166,7 +166,8 @@ export function codeRefs(dirs, ref, pagesDir = p('trang')) {
 /** --local <gốc>: tìm <gốc>/<tên repo>; open-ketoan có thể nằm ở <gốc>/open-ketoan-main. --src tên=thư mục để chỉ rõ. */
 export function resolveDirs(root, overrides = []) {
   const dirs = {};
-  for (const name of ['bizcity-platform', 'open-ba', ...SOURCE_REPOS]) {
+  // [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — opensilk-benchmarks: chỉ đọc số đo quan sát (token / thời gian AI) cho scoreboard kế thừa, không phải nguồn Silk
+  for (const name of ['bizcity-platform', 'open-ba', 'opensilk-benchmarks', ...SOURCE_REPOS]) {
     for (const cand of [name, `${name}-main`]) if (root && existsSync(join(root, cand, '.git'))) { dirs[name] = join(root, cand); break; }
   }
   for (const o of overrides) { const [k, v] = o.split('='); if (k && v) dirs[k] = v; }

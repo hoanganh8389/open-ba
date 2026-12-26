@@ -95,6 +95,22 @@ test('kế thừa liên tục: nguồn đổi sau đích ⇒ STALE; đích sửa
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+// [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — token / thời gian AI chỉ từ tệp quan sát đã đo; có phiên chưa đo ⇒ UNKNOWN
+test('token / thời gian AI: đọc observations/ của opensilk-benchmarks đúng đích; totals null ⇒ UNKNOWN', () => {
+  const { root, dirs } = lab();
+  try {
+    const obs = (totals) => JSON.stringify({ schema: 'silk_port_observation@1', kind: 'observational', target: 'hoanganh8389/open-kiot', sessions: [{ session: 's', measured: totals ? { last: '2026-12-26T16:00:00Z' } : null }], totals });
+    const b = repo(root, 'opensilk-benchmarks', { 'observations/open-kiot-port.json': obs(null), 'observations/khac.json': JSON.stringify({ schema: 'silk_port_observation@1', target: 'o/khac', totals: { total_tokens: 1 } }) }, '2026-12-26T00:00:00Z');
+    const d = { ...dirs, 'opensilk-benchmarks': b.dir };
+    assert.equal(measurePair(PAIR, d, {}).kpi.ai, null);
+    b.commit({ 'observations/open-kiot-port.json': obs({ total_tokens: 100, uncached_tokens: 10, output_tokens: 5, wall_seconds: 60 }) }, '2026-12-26T01:00:00Z');
+    const ai = measurePair(PAIR, d, {}).kpi.ai;
+    assert.equal(ai.total_tokens, 100); assert.equal(ai.attribution, 'session'); assert.equal(ai.measured_through, '2026-12-26T16:00:00Z');
+    assert.match(ai.source, /opensilk-benchmarks@\w+:observations\/open-kiot-port\.json/);
+    assert.equal(measurePair(PAIR, dirs, {}).kpi.ai, null, 'không có repo benchmarks ⇒ UNKNOWN');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test('thiếu repo đích ⇒ UNKNOWN cả bảng', () => {
   const r = measurePair(PAIR, {}, {});
   assert.equal(r.status, 'UNKNOWN');
