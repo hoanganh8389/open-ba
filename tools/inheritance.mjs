@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { p } from './lib.mjs';
+import { runProof } from './seamless.mjs';
 
 export const OWNER = 'hoanganh8389';
 /** Cặp kế thừa đang đo: đích ← các repo nguồn. Thêm cặp mới ở đây (một chỗ). */
@@ -175,7 +176,7 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
     propagation_lag_days_median: median(known.filter((f) => f.state === 'FRESH').map((f) => f.lag_days)),
     port_started_at: firstCommit,
     port_elapsed_days: firstCommit ? Math.floor((now - Date.parse(firstCommit)) / DAY) : null,
-    acceptance: sr?.items ? { verified: sr.items.filter((x) => x.status === 'verified').length, total: sr.items.length, cutover_seconds: sr.items.every((x) => x.status === 'verified') ? sr.items.reduce((a, x) => (a === null || x.cutover_seconds === null ? null : a + x.cutover_seconds), 0) : null } : null,
+    acceptance: sr?.items ? { verified: sr.items.filter((x) => x.status === 'verified' && runProof(tgt, ref, x.run_id, { platform, repo: pair.target }).ok).length, claimed_verified: sr.items.filter((x) => x.status === 'verified').length, total: sr.items.length, cutover_seconds: sr.items.every((x) => x.status === 'verified') ? sr.items.reduce((a, x) => (a === null || x.cutover_seconds === null ? null : a + x.cutover_seconds), 0) : null } : null,
     ai, // opensilk-benchmarks observations/ — chưa có hoặc có phiên chưa đo ⇒ null (UNKNOWN)
   };
   for (const name of pair.sources) {
@@ -211,7 +212,7 @@ export function inheritanceMarkdown(inh) {
       `| Liên kết STALE | ${v(k.stale)} |`,
       `| Độ trễ truyền thừa (trung vị, ngày) | ${v(k.propagation_lag_days_median)} |`,
       `| Port: bắt đầu · đã trôi (ngày) | ${v(k.port_started_at)} · ${v(k.port_elapsed_days)} |`,
-      `| Nghiệm thu thay thế (SR) | ${k.acceptance ? `${k.acceptance.verified}/${k.acceptance.total} verified · cutover ${v(k.acceptance.cutover_seconds)} s` : 'UNKNOWN'} |`,
+      `| Nghiệm thu thay thế (SR) | ${k.acceptance ? `${k.acceptance.verified}/${k.acceptance.total} verified có biên nhận lượt chạy${k.acceptance.claimed_verified > k.acceptance.verified ? ` (${k.acceptance.claimed_verified} tự ghi)` : ''} · cutover ${v(k.acceptance.cutover_seconds)} s` : 'UNKNOWN'} |`,
       `| Thời gian / token AI (quan sát, gán theo phiên) | ${k.ai ? `${k.ai.sessions} phiên · ${k.ai.total_tokens} token (không cache ${k.ai.uncached_tokens}, output ${k.ai.output_tokens}) · ${k.ai.wall_seconds} s · đến ${k.ai.measured_through} · ${k.ai.source}` : 'UNKNOWN (chưa có số đo ở opensilk-benchmarks observations/)'} |`, '');
     const evs = r.pillars.flatMap((x) => x.evidence.map((e) => `- ${x.vi}: ${e}`));
     if (evs.length) out.push('Bằng chứng:', '', ...evs, '');
