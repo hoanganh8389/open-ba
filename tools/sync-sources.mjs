@@ -24,7 +24,8 @@ import { tmpdir } from 'node:os';
 import { p, isMain } from './lib.mjs';
 
 export const OWNER = 'hoanganh8389';
-export const SOURCE_REPOS = ['open-ketoan', 'open-silk', 'open-cake', 'open-kiot'];
+// [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 Q-R0-8 — open-pos là nguồn chính thức (chủ đồng ý 26/12); chỉ mục open-pos có từ open-pos#305
+export const SOURCE_REPOS = ['open-ketoan', 'open-silk', 'open-cake', 'open-kiot', 'open-pos'];
 const arg = (k, d = null) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const args = (k) => process.argv.flatMap((a, i) => (a === `--${k}` ? [process.argv[i + 1]] : []));
 
@@ -165,7 +166,8 @@ export function codeRefs(dirs, ref, pagesDir = p('trang')) {
 /** --local <gốc>: tìm <gốc>/<tên repo>; open-ketoan có thể nằm ở <gốc>/open-ketoan-main. --src tên=thư mục để chỉ rõ. */
 export function resolveDirs(root, overrides = []) {
   const dirs = {};
-  for (const name of ['bizcity-platform', 'open-ba', ...SOURCE_REPOS]) {
+  // [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — opensilk-benchmarks: chỉ đọc số đo quan sát (token / thời gian AI) cho scoreboard kế thừa, không phải nguồn Silk
+  for (const name of ['bizcity-platform', 'open-ba', 'opensilk-benchmarks', ...SOURCE_REPOS]) {
     for (const cand of [name, `${name}-main`]) if (root && existsSync(join(root, cand, '.git'))) { dirs[name] = join(root, cand); break; }
   }
   for (const o of overrides) { const [k, v] = o.split('='); if (k && v) dirs[k] = v; }
