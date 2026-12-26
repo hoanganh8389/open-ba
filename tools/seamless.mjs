@@ -6,9 +6,41 @@
 //       thời gian lan truyền (đổi phạm vi, thu hồi quyền) từ trường propagation_seconds. Chưa có mục ⇒ UNKNOWN.
 //   Không đặt trọng số điểm (chủ chưa chốt) — chỉ tỉ lệ có tử / mẫu.
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const git = (dir, args) => { try { return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
 const OWNER = 'hoanganh8389';
+export const RUN_ID = /^[0-9]{8}T[0-9]{9}Z-[0-9a-f]{16}$/;
+
+// [2026-12-27 12:03 AM Johnny Chu - Chu Hoàng Anh] NIS-1 — "verified" chỉ được tính khi có biên nhận lượt chạy bizcity_verification_run@1 (khuôn của Platform, không tự đặt khuôn):
+//   item.run_id → docs/nghiem-thu/runs/<run_id>.json ở cùng ref; qua tools/verification-run-check.mjs của Platform; status PASS, provenance machine (R-VR-3);
+//   repo đúng đích; source.commit là tổ tiên của ref đo. Thiếu một điều ⇒ ok=false kèm lý do; không có Platform ⇒ UNCHECKED (không tính).
+export function runProof(dir, ref, runId, { platform, repo } = {}) {
+  if (!runId) return { ok: false, why: 'NO_RUN_ID' };
+  if (!RUN_ID.test(String(runId))) return { ok: false, why: 'BAD_RUN_ID' };
+  const path = `docs/nghiem-thu/runs/${runId}.json`;
+  const text = git(dir, ['show', `${ref}:${path}`]);
+  if (text === null) return { ok: false, why: 'NO_RECEIPT', path };
+  let m; try { m = JSON.parse(text); } catch { return { ok: false, why: 'RECEIPT_NOT_JSON', path }; }
+  if (m.schema !== 'bizcity_verification_run@1') return { ok: false, why: 'NOT_VERIFICATION_RUN', path };
+  if (m.run_id !== runId) return { ok: false, why: 'RUN_ID_MISMATCH', path };
+  if (repo && m.repo !== repo) return { ok: false, why: 'WRONG_REPO', path };
+  if (m.status !== 'PASS') return { ok: false, why: `RUN_${m.status ?? 'UNKNOWN'}`, path };
+  if (m.provenance?.type !== 'machine') return { ok: false, why: 'NOT_MACHINE', path };
+  const c = m.source?.commit;
+  if (!c || git(dir, ['merge-base', '--is-ancestor', c, ref]) === null) return { ok: false, why: 'RUN_COMMIT_NOT_IN_REF', path };
+  if (!platform) return { ok: false, why: 'UNCHECKED', path };
+  const tmp = mkdtempSync(join(tmpdir(), 'oba-vr-'));
+  try {
+    const file = join(tmp, 'run.json'); writeFileSync(file, text);
+    let out;
+    try { out = execFileSync(process.execPath, [join(platform, 'tools', 'verification-run-check.mjs'), '--file', file, '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { out = e.stdout ?? ''; }
+    let res; try { res = JSON.parse(out); } catch { return { ok: false, why: 'CHECKER_FAILED', path }; }
+    return res.valid ? { ok: true, why: null, path, commit: c, finished_at: m.finished_at ?? null } : { ok: false, why: `INVALID:${(res.errors ?? []).map((x) => x.rule).join(',')}`, path };
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
 
 /** Bảy nguyên tắc; `own` = tên bảng (bỏ tiền tố app) cho thấy app tự giữ bản riêng. */
 export const PRINCIPLES = [
@@ -40,7 +72,7 @@ export function principleRows(tables, codeText) {
   });
 }
 
-export function measureSeamless(target, dirs, { ref = 'HEAD' } = {}) {
+export function measureSeamless(target, dirs, { ref = 'HEAD', platform = dirs['bizcity-platform'] } = {}) {
   const dir = dirs[target];
   const T = `${OWNER}/${target}`;
   if (!dir) return { target: T, status: 'UNKNOWN', principles: null, acceptance: null };
@@ -54,13 +86,13 @@ export function measureSeamless(target, dirs, { ref = 'HEAD' } = {}) {
   try { acc = JSON.parse(git(dir, ['show', `${ref}:docs/nghiem-thu/SR-ACCEPTANCE.json`]) ?? 'null'); } catch { acc = null; }
   const items = ACCEPTANCE.map((id) => {
     const x = (acc?.items ?? []).find((i) => i.id === id);
-    return x ? { id, title: x.title ?? null, status: x.status ?? 'UNKNOWN', maps_to: x.maps_to ?? [], propagation_seconds: x.propagation_seconds ?? null, run_id: x.run_id ?? null, evidence: (x.evidence ?? []).length } : { id, title: null, status: 'UNKNOWN', maps_to: [], propagation_seconds: null, run_id: null, evidence: 0 };
+    return x ? { id, title: x.title ?? null, status: x.status ?? 'UNKNOWN', maps_to: x.maps_to ?? [], propagation_seconds: x.propagation_seconds ?? null, run_id: x.run_id ?? null, evidence: (x.evidence ?? []).length, proof: x.status === 'verified' ? runProof(dir, ref, x.run_id, { platform, repo: target }) : null } : { id, title: null, status: 'UNKNOWN', maps_to: [], propagation_seconds: null, run_id: null, evidence: 0, proof: null };
   });
   const known = items.filter((i) => i.status !== 'UNKNOWN');
   return {
     target: T, commit: head, status: 'OK',
     principles: { rows, pass, decided, review: rows.length - decided, ratio: decided ? Math.round((pass / decided) * 1000) / 1000 : null, note: 'kiểm tĩnh; REVIEW không tính vào mẫu số' },
-    acceptance: { items, verified: known.length ? items.filter((i) => i.status === 'verified').length : null, total: ACCEPTANCE.length, source: acc ? `${T}@${head?.slice(0, 7)}:docs/nghiem-thu/SR-ACCEPTANCE.json` : null },
+    acceptance: { items, verified: known.length ? items.filter((i) => i.status === 'verified' && i.proof?.ok).length : null, claimed_verified: items.filter((i) => i.status === 'verified').length, total: ACCEPTANCE.length, source: acc ? `${T}@${head?.slice(0, 7)}:docs/nghiem-thu/SR-ACCEPTANCE.json` : null },
   };
 }
 
@@ -68,10 +100,10 @@ const v = (x) => (x === null || x === undefined ? 'UNKNOWN' : String(x));
 export function seamlessMarkdown(s) {
   if (!s || s.status !== 'OK') return 'UNKNOWN — chưa đo được repo đích.';
   const out = [`### ${s.target} @ \`${String(s.commit).slice(0, 7)}\``, '',
-    `Nguyên tắc One X: **${v(s.principles.pass)} / ${v(s.principles.decided)}** PASS (${s.principles.review} REVIEW không tính). Nghiệm thu bắt buộc: **${v(s.acceptance.verified)} / ${s.acceptance.total}** verified.`, '',
+    `Nguyên tắc One X: **${v(s.principles.pass)} / ${v(s.principles.decided)}** PASS (${s.principles.review} REVIEW không tính). Nghiệm thu bắt buộc: **${v(s.acceptance.verified)} / ${s.acceptance.total}** verified có biên nhận lượt chạy${s.acceptance.claimed_verified > (s.acceptance.verified ?? 0) ? ` (${s.acceptance.claimed_verified} tự ghi verified)` : ''}.`, '',
     '| Nguyên tắc | Trạng thái | Lý do |', '|---|---|---|', ...s.principles.rows.map((r) => `| ${r.vi} | ${r.status} | ${r.why} |`), '',
-    '| Nghiệm thu | Trạng thái | Ứng với | Lan truyền (s) | run_id |', '|---|---|---|---|---|',
-    ...s.acceptance.items.map((i) => `| ${i.id}${i.title ? ` ${i.title}` : ''} | ${i.status} | ${i.maps_to.join(', ') || '—'} | ${v(i.propagation_seconds)} | ${v(i.run_id)} |`), '',
+    '| Nghiệm thu | Trạng thái | Ứng với | Lan truyền (s) | run_id | Biên nhận |', '|---|---|---|---|---|---|',
+    ...s.acceptance.items.map((i) => `| ${i.id}${i.title ? ` ${i.title}` : ''} | ${i.status} | ${i.maps_to.join(', ') || '—'} | ${v(i.propagation_seconds)} | ${v(i.run_id)} | ${i.proof ? (i.proof.ok ? 'PASS' : i.proof.why) : '—'} |`), '',
     s.acceptance.source ? `Nguồn nghiệm thu: ${s.acceptance.source}` : 'Nguồn nghiệm thu: UNKNOWN (đích chưa có docs/nghiem-thu/SR-ACCEPTANCE.json)', ''];
   return out.join('\n');
 }

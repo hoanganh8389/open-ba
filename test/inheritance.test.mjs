@@ -126,7 +126,8 @@ test('nghiệm thu thay thế chỉ đếm mục SR, bỏ NI-AT / NI-X của b�
     execFileSync('git', ['-C', dirs['open-kiot'], 'add', '-A'], { stdio: 'ignore' });
     execFileSync('git', ['-C', dirs['open-kiot'], 'commit', '-q', '-m', 'sr'], { stdio: 'ignore' });
     const r = measurePair(PAIR, dirs, { platform: '/p', runJson: maturityOf(false) });
-    assert.equal(r.kpi.acceptance.verified, 1);
+    assert.equal(r.kpi.acceptance.verified, 0, 'tự ghi verified, không có biên nhận lượt chạy ⇒ không tính');
+    assert.equal(r.kpi.acceptance.claimed_verified, 1);
     assert.equal(r.kpi.acceptance.total, 2);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
