@@ -19,7 +19,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { p, isMain } from './lib.mjs';
 
@@ -168,9 +168,10 @@ export function resolveDirs(root, overrides = []) {
   const dirs = {};
   // [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — opensilk-benchmarks: chỉ đọc số đo quan sát (token / thời gian AI) cho scoreboard kế thừa, không phải nguồn Silk
   for (const name of ['bizcity-platform', 'open-ba', 'opensilk-benchmarks', ...SOURCE_REPOS]) {
-    for (const cand of [name, `${name}-main`]) if (root && existsSync(join(root, cand, '.git'))) { dirs[name] = join(root, cand); break; }
+    for (const cand of [name, `${name}-main`]) if (root && existsSync(join(root, cand, '.git'))) { dirs[name] = resolve(root, cand); break; }
   }
-  for (const o of overrides) { const [k, v] = o.split('='); if (k && v) dirs[k] = v; }
+  // [2026-12-26 11:51 PM Johnny Chu - Chu Hoàng Anh] UIS-1 — đường dẫn tuyệt đối: công cụ con chạy với cwd là repo khác, --sources ../src tương đối làm mọi số đo maturity / loop / failure ledger thành null
+  for (const o of overrides) { const [k, v] = o.split('='); if (k && v) dirs[k] = resolve(v); }
   return dirs;
 }
 
