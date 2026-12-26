@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "impl.opening-balance",
+  "path": "/open-ba/impl/opening-balance/",
+  "language": "vi",
+  "domain": {
+    "id": "impl",
+    "vi": "Triển khai",
+    "en": "Implementation"
+  },
+  "topic_title": {
+    "vi": "Số dư đầu kỳ",
+    "en": "Opening balances"
+  },
+  "title": "Số dư đầu kỳ",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.opening-stock-import",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.opening-stock-import",
+      "role": "Silk inventory.opening-stock-import của open-ketoan",
+      "public": false,
+      "version_source": "0.5.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "inventory-opening-stock-import",
+      "item": "inventory.opening-stock-import",
+      "detail": "inventory.opening-stock-import · bản nguồn 0.5.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:inventory.opening-stock-import"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation implemented, verification reported."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/impl.opening-balance.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk inventory.opening-stock-import (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "edfc7220408cd9e18e8204761fe61027b98e490af3a95dce51f1c9834e8d8b31",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

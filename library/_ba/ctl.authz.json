@@ -1,0 +1,124 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "ctl.authz",
+  "path": "/open-ba/ctl/authz/",
+  "language": "vi",
+  "domain": {
+    "id": "ctl",
+    "vi": "Kiểm soát và kiểm toán",
+    "en": "Control and audit"
+  },
+  "topic_title": {
+    "vi": "Phân quyền, tách nhiệm",
+    "en": "Permissions and segregation of duties"
+  },
+  "title": "Phân quyền, tách nhiệm",
+  "summary": "Trang chắt tự động từ 3 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:trust.action-authorization",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "trust.action-authorization",
+      "role": "Silk trust.action-authorization của open-ketoan",
+      "public": false,
+      "version_source": "0.2.0"
+    },
+    {
+      "ref": "hoanganh8389/open-cake:trust.action-authorization",
+      "repo": "hoanganh8389/open-cake",
+      "id": "trust.action-authorization",
+      "role": "Silk trust.action-authorization của open-cake",
+      "public": false,
+      "version_source": "0.1.0"
+    },
+    {
+      "ref": "hoanganh8389/open-silk:trust.authorization",
+      "repo": "hoanganh8389/open-silk",
+      "id": "trust.authorization",
+      "role": "Silk trust.authorization của open-silk",
+      "public": false,
+      "version_source": "0.1.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "trust-action-authorization",
+      "item": "trust.action-authorization",
+      "detail": "trust.action-authorization · bản nguồn 0.2.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:trust.action-authorization"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    },
+    {
+      "id": "open-cake-trust-action-authorization",
+      "item": "trust.action-authorization",
+      "detail": "trust.action-authorization · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-cake:trust.action-authorization"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    },
+    {
+      "id": "trust-authorization",
+      "item": "trust.authorization",
+      "detail": "trust.authorization · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-silk:trust.authorization"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification reported."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/ctl.authz.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk trust.action-authorization (open-ketoan) để trang hiện nội dung.",
+    "Người được ghi công đồng ý công bố Silk trust.action-authorization (open-cake) để trang hiện nội dung.",
+    "Người được ghi công đồng ý công bố Silk trust.authorization (open-silk) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "3aa3a5ce9f67cc51b8755e6c72ab7386daee098428cae7e77a1288b88b93f252",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-cake",
+        "commit": "3b254a02f808e0001fb38f7f8f2ee81005e03414"
+      },
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      },
+      {
+        "repo": "hoanganh8389/open-silk",
+        "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3"
+      }
+    ]
+  }
+}

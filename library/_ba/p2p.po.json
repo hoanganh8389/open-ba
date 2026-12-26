@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "p2p.po",
+  "path": "/open-ba/p2p/po/",
+  "language": "vi",
+  "domain": {
+    "id": "p2p",
+    "vi": "Mua hàng",
+    "en": "Procure to pay"
+  },
+  "topic_title": {
+    "vi": "Đơn mua hàng",
+    "en": "Purchase orders"
+  },
+  "title": "Đơn mua hàng",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:purchasing.purchase-policy",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "purchasing.purchase-policy",
+      "role": "Silk purchasing.purchase-policy của open-ketoan",
+      "public": false,
+      "version_source": "0.2.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "purchasing-purchase-policy",
+      "item": "purchasing.purchase-policy",
+      "detail": "purchasing.purchase-policy · bản nguồn 0.2.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:purchasing.purchase-policy"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation implemented, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/p2p.po.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk purchasing.purchase-policy (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "aff689d886159870af8d954e439811d22776535e457e70c553c35ce9a65eaeae",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

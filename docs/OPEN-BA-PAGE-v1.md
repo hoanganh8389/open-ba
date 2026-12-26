@@ -123,6 +123,25 @@ Silk là `public` khi nằm trong thư viện có ký, chữ ký `VERIFIED` và 
 
 **Khác bản phác:** điều kiện "đã kiểm" dùng `verification: run` do nguồn khai, không dùng biên nhận LL4. Biên nhận LL4 gắn với bài học và tệp test, chưa gắn với Silk; khi có liên kết đó thì thêm thành điều kiện chặt hơn, không nới.
 
+### 4.4 Trang chắt từ Silk
+
+<!-- [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk — chủ chốt 2026-12-25: mọi chủ đề có Silk đều có trang; chủ đề không có Silk vào backlog -->
+
+Chủ đề có ít nhất một Silk trong `catalog/silk-map.tsv` mà chưa có nguồn trang viết tay thì `npm run pages` dựng **trang chắt từ Silk**. Trang này dùng cùng khuôn `open_ba_page@1`, thêm khoá `origin: "silk"` (trang dựng từ `trang/` không có khoá này, nghĩa là `"source"`).
+
+| Khoá | Trang chắt |
+|---|---|
+| `title`, `summary` | tên chủ đề; một câu sinh sẵn nói số Silk, số Silk đã công bố, và việc chưa có luồng theo vai, bảng sổ, màn hình |
+| `silks` | như mục 4.1; `role` = tên Silk khi công bố, không thì `Silk <id> của <repo>` |
+| `flow`, `ledgers`, `screens`, `sources` | rỗng: không bịa |
+| `progress` | mỗi Silk một mục, bằng chứng `{silk}`, trạng thái suy như mục 4.2 |
+| `next` | viết nguồn trang; mỗi Silk chưa công bố thêm một việc xin đồng ý |
+| `built_from.page_source` | `catalog/silk-map.tsv`, băm các dòng của chủ đề |
+
+Nội dung (quy tắc, luồng, ví dụ, giới hạn, nghiệm thu) không chép vào mô hình: plugin đọc từ bản Silk có ký đã đồng bộ (`library/_silk/`), chỉ cho Silk công khai. Khi có `trang/<chủ đề>.json` thì trang viết tay thay trang chắt.
+
+Chủ đề không có Silk nào nằm ở [`catalog/SILK-BACKLOG.md`](../catalog/SILK-BACKLOG.md) (sinh cùng `npm run pages`, `--check` báo lệch). Trang của chúng vẫn là "chưa có trang".
+
 ### 4.3 Chưa có
 
 - ~~Ký và công bố `library/_ba/`~~: xong ở 2b <!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b -->: `library/_ba/` nằm trong manifest có ký của open-ba. Plugin đọc được từ C4 (đổi nguồn sang open-ba); trước đó nó vẫn đọc Platform.

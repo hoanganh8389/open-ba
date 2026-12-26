@@ -1,6 +1,6 @@
 {
   "schema": "open_ba_pages_index@1",
-  "pages": 1,
+  "pages": 25,
   "topics": 120,
   "domains": [
     {
@@ -18,13 +18,13 @@
           "topic": "gl.journal",
           "vi": "Bút toán, chứng từ gốc và truy vết",
           "en": "Journal entries, source documents and traceability",
-          "page": null
+          "page": "/open-ba/gl/journal/"
         },
         {
           "topic": "gl.adjust",
           "vi": "Điều chỉnh chứng từ đã ghi sổ, bút toán đảo",
           "en": "Adjusting posted documents, reversals",
-          "page": null
+          "page": "/open-ba/gl/adjust/"
         },
         {
           "topic": "gl.close",
@@ -67,7 +67,7 @@
           "topic": "debt.reconcile",
           "vi": "Đối trừ, đối chiếu và khớp công nợ",
           "en": "Debt netting, confirmation and reconciliation",
-          "page": null
+          "page": "/open-ba/debt/reconcile/"
         },
         {
           "topic": "debt.aging",
@@ -141,7 +141,7 @@
           "topic": "tax.einvoice",
           "vi": "Hoá đơn điện tử",
           "en": "E-invoices",
-          "page": null
+          "page": "/open-ba/tax/einvoice/"
         },
         {
           "topic": "tax.vat",
@@ -165,7 +165,7 @@
           "topic": "tax.invoice-adjust",
           "vi": "Điều chỉnh, thay thế hoá đơn",
           "en": "Invoice adjustment and replacement",
-          "page": null
+          "page": "/open-ba/tax/invoice-adjust/"
         },
         {
           "topic": "tax.country-pack",
@@ -190,13 +190,13 @@
           "topic": "p2p.po",
           "vi": "Đơn mua hàng",
           "en": "Purchase orders",
-          "page": null
+          "page": "/open-ba/p2p/po/"
         },
         {
           "topic": "p2p.receipt",
           "vi": "Nhận hàng, nhận thiếu, trả lại nhà cung cấp",
           "en": "Goods receipt, short receipt and supplier return",
-          "page": null
+          "page": "/open-ba/p2p/receipt/"
         },
         {
           "topic": "p2p.three-way-match",
@@ -233,19 +233,19 @@
           "topic": "inv.fifo",
           "vi": "FIFO: xuất theo lô nhập trước, giá vốn FIFO",
           "en": "FIFO picking and costing",
-          "page": null
+          "page": "/open-ba/inv/fifo/"
         },
         {
           "topic": "inv.fefo",
           "vi": "FEFO: xuất theo hạn dùng",
           "en": "FEFO: first expired, first out",
-          "page": null
+          "page": "/open-ba/inv/fefo/"
         },
         {
           "topic": "inv.transfer",
           "vi": "Điều chuyển kho, yêu cầu điều chuyển",
           "en": "Stock transfer and transfer requests",
-          "page": null
+          "page": "/open-ba/inv/transfer/"
         },
         {
           "topic": "inv.count",
@@ -270,13 +270,13 @@
           "topic": "md.item-identity",
           "vi": "Định danh mặt hàng, mã có phiên bản",
           "en": "Item identity and versioned codes",
-          "page": null
+          "page": "/open-ba/md/item-identity/"
         },
         {
           "topic": "md.combo",
           "vi": "Combo, bộ sản phẩm",
           "en": "Combos and bundles",
-          "page": null
+          "page": "/open-ba/md/combo/"
         },
         {
           "topic": "md.partner",
@@ -294,7 +294,7 @@
           "topic": "md.price",
           "vi": "Bảng giá, giá bán cố định theo tỷ lệ lãi",
           "en": "Price lists and fixed selling prices",
-          "page": null
+          "page": "/open-ba/md/price/"
         },
         {
           "topic": "md.reclassify",
@@ -313,7 +313,7 @@
           "topic": "pos.line-money",
           "vi": "Tiền trên dòng bán: giá, chiết khấu, thuế, làm tròn",
           "en": "Sales line money: price, discount, tax, rounding",
-          "page": null
+          "page": "/open-ba/pos/line-money/"
         },
         {
           "topic": "pos.shift",
@@ -356,7 +356,7 @@
           "topic": "omni.order-to-ledger",
           "vi": "Từ đơn hàng đến sổ cái",
           "en": "Order to ledger",
-          "page": null
+          "page": "/open-ba/omni/order-to-ledger/"
         },
         {
           "topic": "omni.marketplace",
@@ -423,7 +423,7 @@
           "topic": "multi.scope",
           "vi": "Phạm vi hạch toán, tách biệt đơn vị dữ liệu",
           "en": "Accounting scope versus tenant isolation",
-          "page": null
+          "page": "/open-ba/multi/scope/"
         },
         {
           "topic": "multi.daily-close",
@@ -448,7 +448,7 @@
           "topic": "ctl.authz",
           "vi": "Phân quyền, tách nhiệm",
           "en": "Permissions and segregation of duties",
-          "page": null
+          "page": "/open-ba/ctl/authz/"
         },
         {
           "topic": "ctl.trace",
@@ -460,7 +460,7 @@
           "topic": "ctl.investigation",
           "vi": "Điều tra sai lệch số liệu",
           "en": "Investigating data discrepancies",
-          "page": null
+          "page": "/open-ba/ctl/investigation/"
         },
         {
           "topic": "ctl.reconciliation",
@@ -472,7 +472,7 @@
           "topic": "ctl.audit-log",
           "vi": "Nhật ký thay đổi và bằng chứng",
           "en": "Audit log and evidence",
-          "page": null
+          "page": "/open-ba/ctl/audit-log/"
         }
       ]
     },
@@ -491,7 +491,7 @@
           "topic": "fpa.cost-center",
           "vi": "Trung tâm chi phí, phân bổ chi phí",
           "en": "Cost centers and allocation",
-          "page": null
+          "page": "/open-ba/fpa/cost-center/"
         },
         {
           "topic": "fpa.margin",
@@ -552,7 +552,7 @@
           "topic": "crm.loyalty",
           "vi": "Thành viên, hạng, điểm thưởng",
           "en": "Membership, tiers and loyalty points",
-          "page": null
+          "page": "/open-ba/crm/loyalty/"
         },
         {
           "topic": "crm.campaign",
@@ -583,7 +583,7 @@
           "topic": "hr.payroll",
           "vi": "Tính lương",
           "en": "Payroll",
-          "page": null
+          "page": "/open-ba/hr/payroll/"
         },
         {
           "topic": "hr.insurance",
@@ -657,7 +657,7 @@
           "topic": "scm.replenishment",
           "vi": "Bổ sung hàng cho cửa hàng",
           "en": "Store replenishment",
-          "page": null
+          "page": "/open-ba/scm/replenishment/"
         },
         {
           "topic": "scm.demand",
@@ -829,7 +829,7 @@
           "topic": "impl.opening-balance",
           "vi": "Số dư đầu kỳ",
           "en": "Opening balances",
-          "page": null
+          "page": "/open-ba/impl/opening-balance/"
         },
         {
           "topic": "impl.migration",

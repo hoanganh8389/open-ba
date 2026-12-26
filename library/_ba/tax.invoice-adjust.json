@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "tax.invoice-adjust",
+  "path": "/open-ba/tax/invoice-adjust/",
+  "language": "vi",
+  "domain": {
+    "id": "tax",
+    "vi": "Hoá đơn và thuế",
+    "en": "Invoices and tax"
+  },
+  "topic_title": {
+    "vi": "Điều chỉnh, thay thế hoá đơn",
+    "en": "Invoice adjustment and replacement"
+  },
+  "title": "Điều chỉnh, thay thế hoá đơn",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:sales.pos-einvoice-hold-adjustment",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "sales.pos-einvoice-hold-adjustment",
+      "role": "Silk sales.pos-einvoice-hold-adjustment của open-ketoan",
+      "public": false,
+      "version_source": "0.1.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "sales-pos-einvoice-hold-adjustment",
+      "item": "sales.pos-einvoice-hold-adjustment",
+      "detail": "sales.pos-einvoice-hold-adjustment · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:sales.pos-einvoice-hold-adjustment"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/tax.invoice-adjust.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk sales.pos-einvoice-hold-adjustment (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "b03d57145ae4745da3b9a677fd30ad5cbe7d8ec20d31566c244b03c673a87a0f",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

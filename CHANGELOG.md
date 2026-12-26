@@ -2,6 +2,9 @@
 
 ## Chưa phát hành
 
+<!-- [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk -->
+- Trang chắt từ Silk (chủ chốt 2026-12-25): mỗi chủ đề có Silk trong `catalog/silk-map.tsv` mà chưa có `trang/` được dựng thành trang `origin: "silk"`, chỉ mang con trỏ Silk và trạng thái suy từ bằng chứng. 25 / 120 chủ đề có trang (1 viết tay, 24 chắt), 10 trong số đó có Silk đã công bố. Plugin cần bản đọc được `origin` (tracking-open-library 0.24.0). 95 chủ đề không có Silk ở `catalog/SILK-BACKLOG.md` (sinh, `--check`). Hợp đồng: `docs/OPEN-BA-PAGE-v1.md` mục 4.4.
+
 <!-- [2026-12-25 08:33 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES 2b -->
 - Trang nghiệp vụ, bước 2b: mô hình trang chuyển từ `catalog/pages/` vào `library/_ba/` và được ký cùng manifest của open-ba. `library-mirror` không đụng `library/_ba/` và từ chối nếu Platform có thư mục đó.
 

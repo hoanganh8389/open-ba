@@ -1,0 +1,107 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "inv.fifo",
+  "path": "/open-ba/inv/fifo/",
+  "language": "vi",
+  "domain": {
+    "id": "inv",
+    "vi": "Kho và giá vốn",
+    "en": "Inventory and costing"
+  },
+  "topic_title": {
+    "vi": "FIFO: xuất theo lô nhập trước, giá vốn FIFO",
+    "en": "FIFO picking and costing"
+  },
+  "title": "FIFO: xuất theo lô nhập trước, giá vốn FIFO",
+  "summary": "Trang chắt tự động từ 2 Silk, 2 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.fifo-costing",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.fifo-costing",
+      "role": "Giá vốn FIFO",
+      "public": true,
+      "version_source": "0.1.2",
+      "title": "Giá vốn FIFO",
+      "intent": "Tính giá xuất kho theo lớp nhập trước; hiện phần mềm chạy bình quân gia quyền tháng, chưa có FIFO.",
+      "version_published": "0.1.1",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fifo-costing.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    },
+    {
+      "ref": "hoanganh8389/open-ketoan:inventory.fifo-picking",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "inventory.fifo-picking",
+      "role": "Chọn lô nhập trước (FIFO)",
+      "public": true,
+      "version_source": "0.2.0",
+      "title": "Chọn lô nhập trước (FIFO)",
+      "intent": "Dòng xuất không ghi lô thì tự lấy lô, nhập trước chỉ dùng cho lô không hạn hoặc cùng hạn.",
+      "version_published": "0.2.0",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/inventory.fifo-picking.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": false
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "inventory-fifo-costing",
+      "item": "Giá vốn FIFO",
+      "detail": "inventory.fifo-costing · bản thư viện 0.1.1",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:inventory.fifo-costing"
+      },
+      "status": "SPEC",
+      "status_label": {
+        "vi": "Mới có đặc tả",
+        "en": "Specified only"
+      },
+      "why": "Nguồn khai implementation spec-only, verification none."
+    },
+    {
+      "id": "inventory-fifo-picking",
+      "item": "Chọn lô nhập trước (FIFO)",
+      "detail": "inventory.fifo-picking · bản thư viện 0.2.0",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:inventory.fifo-picking"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/inv.fifo.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "ddebec4431908ed10c1c2f983d1c9cbdc597bfbdd514c53da69c4a3e5f8b4b45",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

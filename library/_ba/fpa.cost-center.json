@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "fpa.cost-center",
+  "path": "/open-ba/fpa/cost-center/",
+  "language": "vi",
+  "domain": {
+    "id": "fpa",
+    "vi": "Kế hoạch tài chính và quản trị",
+    "en": "FP&A and BI"
+  },
+  "topic_title": {
+    "vi": "Trung tâm chi phí, phân bổ chi phí",
+    "en": "Cost centers and allocation"
+  },
+  "title": "Trung tâm chi phí, phân bổ chi phí",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.shared-cost-allocation",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.shared-cost-allocation",
+      "role": "Silk accounting.shared-cost-allocation của open-ketoan",
+      "public": false,
+      "version_source": "0.1.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "accounting-shared-cost-allocation",
+      "item": "accounting.shared-cost-allocation",
+      "detail": "accounting.shared-cost-allocation · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:accounting.shared-cost-allocation"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/fpa.cost-center.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk accounting.shared-cost-allocation (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "90fa5d8f1cc2fd9fa826f9add51d45aa97e2c5901c11b2956cbb700f641fd851",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

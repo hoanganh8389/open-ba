@@ -1,0 +1,77 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "md.combo",
+  "path": "/open-ba/md/combo/",
+  "language": "vi",
+  "domain": {
+    "id": "md",
+    "vi": "Dữ liệu gốc",
+    "en": "Master data"
+  },
+  "topic_title": {
+    "vi": "Combo, bộ sản phẩm",
+    "en": "Combos and bundles"
+  },
+  "title": "Combo, bộ sản phẩm",
+  "summary": "Trang chắt tự động từ 1 Silk, 1 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:catalog.combo-identity",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "catalog.combo-identity",
+      "role": "Định danh combo và quà tặng",
+      "public": true,
+      "version_source": "0.1.0",
+      "title": "Định danh combo và quà tặng",
+      "intent": "Định danh combo và quà theo phiên bản, giữ nguồn quà mà không tạo thêm mặt hàng.",
+      "version_published": "0.1.0",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/catalog.combo-identity.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": false
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "catalog-combo-identity",
+      "item": "Định danh combo và quà tặng",
+      "detail": "catalog.combo-identity · bản thư viện 0.1.0",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:catalog.combo-identity"
+      },
+      "status": "SPEC",
+      "status_label": {
+        "vi": "Mới có đặc tả",
+        "en": "Specified only"
+      },
+      "why": "Nguồn khai implementation spec-only, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/md.combo.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "47113b06d74ef192aa63919e207207d4015719347f9004c27596b6f4675feda4",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

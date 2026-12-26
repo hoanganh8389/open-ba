@@ -1,0 +1,77 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "md.item-identity",
+  "path": "/open-ba/md/item-identity/",
+  "language": "vi",
+  "domain": {
+    "id": "md",
+    "vi": "Dữ liệu gốc",
+    "en": "Master data"
+  },
+  "topic_title": {
+    "vi": "Định danh mặt hàng, mã có phiên bản",
+    "en": "Item identity and versioned codes"
+  },
+  "title": "Định danh mặt hàng, mã có phiên bản",
+  "summary": "Trang chắt tự động từ 1 Silk, 1 Silk đã công bố kèm đồng ý: quy tắc, giới hạn và trạng thái lấy từ Silk có ký. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:catalog.item-identity",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "catalog.item-identity",
+      "role": "Định danh mặt hàng",
+      "public": true,
+      "version_source": "0.2.0",
+      "title": "Định danh mặt hàng",
+      "intent": "Mỗi mặt hàng có định danh bất biến; mã và tên đổi được, gộp được mà không đứt lịch sử.",
+      "version_published": "0.1.2",
+      "url": "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/catalog.item-identity.silk.md",
+      "consent": [
+        "https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/CONSENT.md"
+      ],
+      "stale": true
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "catalog-item-identity",
+      "item": "Định danh mặt hàng",
+      "detail": "catalog.item-identity · bản thư viện 0.1.2",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:catalog.item-identity"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/md.item-identity.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md)."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "31404663e8bb06983d4f0a185da913cab8be09a692b4f543f24deb65c4f1aa1c",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}

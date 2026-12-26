@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "gl.adjust",
+  "path": "/open-ba/gl/adjust/",
+  "language": "vi",
+  "domain": {
+    "id": "gl",
+    "vi": "Sổ cái và khoá sổ",
+    "en": "General ledger and close"
+  },
+  "topic_title": {
+    "vi": "Điều chỉnh chứng từ đã ghi sổ, bút toán đảo",
+    "en": "Adjusting posted documents, reversals"
+  },
+  "title": "Điều chỉnh chứng từ đã ghi sổ, bút toán đảo",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:accounting.document-adjustment",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "accounting.document-adjustment",
+      "role": "Silk accounting.document-adjustment của open-ketoan",
+      "public": false,
+      "version_source": "0.1.2"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "accounting-document-adjustment",
+      "item": "accounting.document-adjustment",
+      "detail": "accounting.document-adjustment · bản nguồn 0.1.2 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:accounting.document-adjustment"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation partial, verification none."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/gl.adjust.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk accounting.document-adjustment (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "d63d01a0235fa6f6f26e88658699b47ce602f593d3371f06375d28cf30f45348",
+    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
+      "generation": 42,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+      }
+    ]
+  }
+}
