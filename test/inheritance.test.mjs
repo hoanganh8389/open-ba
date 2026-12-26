@@ -130,3 +130,15 @@ test('nghiệm thu thay thế chỉ đếm mục SR, bỏ NI-AT / NI-X của b�
     assert.equal(r.kpi.acceptance.total, 2);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('resolveDirs trả đường dẫn tuyệt đối (công cụ con chạy với cwd khác)', async () => {
+  const { resolveDirs } = await import('../tools/sync-sources.mjs');
+  const { isAbsolute } = await import('node:path');
+  const rel = join('test', '.tmp-resolve');
+  mkdirSync(join(rel, 'open-kiot', '.git'), { recursive: true });
+  try {
+    const d = resolveDirs(rel, ['x=some/rel/dir']);
+    assert.ok(isAbsolute(d['open-kiot']), d['open-kiot']);
+    assert.ok(isAbsolute(d.x), d.x);
+  } finally { rmSync(rel, { recursive: true, force: true }); }
+});
