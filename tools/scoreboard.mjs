@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import { p, readJson, replaceBlock, today, pct, isMain } from './lib.mjs';
 import { evalSearch } from './eval.mjs';
 import { resolveDirs, SOURCE_REPOS } from './sync-sources.mjs';
+import { inheritanceMarkdown, measureInheritance } from './inheritance.mjs'; // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 — Universal Inheritance Scoreboard
 
 /** Mục tiêu do chủ dự án đặt. Là mục tiêu, không phải số đã đạt. */
 export const TARGET = { vi: 'Hàng ngàn tình huống nghiệp vụ', en: 'Thousands of business cases', note: 'mục tiêu do chủ dự án đặt, chưa đạt; không phải số đã kiểm chứng' };
@@ -79,6 +80,8 @@ export function measure({ sources = null } = {}) {
   const loopArgs = silkDir ? ['loop', '--repo', silkDir, ...SOURCE_REPOS.filter((n) => n !== 'open-silk' && dirs[n]).flatMap((n) => ['--with', `hoanganh8389/${n}=${dirs[n]}`]), '--open-ba', p('.'), '--json'] : null;
   experience.loop = loopSummary(platform && loopArgs ? runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), ...loopArgs], platform) : null);
   const ev = evalSearch();
+  // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 — kế thừa xuyên repo (open-kiot ← open-pos, open-ketoan, open-silk): đọc repo đã checkout + silk maturity --with; thiếu nguồn ⇒ null
+  const inheritance = sources ? measureInheritance(dirs, { platform, runJson }) : null;
   const idx = snap.source_indexes.filter((s) => s.status === 'OK');
   const idxKnown = idx.length === SOURCE_REPOS.length;
   const business = idxKnown ? idx.reduce((a, s) => a + s.kinds.business, 0) : null;
@@ -101,6 +104,7 @@ export function measure({ sources = null } = {}) {
     failure_ledger: fl,
     experience,
     search: { cases: ev.cases, passed: ev.passed, top5_hit_pct: ev.top5_hit_pct, note: 'bộ câu vàng nhỏ, do người duy trì soạn; chưa phải đánh giá độc lập' },
+    inheritance,
     freshness: { publisher: snap.publisher?.repo ?? null, generation: snap.publisher?.generation ?? null, signature_state: snap.publisher?.signature_state ?? 'UNKNOWN',
       generated_at: snap.publisher?.generated_at ?? null, age_days: ageDays, stale: ageDays === null ? null : ageDays > 7, snapshot_at: snap.generated_at ?? null },
   };
@@ -195,6 +199,7 @@ export function scoreboardMarkdown(sb) {
     '', ...loopSection(sb.experience?.loop),
     '', '## Độ tươi', '',
     `Nơi công bố ${n(sb.freshness.publisher)}, thế hệ ${n(sb.freshness.generation)}, chữ ký ${sb.freshness.signature_state}, ký lúc ${n(sb.freshness.generated_at)} (${n(sb.freshness.age_days)} ngày${sb.freshness.stale ? ', CŨ' : ''}).`,
+    '', '## Universal Inheritance Scoreboard (100 điểm)', '', '<!-- [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 -->', '', sb.inheritance ? inheritanceMarkdown(sb.inheritance) : 'UNKNOWN — chưa chạy với --sources.',
     '', '## Chỉ số chưa đo', '',
     'BA-REUSE (biên nhận dùng lại xuyên repo đã kiểm), BA-REC (tái phát lỗi trên 1000 lượt), BA-COST: UNKNOWN cho tới khi có biên nhận / lượt chạy thật. Mục tiêu 10.000 cửa hàng và 100.000 đơn/ngày là mục tiêu, chưa đo.');
   return L.join('\n') + '\n';
@@ -210,7 +215,7 @@ if (isMain(import.meta.url)) {
     writeFileSync(p('catalog/scoreboard.json'), JSON.stringify(sb, null, 2) + '\n');
     writeFileSync(p('catalog/SCOREBOARD.md'), scoreboardMarkdown(sb));
     const keep = history.filter((h) => h.date !== sb.date);
-    const slim = { date: sb.date, topics: { covered: sb.topics.covered }, silks: { source_index_business: sb.silks.source_index_business, source_index_trust: sb.silks.source_index_trust, published_with_consent: sb.silks.published_with_consent, m2_plus: sb.silks.m2_plus }, failure_ledger: sb.failure_ledger ? { lessons: sb.failure_ledger.lessons } : null, experience: { linked_to_silk: sb.experience?.linked_to_silk ?? null, closed_loops: sb.experience?.closed_loops ?? null, loop_reached: sb.experience?.loop?.reached ?? null }, search: { passed: sb.search.passed, cases: sb.search.cases } };
+    const slim = { date: sb.date, topics: { covered: sb.topics.covered }, silks: { source_index_business: sb.silks.source_index_business, source_index_trust: sb.silks.source_index_trust, published_with_consent: sb.silks.published_with_consent, m2_plus: sb.silks.m2_plus }, failure_ledger: sb.failure_ledger ? { lessons: sb.failure_ledger.lessons } : null, experience: { linked_to_silk: sb.experience?.linked_to_silk ?? null, closed_loops: sb.experience?.closed_loops ?? null, loop_reached: sb.experience?.loop?.reached ?? null }, search: { passed: sb.search.passed, cases: sb.search.cases }, inheritance: (sb.inheritance?.pairs ?? []).map((r) => ({ target: r.target, total: r.score?.total ?? null, points_measured: r.score?.points_measured ?? null, measured_weight: r.score?.measured_weight ?? null, kpi: r.kpi ? { mapped_to_target: r.kpi.mapped_to_target, verified_inherited: r.kpi.verified_inherited, native_intake_receipts: r.kpi.native_intake_receipts, stale: r.kpi.stale, propagation_lag_days_median: r.kpi.propagation_lag_days_median } : null })) };
     writeFileSync(histFile, [...keep, slim].sort((a, b) => a.date.localeCompare(b.date)).map((h) => JSON.stringify(h)).join('\n') + '\n');
     for (const [f, lang] of [['README.md', 'vi'], ['README.en.md', 'en']]) if (existsSync(p(f))) writeFileSync(p(f), replaceBlock(readFileSync(p(f), 'utf8'), 'open-ba:scoreboard', readmeBlock(sb, lang)));
     console.log(`đã ghi scoreboard ${sb.date}`);

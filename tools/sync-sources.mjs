@@ -24,7 +24,8 @@ import { tmpdir } from 'node:os';
 import { p, isMain } from './lib.mjs';
 
 export const OWNER = 'hoanganh8389';
-export const SOURCE_REPOS = ['open-ketoan', 'open-silk', 'open-cake', 'open-kiot'];
+// [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 Q-R0-8 — open-pos là nguồn chính thức (chủ đồng ý 26/12); chỉ mục open-pos có từ open-pos#305
+export const SOURCE_REPOS = ['open-ketoan', 'open-silk', 'open-cake', 'open-kiot', 'open-pos'];
 const arg = (k, d = null) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const args = (k) => process.argv.flatMap((a, i) => (a === `--${k}` ? [process.argv[i + 1]] : []));
 

@@ -18,7 +18,7 @@ jobs:
       - name: Clone repo nguồn (bản main, chỉ đọc)
         run: |
           mkdir -p ../src
-          for r in bizcity-platform open-ketoan open-silk open-cake open-kiot; do
+          for r in bizcity-platform open-ketoan open-silk open-cake open-kiot open-pos; do
             git clone --quiet --filter=blob:none https://github.com/hoanganh8389/$r ../src/$r
           done
       - run: node tools/sync-sources.mjs --local ../src --ref HEAD
