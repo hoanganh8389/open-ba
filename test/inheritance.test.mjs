@@ -116,3 +116,17 @@ test('thiếu repo đích ⇒ UNKNOWN cả bảng', () => {
   assert.equal(r.status, 'UNKNOWN');
   assert.ok(r.pillars.every((x) => x.points === null));
 });
+
+test('nghiệm thu thay thế chỉ đếm mục SR, bỏ NI-AT / NI-X của bảng Seamless', () => {
+  const { root, dirs } = lab();
+  try {
+    writeFileSync(join(dirs['open-kiot'], 'x.txt'), '1');
+    mkdirSync(join(dirs['open-kiot'], 'docs/nghiem-thu'), { recursive: true });
+    writeFileSync(join(dirs['open-kiot'], 'docs/nghiem-thu/SR-ACCEPTANCE.json'), JSON.stringify({ items: [{ id: 'SR-AC-1', status: 'verified' }, { id: 'SR-AC-2', status: 'missing' }, { id: 'NI-AT-1', status: 'verified' }, { id: 'NI-X-1', status: 'missing' }] }));
+    execFileSync('git', ['-C', dirs['open-kiot'], 'add', '-A'], { stdio: 'ignore' });
+    execFileSync('git', ['-C', dirs['open-kiot'], 'commit', '-q', '-m', 'sr'], { stdio: 'ignore' });
+    const r = measurePair(PAIR, dirs, { platform: '/p', runJson: maturityOf(false) });
+    assert.equal(r.kpi.acceptance.verified, 1);
+    assert.equal(r.kpi.acceptance.total, 2);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

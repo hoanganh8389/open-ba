@@ -14,19 +14,19 @@ Open BA gom những nghiệp vụ **đã được giải quyết** về một ch
 **Hướng tới hàng ngàn tình huống nghiệp vụ doanh nghiệp**, tích luỹ mỗi ngày từ các repo nghiệp vụ (open-ketoan, open-kiot, open-pos, open-cake…), từ Business Silk, Trust Silk, Failure Ledger và kinh nghiệm triển khai thật. Đó là **mục tiêu**. Số đang có thật nằm ở bảng dưới, sinh tự động từ bằng chứng của repo nguồn; "có" và "đã kiểm chứng" là hai dòng riêng.
 
 <!-- open-ba:scoreboard:start -->
-**Scoreboard 2026-12-25** (sinh bằng `npm run scoreboard` từ bằng chứng ở repo nguồn; UNKNOWN = chưa đo):
+**Scoreboard 2026-12-26** (sinh bằng `npm run scoreboard` từ bằng chứng ở repo nguồn; UNKNOWN = chưa đo):
 
 | | Hôm nay | So với lần đo trước |
 |---|---:|---:|
 | Mục tiêu | Hàng ngàn tình huống nghiệp vụ | mục tiêu, chưa đạt |
-| Business Silk ở các repo nghiệp vụ | 29 | +3 |
-| Trust Silk ở các repo | 32 | 0 |
+| Business Silk ở các repo nghiệp vụ | UNKNOWN | UNKNOWN |
+| Trust Silk ở các repo | UNKNOWN | UNKNOWN |
 | Đã công bố kèm đồng ý, thư viện có ký | 13 (chữ ký VERIFIED) | 0 |
-| Đã kiểm chứng bằng bằng chứng (M2+) | 0 | 0 |
-| Bài học trong Failure Ledger (open-silk) | 226 | 0 |
+| Đã kiểm chứng bằng bằng chứng (M2+) | UNKNOWN | UNKNOWN |
+| Bài học trong Failure Ledger (open-silk) | UNKNOWN | UNKNOWN |
 | Bài học đã nối Silk, có trong chỉ mục này | 11 | 0 |
-| Bài học đã chứng minh đỏ/xanh (LL3) | 11 | +4 |
-| Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 11 · LL5 0 · LL6 0 · LL7 0 | |
+| Bài học đã chứng minh đỏ/xanh (LL3) | UNKNOWN | UNKNOWN |
+| Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 UNKNOWN · LL5 UNKNOWN · LL6 UNKNOWN · LL7 UNKNOWN | |
 | Bản đồ chủ đề đã có nội dung | 12/120 ô | 0 |
 | Câu tra vàng | 12/12 | |
 

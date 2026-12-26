@@ -142,6 +142,8 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
   }
   // Nghiệm thu thay thế (SR) nếu đích đã có
   const sr = json(show(tgt, ref, 'docs/nghiem-thu/SR-ACCEPTANCE.json'));
+  // [2026-12-26 11:48 PM Johnny Chu - Chu Hoàng Anh] UIS-1 — nghiệm thu thay thế chỉ đếm mục SR (bỏ NI-AT / NI-X thuộc bảng Seamless)
+  if (sr?.items) sr.items = sr.items.filter((x) => !/^NI-/.test(String(x.id ?? '')));
   // [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — token / thời gian AI: tệp quan sát của opensilk-benchmarks có target = đích; gán theo phiên, không phải benchmark
   const bench = dirs['opensilk-benchmarks'];
   const obs = bench ? (git(bench, ['ls-tree', '--name-only', ref, 'observations/']) ?? '').split('\n').filter((f) => f.endsWith('.json')).map((f) => ({ f, c: json(show(bench, ref, f)) })).find((x) => x.c?.schema === 'silk_port_observation@1' && x.c.target === T) : null;

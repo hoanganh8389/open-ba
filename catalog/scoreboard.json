@@ -1,7 +1,7 @@
 {
   "schema": "open_ba_scoreboard@1",
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T12:32:23Z",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T16:49:19Z",
   "target": {
     "vi": "Hàng ngàn tình huống nghiệp vụ",
     "en": "Thousands of business cases",
@@ -21,8 +21,8 @@
     "p0_reviewed": 0
   },
   "silks": {
-    "source_index_business": 29,
-    "source_index_trust": 32,
+    "source_index_business": null,
+    "source_index_trust": null,
     "source_index_by_repo": {
       "hoanganh8389/open-ketoan": {
         "items": 28,
@@ -33,7 +33,7 @@
           "reported": 9,
           "run": 2
         },
-        "commit": "70de1a3ecf87c8f7600e717d20abef6557888325"
+        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
       },
       "hoanganh8389/open-silk": {
         "items": 31,
@@ -42,7 +42,7 @@
         "verification_declared": {
           "reported": 31
         },
-        "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d"
+        "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3"
       },
       "hoanganh8389/open-cake": {
         "items": 1,
@@ -65,101 +65,22 @@
     },
     "published_with_consent": 13,
     "published_hash_ok": 13,
-    "m2_plus": 0,
-    "m4_plus": 0,
-    "m5": 0,
+    "m2_plus": null,
+    "m4_plus": null,
+    "m5": null,
     "maturity_by_repo": {
-      "open-ketoan": {
-        "silks": 28,
-        "business": 27,
-        "trust": 1,
-        "levels": {
-          "below M1": 28,
-          "M1": 0,
-          "M2": 0,
-          "M3": 0,
-          "M4": 0,
-          "M5": 0
-        },
-        "m2_plus": 0,
-        "m4_plus": 0,
-        "m5": 0,
-        "verified_cross_repo_reuse": 0,
-        "commit": "70de1a3ecf87c8f7600e717d20abef6557888325"
-      },
-      "open-silk": {
-        "silks": 31,
-        "business": 1,
-        "trust": 30,
-        "levels": {
-          "below M1": 31,
-          "M1": 0,
-          "M2": 0,
-          "M3": 0,
-          "M4": 0,
-          "M5": 0
-        },
-        "m2_plus": 0,
-        "m4_plus": 0,
-        "m5": 0,
-        "verified_cross_repo_reuse": 0,
-        "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d"
-      },
-      "open-cake": {
-        "silks": 1,
-        "business": 0,
-        "trust": 1,
-        "levels": {
-          "below M1": 1,
-          "M1": 0,
-          "M2": 0,
-          "M3": 0,
-          "M4": 0,
-          "M5": 0
-        },
-        "m2_plus": 0,
-        "m4_plus": 0,
-        "m5": 0,
-        "verified_cross_repo_reuse": 0,
-        "commit": "3b254a02f808e0001fb38f7f8f2ee81005e03414"
-      },
-      "open-kiot": {
-        "silks": 1,
-        "business": 1,
-        "trust": 0,
-        "levels": {
-          "below M1": 1,
-          "M1": 0,
-          "M2": 0,
-          "M3": 0,
-          "M4": 0,
-          "M5": 0
-        },
-        "m2_plus": 0,
-        "m4_plus": 0,
-        "m5": 0,
-        "verified_cross_repo_reuse": 0,
-        "commit": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b"
-      }
+      "open-ketoan": null,
+      "open-silk": null,
+      "open-cake": null,
+      "open-kiot": null,
+      "open-pos": null
     },
-    "verified_cross_repo_reuse": 0
+    "verified_cross_repo_reuse": null
   },
-  "failure_ledger": {
-    "repo": "hoanganh8389/open-silk",
-    "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
-    "date": "2026-12-25",
-    "lessons": 226,
-    "new_today": null,
-    "fixed_with_test": 154,
-    "fixed": 166,
-    "verified": {
-      "num": 11,
-      "den": 202
-    }
-  },
+  "failure_ledger": null,
   "experience": {
     "status": "OK",
-    "commit": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
+    "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3",
     "linked_to_silk": 11,
     "fixed_with_test": 11,
     "red_green": 11,
@@ -181,124 +102,10 @@
       "open-silk:L-242"
     ],
     "loop": {
-      "status": "OK",
-      "measured_at": {
-        "hoanganh8389/open-silk": "6a1246f1ece3a40f8416f8e7c80e36a39f0fee8d",
-        "hoanganh8389/open-ketoan": "70de1a3ecf87c8f7600e717d20abef6557888325",
-        "hoanganh8389/open-cake": "3b254a02f808e0001fb38f7f8f2ee81005e03414",
-        "hoanganh8389/open-kiot": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b"
-      },
-      "lessons": 11,
-      "reached": {
-        "LL1": 11,
-        "LL2": 11,
-        "LL3": 11,
-        "LL4": 11,
-        "LL5": 0,
-        "LL6": 0,
-        "LL7": 0
-      },
-      "items": [
-        {
-          "failure_ref": "open-silk:L-211",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-212",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-213",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-228",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-229",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-230",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-231",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-232",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-233",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-234",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        },
-        {
-          "failure_ref": "open-silk:L-242",
-          "stage": "LL4",
-          "next": "LL5",
-          "next_state": "UNKNOWN",
-          "blocking": [
-            "SCOPE_NOT_REVIEWED"
-          ]
-        }
-      ]
+      "status": "UNKNOWN",
+      "reached": null,
+      "lessons": null,
+      "items": []
     }
   },
   "search": {
@@ -307,24 +114,406 @@
     "top5_hit_pct": 100,
     "note": "bộ câu vàng nhỏ, do người duy trì soạn; chưa phải đánh giá độc lập"
   },
+  "inheritance": {
+    "schema": "open_ba_inheritance@1",
+    "decision_map": {
+      "REUSE": "REUSE",
+      "ADAPT": "EVOLVE",
+      "NOT_APPLICABLE": "NO-OP",
+      "DEFER": null
+    },
+    "pairs": [
+      {
+        "target": "hoanganh8389/open-kiot",
+        "sources": [
+          "hoanganh8389/open-pos",
+          "hoanganh8389/open-ketoan",
+          "hoanganh8389/open-silk"
+        ],
+        "commit": "3a66953996bee26a3f6cb9d5c4518fbad943d0ce",
+        "status": "OK",
+        "score": {
+          "measured_weight": 35,
+          "points_measured": 33,
+          "total": null
+        },
+        "pillars": [
+          {
+            "key": "framework",
+            "vi": "Kế thừa framework",
+            "en": "Framework Inheritance",
+            "weight": 15,
+            "formula": "hàng CAPABILITY-MAP quyết REUSE / ADAPT ÷ hàng đã quyết",
+            "num": 13,
+            "den": 15,
+            "ratio": 0.867,
+            "points": 13,
+            "pass": true,
+            "source": "docs/CAPABILITY-MAP.md cột \"Quyết định\"",
+            "evidence": [
+              "hoanganh8389/open-kiot@3a66953:docs/CAPABILITY-MAP.md"
+            ],
+            "note": ""
+          },
+          {
+            "key": "code_ui",
+            "vi": "Dùng lại mã & UI",
+            "en": "Code & UI Reuse",
+            "weight": 15,
+            "formula": "ký hiệu nguồn được gọi ÷ ký hiệu đích có thể dùng lại",
+            "num": 0,
+            "den": null,
+            "ratio": null,
+            "points": null,
+            "pass": null,
+            "source": "library/_uses/open-kiot/ (bizcity_library_uses@1)",
+            "evidence": [
+              "hoanganh8389/open-kiot@933b564 (library-use 2026-12-11T06:29:16Z)"
+            ],
+            "note": "mẫu số chưa có nguồn đo; bản library-use cũ hơn HEAD đích"
+          },
+          {
+            "key": "business_silk",
+            "vi": "Kế thừa Business Silk",
+            "en": "Business Silk Inheritance",
+            "weight": 15,
+            "formula": "Business Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Business Silk của đích",
+            "num": null,
+            "den": 2,
+            "ratio": null,
+            "points": null,
+            "pass": null,
+            "source": "docs/silk/index.json › relations + silk maturity --with",
+            "evidence": [
+              "hoanganh8389/open-kiot@3a66953:docs/silk/retail.line-money.silk.md → hoanganh8389/open-ketoan:sales.pos-line-money"
+            ],
+            "note": "1 sợi đã map (tự khai: retail.line-money), chưa có lượt dùng lại chứng minh"
+          },
+          {
+            "key": "trust_silk",
+            "vi": "Kế thừa Trust Silk",
+            "en": "Trust Silk Inheritance",
+            "weight": 15,
+            "formula": "Trust Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Trust Silk của đích",
+            "num": null,
+            "den": 0,
+            "ratio": null,
+            "points": null,
+            "pass": null,
+            "source": "docs/silk/index.json › relations + silk maturity --with",
+            "evidence": [],
+            "note": "đích chưa có Trust Silk"
+          },
+          {
+            "key": "contract",
+            "vi": "Tương thích hợp đồng",
+            "en": "Contract Compatibility",
+            "weight": 10,
+            "formula": "opensilk.lock.json = mọi ghim lõi trong package.json",
+            "num": 1,
+            "den": 1,
+            "ratio": 1,
+            "points": 10,
+            "pass": true,
+            "source": "opensilk.lock.json, package.json",
+            "evidence": [
+              "hoanganh8389/open-kiot@3a66953:opensilk.lock.json"
+            ],
+            "note": "lock 0.9.15 · ghim 0.9.15 · open-silk mới nhất v0.9.15"
+          },
+          {
+            "key": "native_intake",
+            "vi": "Native Contributor Intake",
+            "en": "Native Contributor Intake",
+            "weight": 10,
+            "formula": "PR nghiệp vụ có biên nhận intake commit trước mã ÷ PR nghiệp vụ (silk.gate)",
+            "num": 3,
+            "den": null,
+            "ratio": null,
+            "points": null,
+            "pass": null,
+            "source": "docs/silk/intake/*.json + Git",
+            "evidence": [
+              "hoanganh8389/open-kiot@3a66953:docs/silk/intake/R0-MONEY.json (EVOLVE, commit 562bbe3, riêng)",
+              "hoanganh8389/open-kiot@3a66953:docs/silk/intake/SR-K4.json (CREATE, commit d08d23b, riêng)",
+              "hoanganh8389/open-kiot@3a66953:docs/silk/intake/SR-K4.scaffold.retail.store-cutover.json (null, commit 674aca6, riêng)"
+            ],
+            "note": "mẫu số = PR nghiệp vụ, cần chạy silk.gate --shadow trên PR thật; chưa nối"
+          },
+          {
+            "key": "continuous",
+            "vi": "Kế thừa liên tục",
+            "en": "Continuous Inheritance",
+            "weight": 10,
+            "formula": "liên kết sợi đích → nguồn đang FRESH (đích sửa sau lần đổi cuối của nguồn) ÷ liên kết đọc được",
+            "num": 1,
+            "den": 1,
+            "ratio": 1,
+            "points": 10,
+            "pass": true,
+            "source": "Git của repo nguồn và đích",
+            "evidence": [
+              "retail.line-money → hoanganh8389/open-ketoan:sales.pos-line-money: FRESH (6.9 ngày)"
+            ],
+            "note": ""
+          },
+          {
+            "key": "three_less",
+            "vi": "Three Less",
+            "en": "Three Less",
+            "weight": 10,
+            "formula": "dùng lại xuyên repo đã chứng minh (M4 proven_cross_repo) ÷ dùng lại xuyên repo có biên nhận",
+            "num": null,
+            "den": null,
+            "ratio": null,
+            "points": null,
+            "pass": null,
+            "source": "bizcity-platform silk.mjs maturity --with",
+            "evidence": [],
+            "note": ""
+          }
+        ],
+        "kpi": {
+          "inheritable_assets": 59,
+          "mapped_to_target": 1,
+          "verified_inherited": null,
+          "native_intake_receipts": 3,
+          "cross_repo_receipts": 0,
+          "stale": 0,
+          "propagation_lag_days_median": 6.9,
+          "port_started_at": "2026-12-01T21:33:53+07:00",
+          "port_elapsed_days": 25,
+          "acceptance": {
+            "verified": 0,
+            "total": 8,
+            "cutover_seconds": null
+          },
+          "ai": {
+            "source": "hoanganh8389/opensilk-benchmarks@2e7f85d:observations/open-kiot-port.json",
+            "attribution": "session",
+            "sessions": 2,
+            "total_tokens": 316156262,
+            "uncached_tokens": 7471005,
+            "output_tokens": 890196,
+            "wall_seconds": 12037,
+            "measured_through": "2026-12-26T16:40:10.328Z"
+          }
+        },
+        "receipts": [
+          {
+            "path": "docs/silk/intake/R0-MONEY.json",
+            "task": "R0-MONEY",
+            "decision": "EVOLVE",
+            "cross_repo_ids": [],
+            "alone": true,
+            "at": "2026-12-26T22:49:23+07:00",
+            "commit": "562bbe3"
+          },
+          {
+            "path": "docs/silk/intake/SR-K4.json",
+            "task": "SR-K4",
+            "decision": "CREATE",
+            "cross_repo_ids": [],
+            "alone": true,
+            "at": "2026-12-26T23:31:15+07:00",
+            "commit": "d08d23b"
+          },
+          {
+            "path": "docs/silk/intake/SR-K4.scaffold.retail.store-cutover.json",
+            "task": "SR-K4",
+            "decision": null,
+            "cross_repo_ids": [],
+            "alone": true,
+            "at": "2026-12-26T23:38:22+07:00",
+            "commit": "674aca6"
+          }
+        ],
+        "flows": [
+          {
+            "target_silk": "retail.line-money",
+            "source": "hoanganh8389/open-ketoan:sales.pos-line-money",
+            "relation": "extends",
+            "state": "FRESH",
+            "upstream_changed": "2026-12-20T00:26:53+07:00",
+            "upstream_commit": "9c72771",
+            "downstream_changed": "2026-12-26T22:54:48+07:00",
+            "downstream_commit": "7cdb51b",
+            "lag_days": 6.9
+          }
+        ]
+      }
+    ]
+  },
+  "seamless": {
+    "target": "hoanganh8389/open-kiot",
+    "commit": "3a66953996bee26a3f6cb9d5c4518fbad943d0ce",
+    "status": "OK",
+    "principles": {
+      "rows": [
+        {
+          "key": "identity",
+          "vi": "Một định danh người dùng",
+          "status": "FAIL",
+          "why": "không gắn cổng đăng nhập lõi (AUTH_ACTIONS) trong apps/api/src",
+          "tables": []
+        },
+        {
+          "key": "tenant",
+          "vi": "Một định danh đơn vị",
+          "status": "PASS",
+          "why": "không thấy bảng riêng (kiểm tĩnh)",
+          "tables": []
+        },
+        {
+          "key": "organization",
+          "vi": "Một tổ chức (chi nhánh, cửa hàng, kho, quầy)",
+          "status": "REVIEW",
+          "why": "đích tự tạo bảng: kiot_quay — cần ADR / người xét",
+          "tables": [
+            "kiot_quay"
+          ]
+        },
+        {
+          "key": "authz",
+          "vi": "Một khung phân quyền",
+          "status": "PASS",
+          "why": "không thấy bảng riêng (kiểm tĩnh)",
+          "tables": []
+        },
+        {
+          "key": "workspace",
+          "vi": "Một khung workspace",
+          "status": "PASS",
+          "why": "không thấy bảng riêng (kiểm tĩnh)",
+          "tables": []
+        },
+        {
+          "key": "master_data",
+          "vi": "Một nguồn dữ liệu chủ",
+          "status": "REVIEW",
+          "why": "đích tự tạo bảng: kiot_gia, kiot_hang_ban, kiot_stock_balance, kiot_stock_move — cần ADR / người xét",
+          "tables": [
+            "kiot_gia",
+            "kiot_hang_ban",
+            "kiot_stock_balance",
+            "kiot_stock_move"
+          ]
+        },
+        {
+          "key": "accounting",
+          "vi": "Một hạt nhân kế toán",
+          "status": "PASS",
+          "why": "không thấy bảng riêng (kiểm tĩnh)",
+          "tables": []
+        }
+      ],
+      "pass": 4,
+      "decided": 5,
+      "review": 2,
+      "ratio": 0.8,
+      "note": "kiểm tĩnh; REVIEW không tính vào mẫu số"
+    },
+    "acceptance": {
+      "items": [
+        {
+          "id": "NI-AT-1",
+          "title": "Tạo người dùng một lần, cấp quyền Kiot, đăng nhập và bán được",
+          "status": "missing",
+          "maps_to": [
+            "SR-AC-1"
+          ],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        },
+        {
+          "id": "NI-AT-2",
+          "title": "Đổi phạm vi cửa hàng một lần là có hiệu lực",
+          "status": "missing",
+          "maps_to": [
+            "SR-AC-2"
+          ],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        },
+        {
+          "id": "NI-AT-3",
+          "title": "Thu hồi một lần là bị chặn ở API",
+          "status": "missing",
+          "maps_to": [
+            "SR-AC-3"
+          ],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        },
+        {
+          "id": "NI-AT-4",
+          "title": "Danh mục hàng lấy từ nguồn chính",
+          "status": "missing",
+          "maps_to": [],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        },
+        {
+          "id": "NI-AT-5",
+          "title": "Giao dịch Kiot hiện trong chứng từ và Store Day",
+          "status": "missing",
+          "maps_to": [
+            "SR-AC-6"
+          ],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        },
+        {
+          "id": "NI-AT-6",
+          "title": "Ghi sổ qua Accounting Kernel đúng một lần (idempotency)",
+          "status": "missing",
+          "maps_to": [
+            "SR-AC-6"
+          ],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        },
+        {
+          "id": "NI-AT-7",
+          "title": "Tắt Open POS, Kiot thay mà không cấu hình lại",
+          "status": "missing",
+          "maps_to": [
+            "SR-AC-5"
+          ],
+          "propagation_seconds": null,
+          "run_id": null,
+          "evidence": 0
+        }
+      ],
+      "verified": 0,
+      "total": 7,
+      "source": "hoanganh8389/open-kiot@3a66953:docs/nghiem-thu/SR-ACCEPTANCE.json"
+    }
+  },
   "freshness": {
     "publisher": "hoanganh8389/bizcity-platform",
     "generation": 42,
     "signature_state": "VERIFIED",
     "generated_at": "2026-12-22T13:23:29Z",
-    "age_days": 2,
+    "age_days": 4,
     "stale": false,
-    "snapshot_at": "2026-12-25T12:30:35Z"
+    "snapshot_at": "2026-12-25T13:00:20Z"
   },
   "growth": {
-    "since": "2026-12-24",
-    "source_index_business": 3,
-    "source_index_trust": 0,
+    "since": "2026-12-25",
+    "source_index_business": null,
+    "source_index_trust": null,
     "published_with_consent": 0,
-    "m2_plus": 0,
+    "m2_plus": null,
     "topics_covered": 0,
-    "fl_lessons": 0,
-    "proven_ll3": 4,
+    "fl_lessons": null,
+    "proven_ll3": null,
     "linked_to_silk": 0
   }
 }
