@@ -30,6 +30,14 @@ export function loopSummary(r) {
     items: r.items.map((x) => ({ failure_ref: x.failure_ref, stage: x.stage, next: x.next, next_state: x.next ? x.stages[x.next] : null, blocking: x.blocking ?? [] })) };
 }
 
+// [2026-12-27 11:12 AM Johnny Chu - Chu Hoàng Anh] EXP-LOOP LL4 — open-silk đọc gói biên nhận (docs/trust/bien-nhan) qua bản build @bizcity/testing/evidence; thiếu bản build thì
+//   kiem-loi-da-gap chỉ báo ở stderr và đi tiếp không có biên nhận ⇒ LL4 ra 0 (NO_RUN_RECEIPT) như thể chưa có lượt nào (bảng 24–27/12). Thiếu ⇒ UNKNOWN có lý do, không đếm 0.
+export function loopPrereq(silkDir) {
+  if (!silkDir) return null;
+  if (existsSync(join(silkDir, 'docs', 'trust', 'bien-nhan', 'runs')) && !existsSync(join(silkDir, 'packages', 'testing', 'dist', 'evidence', 'index.js'))) return 'EVIDENCE_LIB_NOT_BUILT';
+  return null;
+}
+
 function runJson(cmd, argv, cwd) {
   try { return JSON.parse(execFileSync(cmd, argv, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], timeout: 300000 })); } catch { return null; }
 }
@@ -79,7 +87,8 @@ export function measure({ sources = null } = {}) {
   // [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — đoạn LL1–LL7 do Platform tính (một định nghĩa cho mọi repo); Open BA chỉ đọc
   const silkDir = dirs['open-silk'];
   const loopArgs = silkDir ? ['loop', '--repo', silkDir, ...SOURCE_REPOS.filter((n) => n !== 'open-silk' && dirs[n]).flatMap((n) => ['--with', `hoanganh8389/${n}=${dirs[n]}`]), '--open-ba', p('.'), '--json'] : null;
-  experience.loop = loopSummary(platform && loopArgs ? runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), ...loopArgs], platform) : null);
+  const loopWhy = loopPrereq(silkDir);
+  experience.loop = loopWhy ? { ...loopSummary(null), why: loopWhy } : loopSummary(platform && loopArgs ? runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), ...loopArgs], platform) : null);
   const ev = evalSearch();
   // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 — kế thừa xuyên repo (open-kiot ← open-pos, open-ketoan, open-silk): đọc repo đã checkout + silk maturity --with; thiếu nguồn ⇒ null
   const inheritance = sources ? measureInheritance(dirs, { platform, runJson }) : null;
@@ -182,6 +191,7 @@ export function readmeBlock(sb, lang = 'vi') {
 // [2026-12-24 10:08 PM Johnny Chu - Chu Hoàng Anh] EXP-LOOP Q-LL-1 — bảng đoạn LL1–LL7 (bizcity-platform `silk.mjs loop`): mỗi bài học một dòng, đoạn đạt + đoạn kế + lý do chặn
 export function loopSection(l) {
   const head = ['### Các đoạn của vòng học (bizcity-platform `silk.mjs loop`, Silk Thread §1c)', ''];
+  if (l?.why === 'EVIDENCE_LIB_NOT_BUILT') return [...head, 'UNKNOWN (`EVIDENCE_LIB_NOT_BUILT`) — open-silk chưa dựng `@bizcity/testing/evidence` nên không đọc được gói biên nhận; chạy `pnpm --filter @bizcity/testing run build:evidence` trong open-silk rồi đo lại.'];
   if (!l || l.status !== 'OK') return [...head, 'UNKNOWN — chưa chạy được `silk.mjs loop` (cần --sources có bizcity-platform và open-silk).'];
   const at = Object.entries(l.measured_at).map(([r, c]) => `${r.split('/').pop()} \`${String(c).slice(0, 10)}\``).join(', ');
   return [...head, `${l.lessons} bài học; đạt tới ${STAGES.map((k) => `${k} ${l.reached[k]}`).join(' · ')} (đo ở ${at || 'UNKNOWN'}).`, '',

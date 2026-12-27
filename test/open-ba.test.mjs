@@ -1,10 +1,13 @@
 // [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — test khuôn bản đồ, tra cứu, snapshot, scoreboard
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { buildCatalog } from '../tools/build-catalog.mjs';
 import { search } from '../tools/search.mjs';
 import { experienceFrom } from '../tools/sync-sources.mjs';
-import { loopSection, loopSummary, readmeBlock, withGrowth, TARGET } from '../tools/scoreboard.mjs';
+import { loopPrereq, loopSection, loopSummary, readmeBlock, withGrowth, TARGET } from '../tools/scoreboard.mjs';
 import { readJson, p, norm, playbooks, replaceBlock } from '../tools/lib.mjs';
 
 test('bản đồ: 20 nhóm × 6 chủ đề, không lỗi khuôn', () => {
@@ -139,4 +142,16 @@ test('vòng học: scoreboard đếm theo đoạn LL1–LL7 của Platform, thi�
   const g = withGrowth(sb(l), [{ date: '2026-12-24', experience: { closed_loops: 7 } }]).growth;
   assert.equal(g.proven_ll3, null, 'lần đo cũ khác định nghĩa ⇒ không so');
   assert.equal(withGrowth(sb(l), [{ date: '2026-12-24', experience: { loop_reached: { LL3: 6 } } }]).growth.proven_ll3, 1);
+});
+
+test('vòng học: có gói biên nhận mà open-silk chưa dựng evidence ⇒ UNKNOWN có lý do, không đếm LL4 = 0', () => {
+  const d = mkdtempSync(join(tmpdir(), 'oba-ll4-'));
+  try {
+    assert.equal(loopPrereq(d), null, 'không có gói biên nhận ⇒ không chặn');
+    mkdirSync(join(d, 'docs', 'trust', 'bien-nhan', 'runs'), { recursive: true });
+    assert.equal(loopPrereq(d), 'EVIDENCE_LIB_NOT_BUILT');
+    assert.match(loopSection({ ...loopSummary(null), why: 'EVIDENCE_LIB_NOT_BUILT' }).join('\n'), /EVIDENCE_LIB_NOT_BUILT/);
+    mkdirSync(join(d, 'packages', 'testing', 'dist', 'evidence'), { recursive: true }); writeFileSync(join(d, 'packages', 'testing', 'dist', 'evidence', 'index.js'), '');
+    assert.equal(loopPrereq(d), null);
+  } finally { rmSync(d, { recursive: true, force: true }); }
 });
