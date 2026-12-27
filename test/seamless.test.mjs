@@ -63,7 +63,7 @@ test('biên nhận lượt chạy: chỉ tính verified khi manifest máy PASS, 
   const add = (files) => { for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), t); } execFileSync('git', ['-C', dir, 'add', '-A']); execFileSync('git', ['-C', dir, 'commit', '-q', '-m', 'y']); };
   const ok = fakePlatform(true), bad = fakePlatform(false);
   assert.equal(runProof(dir, 'HEAD', RID, { platform: ok, repo: 'open-kiot' }).why, 'NO_RECEIPT');
-  add({ [`docs/nghiem-thu/runs/${RID}.json`]: JSON.stringify(manifest(c0)),
+  add({ [`docs/trust/bien-nhan/runs/${RID}/manifest.json`]: JSON.stringify(manifest(c0)),
     'docs/nghiem-thu/SR-ACCEPTANCE.json': JSON.stringify({ items: [{ id: 'NI-AT-1', status: 'verified', run_id: RID }, { id: 'NI-AT-2', status: 'verified', run_id: null }] }) });
   assert.equal(runProof(dir, 'HEAD', RID, { platform: ok, repo: 'open-kiot' }).ok, true);
   assert.equal(runProof(dir, 'HEAD', RID, { repo: 'open-kiot' }).why, 'UNCHECKED');
@@ -73,10 +73,10 @@ test('biên nhận lượt chạy: chỉ tính verified khi manifest máy PASS, 
   assert.equal(s.acceptance.verified, 1);
   assert.equal(s.acceptance.claimed_verified, 2);
   assert.equal(s.acceptance.items[1].proof.why, 'NO_RUN_ID');
-  add({ [`docs/nghiem-thu/runs/${RID}.json`]: JSON.stringify(manifest(c0, { provenance: { type: 'manual' } })) });
+  add({ [`docs/trust/bien-nhan/runs/${RID}/manifest.json`]: JSON.stringify(manifest(c0, { provenance: { type: 'manual' } })) });
   assert.equal(runProof(dir, 'HEAD', RID, { platform: ok, repo: 'open-kiot' }).why, 'NOT_MACHINE');
-  add({ [`docs/nghiem-thu/runs/${RID}.json`]: JSON.stringify(manifest('f'.repeat(40))) });
+  add({ [`docs/trust/bien-nhan/runs/${RID}/manifest.json`]: JSON.stringify(manifest('f'.repeat(40))) });
   assert.equal(runProof(dir, 'HEAD', RID, { platform: ok, repo: 'open-kiot' }).why, 'RUN_COMMIT_NOT_IN_REF');
-  add({ [`docs/nghiem-thu/runs/${RID}.json`]: JSON.stringify(manifest(c0, { status: 'FAIL' })) });
+  add({ [`docs/trust/bien-nhan/runs/${RID}/manifest.json`]: JSON.stringify(manifest(c0, { status: 'FAIL' })) });
   assert.equal(runProof(dir, 'HEAD', RID, { platform: ok, repo: 'open-kiot' }).why, 'RUN_FAIL');
 });

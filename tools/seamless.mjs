@@ -12,15 +12,17 @@ import { join } from 'node:path';
 
 const git = (dir, args) => { try { return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
 const OWNER = 'hoanganh8389';
+export const LEDGER = 'docs/trust/bien-nhan';
 export const RUN_ID = /^[0-9]{8}T[0-9]{9}Z-[0-9a-f]{16}$/;
 
 // [2026-12-27 12:03 AM Johnny Chu - Chu Hoàng Anh] NIS-1 — "verified" chỉ được tính khi có biên nhận lượt chạy bizcity_verification_run@1 (khuôn của Platform, không tự đặt khuôn):
-//   item.run_id → docs/nghiem-thu/runs/<run_id>.json ở cùng ref; qua tools/verification-run-check.mjs của Platform; status PASS, provenance machine (R-VR-3);
+//   item.run_id → docs/trust/bien-nhan/runs/<run_id>/manifest.json ở cùng ref; qua tools/verification-run-check.mjs của Platform; status PASS, provenance machine (R-VR-3);
 //   repo đúng đích; source.commit là tổ tiên của ref đo. Thiếu một điều ⇒ ok=false kèm lý do; không có Platform ⇒ UNCHECKED (không tính).
 export function runProof(dir, ref, runId, { platform, repo } = {}) {
   if (!runId) return { ok: false, why: 'NO_RUN_ID' };
   if (!RUN_ID.test(String(runId))) return { ok: false, why: 'BAD_RUN_ID' };
-  const path = `docs/nghiem-thu/runs/${runId}.json`;
+  // [2026-12-27 09:46 AM Johnny Chu - Chu Hoàng Anh] NIS-1 — sổ bằng chứng chuẩn đã commit (như open-silk; Platform maturity --evidence đọc cùng khuôn): docs/trust/bien-nhan/runs/<run_id>/manifest.json — không mở sổ thứ hai
+  const path = `${LEDGER}/runs/${runId}/manifest.json`;
   const text = git(dir, ['show', `${ref}:${path}`]);
   if (text === null) return { ok: false, why: 'NO_RECEIPT', path };
   let m; try { m = JSON.parse(text); } catch { return { ok: false, why: 'RECEIPT_NOT_JSON', path }; }
