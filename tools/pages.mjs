@@ -5,6 +5,7 @@
 // [2026-12-25 07:42 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES — bước 1: hợp đồng nguồn trang + bộ kiểm
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { p, readTsv, isMain } from './lib.mjs';
+import { canonicalRef } from './repo-alias.mjs'; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 export const SOURCE_SCHEMA = 'open_ba_page_source@1';
 const BLOCKS = new Set(['kpi', 'table', 'note', 'steps']);
@@ -58,8 +59,9 @@ export function checkSource(src, { topics, file = 'trang' } = {}) {
   const silkRefs = new Set();
   silks.forEach((s, i) => {
     if (!s || !SILK_REF.test(s.ref ?? '')) return at(`silks[${i}].ref`, 'dạng owner/repo:silk-id');
-    if (silkRefs.has(s.ref)) at(`silks[${i}].ref`, `trùng ${s.ref}`);
-    silkRefs.add(s.ref);
+    const ref = canonicalRef(s.ref); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — open-backend:x và open-silk:x là một Silk: khai cả hai là trùng
+    if (silkRefs.has(ref)) at(`silks[${i}].ref`, `trùng ${s.ref}`);
+    silkRefs.add(ref);
     text(s.role, `silks[${i}].role`, MAX.cell);
   });
   const rules = (v, path) => {
@@ -67,7 +69,7 @@ export function checkSource(src, { topics, file = 'trang' } = {}) {
     list(v, path).forEach((r, i) => {
       const m = RULE_REF.exec(r ?? '');
       if (!m) at(`${path}[${i}]`, 'dạng owner/repo:silk-id#R01');
-      else if (!silkRefs.has(m[1])) at(`${path}[${i}]`, `Silk ${m[1]} chưa khai ở \`silks\``);
+      else if (!silkRefs.has(canonicalRef(m[1]))) at(`${path}[${i}]`, `Silk ${m[1]} chưa khai ở \`silks\``);
     });
   };
 

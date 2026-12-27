@@ -4,6 +4,7 @@
 // Không đủ điểm ⇒ NOT_FOUND (không đoán). Chủ đề phụ thuộc chính sách ⇒ cảnh báo, không bao giờ trả thuế suất / tài khoản.
 // [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — tra theo ý định, có từ chối an toàn
 import { readJson, p, norm, tokens, isMain } from './lib.mjs';
+import { canonicalText } from './repo-alias.mjs'; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 export const THRESHOLD = 3;
 
@@ -19,7 +20,7 @@ function scoreDoc(q, qt, phrases, words) {
 }
 
 export function search(query, { catalog = readJson(p('catalog/catalog.json')), snap = readJson(p('catalog/upstream-snapshot.json'), { published_silks: [] }), limit = 5 } = {}) {
-  const q = norm(query); const qt = tokens(query);
+  const q = norm(canonicalText(query)); const qt = tokens(canonicalText(query)); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — tra bằng open-backend hay open-silk ra cùng mục
   const topics = catalog.topics.map((t) => {
     const { s, hit } = scoreDoc(q, qt, [...t.keywords, t.vi, t.en], [t.vi, t.en, ...t.keywords]);
     return { code: t.code, vi: t.vi, en: t.en, status: t.status, p0: t.p0, policy_sensitive: t.policy_sensitive, silks: t.silks.map((x) => x.ref), score: s, matched: hit };
