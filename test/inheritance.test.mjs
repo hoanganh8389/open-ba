@@ -103,9 +103,9 @@ test('token / thời gian AI: đọc observations/ của opensilk-benchmarks đ�
     const b = repo(root, 'opensilk-benchmarks', { 'observations/open-kiot-port.json': obs(null), 'observations/khac.json': JSON.stringify({ schema: 'silk_port_observation@1', target: 'o/khac', totals: { total_tokens: 1 } }) }, '2026-12-26T00:00:00Z');
     const d = { ...dirs, 'opensilk-benchmarks': b.dir };
     assert.equal(measurePair(PAIR, d, {}).kpi.ai, null);
-    b.commit({ 'observations/open-kiot-port.json': obs({ total_tokens: 100, uncached_tokens: 10, output_tokens: 5, wall_seconds: 60 }) }, '2026-12-26T01:00:00Z');
+    b.commit({ 'observations/open-kiot-port.json': obs({ total_tokens: 100, uncached_tokens: 10, output_tokens: 5, wall_seconds: 60, active_seconds: 40 }) }, '2026-12-26T01:00:00Z');
     const ai = measurePair(PAIR, d, {}).kpi.ai;
-    assert.equal(ai.total_tokens, 100); assert.equal(ai.attribution, 'session'); assert.equal(ai.measured_through, '2026-12-26T16:00:00Z');
+    assert.equal(ai.total_tokens, 100); assert.equal(ai.active_seconds, 40); assert.equal(ai.attribution, 'session'); assert.equal(ai.measured_through, '2026-12-26T16:00:00Z');
     assert.match(ai.source, /opensilk-benchmarks@\w+:observations\/open-kiot-port\.json/);
     assert.equal(measurePair(PAIR, dirs, {}).kpi.ai, null, 'không có repo benchmarks ⇒ UNKNOWN');
   } finally { rmSync(root, { recursive: true, force: true }); }
