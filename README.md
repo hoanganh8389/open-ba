@@ -19,14 +19,14 @@ Open BA gom những nghiệp vụ **đã được giải quyết** về một ch
 | | Hôm nay | So với lần đo trước |
 |---|---:|---:|
 | Mục tiêu | Hàng ngàn tình huống nghiệp vụ | mục tiêu, chưa đạt |
-| Business Silk ở các repo nghiệp vụ | 33 | +4 |
+| Business Silk ở các repo nghiệp vụ | 34 | +5 |
 | Trust Silk ở các repo | 32 | 0 |
 | Đã công bố kèm đồng ý, thư viện có ký | 13 (chữ ký VERIFIED) | 0 |
 | Đã kiểm chứng bằng bằng chứng (M2+) | 0 | 0 |
-| Bài học trong Failure Ledger (open-silk) | 228 | +2 |
+| Bài học trong Failure Ledger (open-silk) | 230 | +4 |
 | Bài học đã nối Silk, có trong chỉ mục này | 11 | 0 |
 | Bài học đã chứng minh đỏ/xanh (LL3) | 11 | 0 |
-| Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 0 · LL5 0 · LL6 0 · LL7 0 | |
+| Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 11 · LL5 11 · LL6 0 · LL7 0 | |
 | Bản đồ chủ đề đã có nội dung | 12/120 ô | 0 |
 | Câu tra vàng | 12/12 | |
 

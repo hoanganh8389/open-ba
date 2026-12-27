@@ -19,14 +19,14 @@ Open BA collects business problems that **have already been solved** in one plac
 | | Today | Since last run |
 |---|---:|---:|
 | Target | Thousands of business cases | target, not reached |
-| Business Silks in source repos | 33 | +4 |
+| Business Silks in source repos | 34 | +5 |
 | Trust Silks in source repos | 32 | 0 |
 | Published with consent, signed library | 13 (signature VERIFIED) | 0 |
 | Verified from evidence (M2+) | 0 | 0 |
-| Failure Ledger lessons (open-silk) | 228 | +2 |
+| Failure Ledger lessons (open-silk) | 230 | +4 |
 | Lessons linked to a Silk, indexed here | 11 | 0 |
 | Lessons proven by red/green control (LL3) | 11 | 0 |
-| Learning loop beyond LL3: verified run · published · reused · adaptive | LL4 0 · LL5 0 · LL6 0 · LL7 0 | |
+| Learning loop beyond LL3: verified run · published · reused · adaptive | LL4 11 · LL5 11 · LL6 0 · LL7 0 | |
 | Topic map covered | 12/120 topic slots | 0 |
 | Golden search intents | 12/12 | |
 
