@@ -143,3 +143,19 @@ test('resolveDirs trả đường dẫn tuyệt đối (công cụ con chạy v�
     assert.ok(isAbsolute(d.x), d.x);
   } finally { rmSync(rel, { recursive: true, force: true }); }
 });
+
+test('maturity nhận sổ bằng chứng đã commit (docs/trust/bien-nhan) của nguồn và đích', () => {
+  const { root, dirs } = lab();
+  try {
+    for (const n of ['open-ketoan', 'open-kiot']) mkdirSync(join(dirs[n], 'docs/trust/bien-nhan/runs'), { recursive: true });
+    const seen = [];
+    measurePair(PAIR, dirs, { platform: '/p', runJson: (cmd, argv) => { seen.push(argv); return maturityOf(false)(cmd, argv); } });
+    const ketoan = seen.find((a) => a[a.indexOf('--repo') + 1] === dirs['open-ketoan']);
+    const evs = ketoan.flatMap((x, i) => (x === '--evidence' ? [ketoan[i + 1]] : []));
+    assert.equal(evs.length, 2);
+    assert.ok(evs[0].endsWith(join('docs', 'trust', 'bien-nhan')));
+    assert.ok(evs[1].startsWith('hoanganh8389/open-kiot='));
+    const pos = seen.find((a) => a[a.indexOf('--repo') + 1] === dirs['open-pos']);
+    assert.deepEqual(pos.filter((x) => x === '--evidence').length, 1, 'open-pos không có sổ ⇒ chỉ sổ của đích');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

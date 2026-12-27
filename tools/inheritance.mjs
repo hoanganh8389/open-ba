@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { p } from './lib.mjs';
-import { runProof } from './seamless.mjs';
+import { LEDGER, runProof } from './seamless.mjs';
 
 export const OWNER = 'hoanganh8389';
 /** Cặp kế thừa đang đo: đích ← các repo nguồn. Thêm cặp mới ở đây (một chỗ). */
@@ -129,7 +129,10 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
     let uses = 0, proven = 0, ok = true;
     for (const name of pair.sources) {
       if (!dirs[name]) { ok = false; continue; }
-      const m = runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), 'maturity', '--repo', dirs[name], '--with', `${T}=${tgt}`, '--json'], platform);
+      // [2026-12-27 09:47 AM Johnny Chu - Chu Hoàng Anh] UIS-1 — sổ bằng chứng đã commit (docs/trust/bien-nhan) của nguồn và đích vào maturity: bản clone sạch không có .bizcity/evidence, thiếu sổ thì lượt dùng lại có biên nhận cũng không bao giờ thành proven
+      const led = (d) => join(d, LEDGER);
+      const ev = [...(existsSync(led(dirs[name])) ? ['--evidence', led(dirs[name])] : []), ...(existsSync(led(tgt)) ? ['--evidence', `${T}=${led(tgt)}`] : [])];
+      const m = runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), 'maturity', '--repo', dirs[name], '--with', `${T}=${tgt}`, ...ev, '--json'], platform);
       if (!m?.repos) { reuse.by_source[name] = null; ok = false; continue; }
       const silks = m.repos[0]?.silks ?? [];
       const u = silks.reduce((a, s) => a + (s.gates?.M4?.uses ?? []).filter((x) => x.cross_repo).length, 0);
