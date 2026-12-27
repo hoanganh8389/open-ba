@@ -61,7 +61,7 @@ Kết quả trả **chủ đề**, **Silk đã công bố** (link ghim đúng co
 - **AI agent:** một thứ tự tra cố định trước khi nghiên cứu: repo hiện tại → Open BA → đọc Silk đúng mức cần → không thấy mới nghiên cứu, rồi ghi lại điều vừa học. Đỡ tốn token cho những câu đã có lời giải.
 - **Kế toán, BA, chủ doanh nghiệp:** một bản đồ 20 nhóm nghiệp vụ, mỗi chủ đề ghi rõ đã có gì, đã kiểm tới đâu, còn thiếu gì. Đọc được mà không cần biết code.
 
-Trong **Agent Less. Build More.**, Open BA gánh hai lợi thế sau: **Less Rewriting** (function, hợp đồng đã có trong thư viện, phần trước đây mang tên Open Library) và **Less Rediscovery** (nghiệp vụ đã giải, đọc lại qua Silk Thread thay vì tìm lại). Lợi thế đầu, Less Rebuilding, là nền [OpenSilk](https://github.com/hoanganh8389/open-silk).
+Trong **Agent Less. Build More.**, Open BA gánh hai lợi thế sau: **Less Rewriting** (function, hợp đồng đã có trong thư viện, phần trước đây mang tên Open Library) và **Less Rediscovery** (nghiệp vụ đã giải, đọc lại qua Silk Thread thay vì tìm lại). Lợi thế đầu, Less Rebuilding, là nền [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 ## Kiến thức từ đâu tới
 
@@ -113,7 +113,7 @@ Scoreboard chạy hằng ngày bằng [.github/workflows/daily-scoreboard.yml](.
 
 ## Open BA không làm gì
 
-Không ghi sổ kế toán, không thay chuyên gia kế toán hay tư vấn thuế, không chứng nhận tuân thủ. Playbook là bản nháp để rà, chưa có chuyên gia duyệt cho tới khi có biên bản duyệt dẫn được. Không chạy engine kiểm thử, Failure Ledger hay runtime riêng: những thứ đó ở repo nguồn và ở [OpenSilk](https://github.com/hoanganh8389/open-silk).
+Không ghi sổ kế toán, không thay chuyên gia kế toán hay tư vấn thuế, không chứng nhận tuân thủ. Playbook là bản nháp để rà, chưa có chuyên gia duyệt cho tới khi có biên bản duyệt dẫn được. Không chạy engine kiểm thử, Failure Ledger hay runtime riêng: những thứ đó ở repo nguồn và ở [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Trước đây phần này mang tên **Open Library** (bizcity.vn/open-library/). Tên cũ, đường dẫn cũ, API `bizcity-library/v1` và định danh tài sản giữ nguyên để không gãy liên kết.
 
@@ -122,15 +122,15 @@ Trước đây phần này mang tên **Open Library** (bizcity.vn/open-library/)
 >
 > **Agent Less. Build More.** Tại sao phải trả tiền cho AI để giải quyết lại một vấn đề đã được giải quyết?
 >
-> - **Less Rebuilding:** dùng lại nền tảng OpenSilk.
+> - **Less Rebuilding:** dùng lại nền tảng Open Backend.
 > - **Less Rewriting:** dùng lại năng lực đã có trong Open BA.
 > - **Less Rediscovery:** dùng lại tri thức nghiệp vụ qua Silk Thread.
 >
 > **Repo này — Less Rediscovery:** nghiệp vụ đã có người giải, thành bản đồ tra được, trỏ tới Business Silk và bằng chứng.
 >
-> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — Framework Neuralese mã nguồn mở tích lũy kinh nghiệm thực tế để AI xây phần mềm doanh nghiệp liên thông kế toán.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
+> **Open Backend — Nền tảng backend mã nguồn mở, tự host được, dẫn dắt bằng kinh nghiệm, cho lập trình viên và AI Agent.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
 <!-- opensilk:value:end -->
 
 <!-- opensilk:scoreboard:start -->
@@ -154,7 +154,7 @@ Trước đây phần này mang tên **Open Library** (bizcity.vn/open-library/)
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng Open Backend](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- opensilk:footer:start -->
@@ -169,15 +169,15 @@ Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Bắt đầu với 90% đã làm sẵn. Hướng tới giảm đến 90% token AI.
 
 Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/open-ba/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
+⭐ [Star Open Backend trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/open-ba/issues) — Được xây dựng công khai bởi nhóm Open Backend.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
