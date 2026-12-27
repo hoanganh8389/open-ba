@@ -180,6 +180,10 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
     port_started_at: firstCommit,
     port_elapsed_days: firstCommit ? Math.floor((now - Date.parse(firstCommit)) / DAY) : null,
     acceptance: sr?.items ? { verified: sr.items.filter((x) => x.status === 'verified' && runProof(tgt, ref, x.run_id, { platform, repo: pair.target }).ok).length, claimed_verified: sr.items.filter((x) => x.status === 'verified').length, total: sr.items.length, cutover_seconds: sr.items.every((x) => x.status === 'verified') ? sr.items.reduce((a, x) => (a === null || x.cutover_seconds === null ? null : a + x.cutover_seconds), 0) : null } : null,
+    // [2026-12-27 10:20 AM Johnny Chu - Chu Hoàng Anh] UIS-1 — tương đương nguồn tới từng chức năng nhỏ nhất: đích tự kiểm kê (kiot_pos_parity_summary@1); "đã chạy" chỉ có bằng chứng khi biên nhận last_run hợp lệ
+    parity: (() => { const pj = json(show(tgt, ref, 'docs/nghiem-thu/pos-parity-summary.json')); const o = pj?.schema === 'kiot_pos_parity_summary@1' ? pj.overall : null; if (!o || !Number.isInteger(o.total) || o.total <= 0) return null;
+      const proof = runProof(tgt, ref, pj.last_run?.run_id, { platform, repo: pair.target });
+      return { baseline: `${pj.baseline?.repo ?? '?'}@${pj.baseline?.sha ?? '?'}`, total: o.total, done: o.done ?? null, ran: o.ran ?? null, silk: o.silk ?? null, dropped: o.dropped ?? null, run_id: pj.last_run?.run_id ?? null, proof: proof.ok ? 'PASS' : proof.why }; })(),
     ai, // opensilk-benchmarks observations/ — chưa có hoặc có phiên chưa đo ⇒ null (UNKNOWN)
   };
   for (const name of pair.sources) {
@@ -216,6 +220,7 @@ export function inheritanceMarkdown(inh) {
       `| Độ trễ truyền thừa (trung vị, ngày) | ${v(k.propagation_lag_days_median)} |`,
       `| Port: bắt đầu · đã trôi (ngày) | ${v(k.port_started_at)} · ${v(k.port_elapsed_days)} |`,
       `| Nghiệm thu thay thế (SR) | ${k.acceptance ? `${k.acceptance.verified}/${k.acceptance.total} verified có biên nhận lượt chạy${k.acceptance.claimed_verified > k.acceptance.verified ? ` (${k.acceptance.claimed_verified} tự ghi)` : ''} · cutover ${v(k.acceptance.cutover_seconds)} s` : 'UNKNOWN'} |`,
+      `| Tương đương nguồn (chức năng nhỏ nhất) | ${k.parity ? `${k.parity.done}/${k.parity.total} có test (${Math.round((k.parity.done / k.parity.total) * 1000) / 10}%) · đã chạy ${k.parity.ran} · có Silk ${k.parity.silk} · mốc ${k.parity.baseline} · biên nhận ${k.parity.run_id ?? '—'}: ${k.parity.proof}` : 'UNKNOWN'} |`,
       `| Thời gian / token AI (quan sát, gán theo phiên) | ${k.ai ? `${k.ai.sessions} phiên · ${k.ai.total_tokens} token (không cache ${k.ai.uncached_tokens}, output ${k.ai.output_tokens}) · ${k.ai.wall_seconds} s · đến ${k.ai.measured_through} · ${k.ai.source}` : 'UNKNOWN (chưa có số đo ở opensilk-benchmarks observations/)'} |`, '');
     const evs = r.pillars.flatMap((x) => x.evidence.map((e) => `- ${x.vi}: ${e}`));
     if (evs.length) out.push('Bằng chứng:', '', ...evs, '');

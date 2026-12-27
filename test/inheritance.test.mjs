@@ -159,3 +159,21 @@ test('maturity nhận sổ bằng chứng đã commit (docs/trust/bien-nhan) c�
     assert.deepEqual(pos.filter((x) => x === '--evidence').length, 1, 'open-pos không có sổ ⇒ chỉ sổ của đích');
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('tương đương nguồn: đọc kiot_pos_parity_summary@1; biên nhận last_run không có ⇒ ghi lý do, không giả là PASS', () => {
+  const { root, dirs } = lab();
+  try {
+    const d = dirs['open-kiot'];
+    mkdirSync(join(d, 'docs/nghiem-thu'), { recursive: true });
+    writeFileSync(join(d, 'docs/nghiem-thu/pos-parity-summary.json'), JSON.stringify({ schema: 'kiot_pos_parity_summary@1', baseline: { repo: 'hoanganh8389/open-pos', sha: '104b3075' }, last_run: { run_id: '20261227T031239667Z-2cd3ffdf816d2c15' }, overall: { total: 1351, done: 25, ran: 25, silk: 14, dropped: 0 } }));
+    execFileSync('git', ['-C', d, 'add', '-A'], { stdio: 'ignore' }); execFileSync('git', ['-C', d, 'commit', '-q', '-m', 'p'], { stdio: 'ignore' });
+    const r = measurePair(PAIR, dirs, { platform: '/p', runJson: maturityOf(false) });
+    assert.equal(r.kpi.parity.total, 1351);
+    assert.equal(r.kpi.parity.done, 25);
+    assert.equal(r.kpi.parity.proof, 'NO_RECEIPT');
+    assert.match(inheritanceMarkdown({ pairs: [r] }), /25\/1351 có test \(1\.9%\).*NO_RECEIPT/);
+    writeFileSync(join(d, 'docs/nghiem-thu/pos-parity-summary.json'), JSON.stringify({ schema: 'khac@1', overall: { total: 5 } }));
+    execFileSync('git', ['-C', d, 'commit', '-qam', 'q'], { stdio: 'ignore' });
+    assert.equal(measurePair(PAIR, dirs, { platform: '/p', runJson: maturityOf(false) }).kpi.parity, null);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
