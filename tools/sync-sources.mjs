@@ -22,6 +22,7 @@ import { writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, readFileSy
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { p, isMain } from './lib.mjs';
+import { aliasesOf, canonicalName, canonicalRef } from './repo-alias.mjs'; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 export const OWNER = 'hoanganh8389';
 // [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 Q-R0-8 — open-pos là nguồn chính thức (chủ đồng ý 26/12); chỉ mục open-pos có từ open-pos#305
@@ -103,7 +104,7 @@ export function snapshot({ dirs, ref = 'origin/main', publisher = 'bizcity-platf
         const hashOk = Boolean(b) && b.length === f.size && createHash('sha256').update(b).digest('hex') === f.sha256;
         if (!b) continue;
         const j = JSON.parse(b.toString('utf8'));
-        const repo = f.path.replace(/^library\/_silk\//, '').replace(/\.json$/, '');
+        const repo = canonicalName(f.path.replace(/^library\/_silk\//, '').replace(/\.json$/, '')); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — tệp mang tên bí danh vẫn về khoá chuẩn
         for (const it of j.items || []) {
           out.published_silks.push({
             ref: `${OWNER}/${repo}:${it.id}`, repo: `${OWNER}/${repo}`, id: it.id, title: it.title ?? null, intent: it.intent ?? null,
@@ -114,6 +115,9 @@ export function snapshot({ dirs, ref = 'origin/main', publisher = 'bizcity-platf
         }
       }
       out.published_silks.sort((a, b) => a.ref.localeCompare(b.ref));
+      // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — một ref một mục: hai tệp (tên cũ + tên mới) cùng ra một Silk là lỗi công bố, báo ra chứ không nhân đôi
+      const dup = out.published_silks.filter((x, i, a) => i > 0 && a[i - 1].ref === x.ref).map((x) => x.ref);
+      if (dup.length) throw new Error(`Silk trùng ref sau khi gộp bí danh: ${[...new Set(dup)].join(', ')}`);
     }
   }
   const silkProps = {};
@@ -155,7 +159,7 @@ export function codeRefs(dirs, ref, pagesDir = p('trang')) {
   }
   return [...refs].sort().map((r) => {
     const [full, path] = [r.slice(0, r.indexOf(':')), r.slice(r.indexOf(':') + 1)];
-    const name = full.split('/')[1]; const dir = dirs[name];
+    const name = canonicalName(full.split('/')[1]); const dir = dirs[name]; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
     if (!dir || full.split('/')[0] !== OWNER || path.includes('..')) return { ref: r, commit: null, exists: null };
     let exists = false;
     try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${ref}:${path}`], { stdio: 'ignore' }); exists = true; } catch { exists = false; }
@@ -168,10 +172,11 @@ export function resolveDirs(root, overrides = []) {
   const dirs = {};
   // [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 — opensilk-benchmarks: chỉ đọc số đo quan sát (token / thời gian AI) cho scoreboard kế thừa, không phải nguồn Silk
   for (const name of ['bizcity-platform', 'open-ba', 'opensilk-benchmarks', ...SOURCE_REPOS]) {
-    for (const cand of [name, `${name}-main`]) if (root && existsSync(join(root, cand, '.git'))) { dirs[name] = resolve(root, cand); break; }
+    // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — bản checkout đặt tên mới (open-backend) vẫn là nguồn của khoá chuẩn open-silk
+    for (const cand of [name, `${name}-main`, ...aliasesOf(name).flatMap((a) => [a, `${a}-main`])]) if (root && existsSync(join(root, cand, '.git'))) { dirs[name] = resolve(root, cand); break; }
   }
   // [2026-12-26 11:51 PM Johnny Chu - Chu Hoàng Anh] UIS-1 — đường dẫn tuyệt đối: công cụ con chạy với cwd là repo khác, --sources ../src tương đối làm mọi số đo maturity / loop / failure ledger thành null
-  for (const o of overrides) { const [k, v] = o.split('='); if (k && v) dirs[k] = resolve(v); }
+  for (const o of overrides) { const [k, v] = o.split('='); if (k && v) dirs[canonicalName(k)] = resolve(v); } // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — --src open-backend=… ⇒ dirs['open-silk']
   return dirs;
 }
 

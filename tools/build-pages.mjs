@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { p, readTsv, readJson, isMain, playbooks } from './lib.mjs';
+import { canonicalRef, canonicalSlug } from './repo-alias.mjs'; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 import { checkSource } from './pages.mjs';
 
 export const PAGE_SCHEMA = 'open_ba_page@1';
@@ -34,12 +35,13 @@ export const BASIS_LABEL = {
   template: { vi: 'Theo tài liệu mẫu', en: 'From the sample document' },
 };
 
-const splitRef = (ref) => { const i = ref.indexOf(':'); return { repo: ref.slice(0, i), id: ref.slice(i + 1) }; };
+// [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — repo của ref luôn theo khoá chuẩn: trang ghi open-backend:… tra đúng index / bản công bố của open-silk
+const splitRef = (ref) => { const i = ref.indexOf(':'); return { repo: canonicalSlug(ref.slice(0, i)), id: ref.slice(i + 1) }; };
 
 /** Ngữ cảnh tra từ snapshot: Silk đã công bố, trạng thái nguồn khai theo repo, con trỏ mã. */
 export function contextFrom(snap) {
-  const published = new Map((snap?.published_silks ?? []).filter((s) => s.hash_ok).map((s) => [s.ref, s]));
-  const indexes = new Map((snap?.source_indexes ?? []).map((s) => [s.repo, s]));
+  const published = new Map((snap?.published_silks ?? []).filter((s) => s.hash_ok).map((s) => [canonicalRef(s.ref), s])); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
+  const indexes = new Map((snap?.source_indexes ?? []).map((s) => [canonicalSlug(s.repo), s]));
   const codes = new Map((snap?.code_refs ?? []).map((c) => [c.ref, c]));
   const signed = snap?.publisher?.signature_state === 'VERIFIED';
   return { published: signed ? published : new Map(), indexes, codes };
@@ -71,10 +73,10 @@ export function deriveStatus(evidence, ctx) {
 
 /** Silk của trang: chỉ Silk đã công bố kèm đồng ý mới mang tên, ý định, link. Silk khác chỉ còn con trỏ. */
 function silkOf(s, ctx) {
-  const { repo, id } = splitRef(s.ref);
-  const pub = ctx.published.get(s.ref);
+  const { repo, id } = splitRef(s.ref); const ref = canonicalRef(s.ref); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
+  const pub = ctx.published.get(ref);
   const d = ctx.indexes.get(repo)?.declared?.[id] ?? null;
-  const base = { ref: s.ref, repo, id, role: s.role, public: Boolean(pub), version_source: d?.version ?? null };
+  const base = { ref, repo, id, role: s.role, public: Boolean(pub), version_source: d?.version ?? null };
   if (!pub) return base;
   return {
     ...base, title: pub.title, intent: pub.intent, version_published: pub.version, url: pub.url, consent: pub.consent,
@@ -84,7 +86,7 @@ function silkOf(s, ctx) {
 
 const ruleOf = (r, silks) => {
   const [ref, rule] = r.split('#');
-  return { ref, rule, public: silks.find((s) => s.ref === ref)?.public ?? false };
+  return { ref: canonicalRef(ref), rule, public: silks.find((s) => s.ref === canonicalRef(ref))?.public ?? false }; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 };
 
 export function buildPage(src, { ctx, domain, sourceBytes, snap }) {
@@ -130,7 +132,7 @@ export function buildPage(src, { ctx, domain, sourceBytes, snap }) {
 const slugId = (s) => s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'silk';
 export function buildDistilled(topic, refs, { ctx, domain, snap, mapBytes }) {
   const silks = refs.map((ref) => {
-    const pub = ctx.published.get(ref); const { repo, id } = splitRef(ref);
+    const pub = ctx.published.get(canonicalRef(ref)); const { repo, id } = splitRef(ref); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
     return silkOf({ ref, role: pub ? pub.title : `Silk ${id} của ${repo.split('/')[1]}` }, ctx);
   });
   const [dom, slug] = topic.split('.');

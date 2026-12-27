@@ -5,6 +5,7 @@
 // [2026-12-22 01:26 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-INIT — bản đồ 20 nhóm × 6 chủ đề
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { p, readTsv, readJson, playbooks, isMain } from './lib.mjs';
+import { canonicalRef } from './repo-alias.mjs'; // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4
 
 const STATUS_ORDER = ['backlog', 'mapped', 'draft-playbook', 'reviewed'];
 
@@ -40,8 +41,8 @@ export function buildCatalog() {
     const t = topics.get(m.topic);
     if (!t) { errors.push(`silk-map.tsv:${m._line} chủ đề không có: ${m.topic}`); continue; }
     if (!/^[\w.-]+\/[\w.-]+:[\w.-]+$/.test(m.silk_ref)) errors.push(`silk-map.tsv:${m._line} silk_ref sai khuôn owner/repo:id`);
-    const s = silkByRef.get(m.silk_ref);
-    t.silks.push({ ref: m.silk_ref, published: Boolean(s), title: s?.title ?? null, verification: s?.verification ?? null, url: s?.url ?? null });
+    const ref = canonicalRef(m.silk_ref); const s = silkByRef.get(ref); // [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 — silk-map ghi open-backend:… vẫn khớp Silk đã công bố của open-silk
+    t.silks.push({ ref, published: Boolean(s), title: s?.title ?? null, verification: s?.verification ?? null, url: s?.url ?? null });
   }
   for (const pb of pbs) {
     const t = pb.meta && topics.get(pb.meta.topic);

@@ -2,6 +2,9 @@
 
 ## Chưa phát hành
 
+<!-- [2026-12-27 10:38 PM Johnny Chu - Chu Hoàng Anh] OBM-G4 -->
+- Bí danh repo cho đợt đổi tên `hoanganh8389/open-silk` → `open-backend` (opensilk-growth `docs/OPEN-BACKEND-MIGRATION.md` §6, cổng G4): `config/repo-aliases.json` (cùng nội dung với `bizcity-platform/schema/repo-alias/repo-aliases.json`; test so khi có bản sao Platform) đọc qua `tools/repo-alias.mjs`. Tra (`npm run search`), `sync-sources` (thư mục checkout `open-backend`, `--src open-backend=…`, tệp `_silk/`, `code_refs`), `build-catalog`, `build-pages`, `pages` coi `open-backend` là `open-silk`: cùng mục, không ref hay tệp thứ hai; snapshot báo lỗi nếu hai tệp cùng ra một Silk. Khoá chuẩn `open-silk`, Silk ID, `library/` và lịch sử không đổi. Test: `test/repo-alias.test.mjs` (6 ca).
+
 <!-- [2026-12-25 10:25 PM Johnny Chu - Chu Hoàng Anh] OPEN-BA-PAGES chắt từ Silk -->
 - Trang chắt từ Silk (chủ chốt 2026-12-25): mỗi chủ đề có Silk trong `catalog/silk-map.tsv` mà chưa có `trang/` được dựng thành trang `origin: "silk"`, chỉ mang con trỏ Silk và trạng thái suy từ bằng chứng. 25 / 120 chủ đề có trang (1 viết tay, 24 chắt), 10 trong số đó có Silk đã công bố. Plugin cần bản đọc được `origin` (tracking-open-library 0.24.0). 95 chủ đề không có Silk ở `catalog/SILK-BACKLOG.md` (sinh, `--check`). Hợp đồng: `docs/OPEN-BA-PAGE-v1.md` mục 4.4.
 
