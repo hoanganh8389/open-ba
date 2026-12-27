@@ -78,6 +78,30 @@ export function silkLinks(index, targetRepo) {
 }
 
 /** Đo một cặp. dirs: tên repo → thư mục đã checkout đúng `ref`. */
+// [2026-12-27 10:34 AM Johnny Chu - Chu Hoàng Anh] UIS-1 — mẫu số Native Intake: từng PR đã merge vào đích, silk.mjs gate (Platform, một định nghĩa "PR nghiệp vụ") cho cờ business;
+//   tử = PR nghiệp vụ có commit biên nhận intake (chỉ chạm docs/, có docs/silk/intake/<việc>.json) đứng TRƯỚC commit mã đầu tiên của PR. gate không chạy được ⇒ null (UNKNOWN), không đoán.
+export function intakeByPr(tgt, ref, { platform, runJson }) {
+  if (!platform || !runJson) return null;
+  const rows = (git(tgt, ['log', '--merges', '--grep=Merge pull request', '--format=%H%x09%P%x09%s%x09%cI', ref]) ?? '').split('\n').filter(Boolean);
+  const out = [];
+  for (const row of rows) {
+    const [sha, parents, subject, at] = row.split('\t'); const [p1, p2] = parents.split(' ');
+    if (!p2 || /from [^\s/]+\/((dev|main|master)$|sync\/)/.test(subject)) continue;
+    const g = runJson(process.execPath, [join(platform, 'tools', 'silk.mjs'), 'gate', '--repo', tgt, '--base', p1, '--head', p2, '--json'], platform);
+    if (!g || typeof g.business !== 'boolean') return null;
+    if (!g.business) continue;
+    const commits = (git(tgt, ['rev-list', '--reverse', '--topo-order', `${p1}..${p2}`]) ?? '').split('\n').filter(Boolean);
+    let receipt = -1, code = -1;
+    commits.forEach((c, i) => {
+      const files = (git(tgt, ['diff-tree', '--no-commit-id', '--name-only', '-r', c]) ?? '').split('\n').filter(Boolean);
+      if (receipt < 0 && files.length && files.every((x) => x.startsWith('docs/')) && files.some((x) => /^docs\/silk\/intake\/[^/]+\.json$/.test(x) && !/\.(scaffold|evolve)\./.test(x))) receipt = i;
+      if (code < 0 && files.some((x) => !x.startsWith('docs/'))) code = i;
+    });
+    out.push({ pr: Number(/#(\d+)/.exec(subject)?.[1]) || null, merge: sha.slice(0, 7), at, pre_code: receipt >= 0 && (code < 0 || receipt < code) });
+  }
+  return out.reverse();
+}
+
 export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = Date.now(), runJson = null } = {}) {
   const tgt = dirs[pair.target];
   const T = `${OWNER}/${pair.target}`;
@@ -110,6 +134,9 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
     const ids = [...(r?.initial_decision?.ids ?? []), ...(r?.asset_decisions ?? []).map((a) => a.ref ?? a.id)];
     return { path, task: r?.task_id ?? null, decision: r?.initial_decision?.decision ?? null, cross_repo_ids: ids.filter((x) => String(x).includes(':')), alone: !!added && files.every((f) => f.startsWith('docs/')), at: added?.[1] ?? null, commit: added?.[0]?.slice(0, 7) ?? null };
   });
+  const prAll = intakeByPr(tgt, ref, { platform, runJson });
+  const firstReceipt = receipts.map((x) => x.at).filter(Boolean).sort()[0] ?? null;
+  const prIntake = prAll ? { all: prAll, from: firstReceipt, since: firstReceipt ? prAll.filter((x) => x.at >= firstReceipt) : [] } : null;
   // 7. Liên tục: sợi đích liên kết sợi nguồn — đích sửa sau lần đổi cuối của nguồn ⇒ FRESH; ngược lại STALE
   const flows = [];
   for (const s of links) for (const l of s.links) {
@@ -164,7 +191,7 @@ export function measurePair(pair, dirs, { ref = 'HEAD', platform = null, now = D
     pillar(P.business_silk, { num: inherited('business'), den: kindOf('business').length, formula: 'Business Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Business Silk của đích', source: 'docs/silk/index.json › relations + silk maturity --with', note: inherited('business') ? '' : mappedNote('business'), pass: (r) => r >= 0.5, evidence: kindOf('business').filter((s) => s.links.length).map((s) => `${ev(s.path)} → ${s.links.map((l) => l.ref).join(', ')}`) }),
     pillar(P.trust_silk, { num: inherited('trust'), den: kindOf('trust').length, formula: 'Trust Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Trust Silk của đích', source: 'docs/silk/index.json › relations + silk maturity --with', pass: (r) => r >= 0.5, note: kindOf('trust').length ? '' : 'đích chưa có Trust Silk' }),
     pillar(P.contract, { num: lockOk === null ? null : lockOk ? 1 : 0, den: lockOk === null ? null : 1, formula: 'opensilk.lock.json = mọi ghim lõi trong package.json', source: 'opensilk.lock.json, package.json', pass: (r) => r === 1, evidence: [ev('opensilk.lock.json')], note: `lock ${lock?.version ?? 'UNKNOWN'} · ghim ${pinVersions.join(', ') || 'UNKNOWN'} · open-silk mới nhất ${silkTag ?? 'UNKNOWN'}` }),
-    pillar(P.native_intake, { num: receipts.filter((r) => r.alone).length, den: null, formula: 'PR nghiệp vụ có biên nhận intake commit trước mã ÷ PR nghiệp vụ (silk.gate)', source: 'docs/silk/intake/*.json + Git', pass: (r) => r >= 0.8, evidence: receipts.map((r) => `${ev(r.path)} (${r.decision}, commit ${r.commit}${r.alone ? ', riêng' : ''})`), note: 'mẫu số = PR nghiệp vụ, cần chạy silk.gate --shadow trên PR thật; chưa nối' }),
+    pillar(P.native_intake, { num: prIntake ? prIntake.since.filter((x) => x.pre_code).length : receipts.filter((r) => r.alone).length, den: prIntake ? prIntake.since.length : null, formula: 'PR nghiệp vụ có biên nhận intake commit trước mã ÷ PR nghiệp vụ (silk.gate)', source: 'docs/silk/intake/*.json + Git', pass: (r) => r >= 0.8, evidence: receipts.map((r) => `${ev(r.path)} (${r.decision}, commit ${r.commit}${r.alone ? ', riêng' : ''})`), note: prIntake ? `PR nghiệp vụ từ biên nhận đầu tiên (${prIntake.from ?? '—'}); tính từ đầu port: ${prIntake.all.filter((x) => x.pre_code).length}/${prIntake.all.length}` : 'chưa chạy được silk.gate trên PR (cần Platform)' }),
     pillar(P.continuous, { num: known.filter((f) => f.state === 'FRESH').length, den: known.length, formula: 'liên kết sợi đích → nguồn đang FRESH (đích sửa sau lần đổi cuối của nguồn) ÷ liên kết đọc được', source: 'Git của repo nguồn và đích', pass: (r) => r === 1, evidence: flows.map((f) => `${f.target_silk} → ${f.source}: ${f.state}${f.lag_days !== undefined ? ` (${f.lag_days} ngày)` : ''}`) }),
     pillar(P.three_less, { num: reuse.proven, den: reuse.uses, formula: 'dùng lại xuyên repo đã chứng minh (M4 proven_cross_repo) ÷ dùng lại xuyên repo có biên nhận', source: 'bizcity-platform silk.mjs maturity --with', pass: (r) => r >= 0.8, evidence: Object.entries(reuse.by_source).filter(([, v]) => v?.declared?.length).map(([k, v]) => `${k}: ${v.declared.join('; ')} (tự khai, không tính)`), note: reuse.uses === 0 ? 'chưa có biên nhận dùng lại xuyên repo nào' : '' }),
   ];

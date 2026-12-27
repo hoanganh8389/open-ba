@@ -86,8 +86,10 @@ export function measure({ sources = null } = {}) {
   const seamless = sources ? measureSeamless('open-kiot', dirs) : null;
   const idx = snap.source_indexes.filter((s) => s.status === 'OK');
   const idxKnown = idx.length === SOURCE_REPOS.length;
-  const business = idxKnown ? idx.reduce((a, s) => a + s.kinds.business, 0) : null;
-  const trust = idxKnown ? idx.reduce((a, s) => a + s.kinds.trust, 0) : null;
+  // [2026-12-27 10:38 AM Johnny Chu - Chu Hoàng Anh] UIS-1 — snapshot (đã ký, chờ chủ) có thể chưa có repo nguồn mới (open-pos): khi đó đếm từ silk maturity của từng repo nguồn (đọc cùng chỉ mục Silk), có ghi nguồn
+  const business = idxKnown ? idx.reduce((a, s) => a + s.kinds.business, 0) : sumMat('business');
+  const trust = idxKnown ? idx.reduce((a, s) => a + s.kinds.trust, 0) : sumMat('trust');
+  const indexSource = idxKnown ? 'upstream-snapshot' : (business === null ? null : 'silk maturity (snapshot thiếu repo nguồn)');
   const ageDays = snap.publisher?.generated_at ? Math.floor((Date.now() - Date.parse(snap.publisher.generated_at)) / 86400000) : null;
 
   return {
@@ -96,7 +98,7 @@ export function measure({ sources = null } = {}) {
     topics: { slots: t.length, covered: t.filter(covered).length, by_status: cat.totals.by_status, coverage_pct: pct(t.filter(covered).length, t.length),
       p0: P0.length, p0_reviewed: P0.filter((x) => x.status === 'reviewed').length },
     silks: {
-      source_index_business: business, source_index_trust: trust,
+      source_index_business: business, source_index_trust: trust, source_index_from: indexSource,
       source_index_by_repo: Object.fromEntries(snap.source_indexes.map((s) => [s.repo, s.status === 'OK' ? { items: s.items, ...s.kinds, verification_declared: s.verification_declared, commit: s.commit } : s.status])),
       published_with_consent: snap.published_silks.length,
       published_hash_ok: snap.published_silks.filter((x) => x.hash_ok).length,
