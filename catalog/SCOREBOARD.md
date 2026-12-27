@@ -7,11 +7,11 @@
 | | Hôm nay | So với lần đo trước |
 |---|---:|---:|
 | Mục tiêu | Hàng ngàn tình huống nghiệp vụ | mục tiêu, chưa đạt |
-| Business Silk ở các repo nghiệp vụ | UNKNOWN | UNKNOWN |
-| Trust Silk ở các repo | UNKNOWN | UNKNOWN |
+| Business Silk ở các repo nghiệp vụ | 33 | +4 |
+| Trust Silk ở các repo | 32 | 0 |
 | Đã công bố kèm đồng ý, thư viện có ký | 13 (chữ ký VERIFIED) | 0 |
 | Đã kiểm chứng bằng bằng chứng (M2+) | 0 | 0 |
-| Bài học trong Failure Ledger (open-silk) | 227 | +1 |
+| Bài học trong Failure Ledger (open-silk) | 228 | +2 |
 | Bài học đã nối Silk, có trong chỉ mục này | 11 | 0 |
 | Bài học đã chứng minh đỏ/xanh (LL3) | 11 | 0 |
 | Vòng học sau LL3: biên nhận chạy · công bố · dùng lại · thích nghi | LL4 0 · LL5 0 · LL6 0 · LL7 0 | |
@@ -27,12 +27,12 @@ Số "có" và số "đã kiểm chứng" cố ý tách hai dòng: một Silk ch
 | open-ketoan | 28 | 27 | 1 | 28 | 0 | 0 | 0 | 0 | 0 |
 | open-silk | 31 | 1 | 30 | 31 | 0 | 0 | 0 | 0 | 0 |
 | open-cake | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| open-kiot | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| open-kiot | 5 | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
 | open-pos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Failure Ledger (open-silk `kiem-loi-da-gap.mjs --tang-truong`)
 
-227 mã bài học; đã sửa có test 155/167; verified 9/203 (commit e52271f78e).
+228 mã bài học; đã sửa có test 157/168; verified 9/204 (commit f9395de118).
 
 ## Vòng học (Failure Ledger → test → Silk → Open BA)
 
@@ -40,7 +40,7 @@ Số "có" và số "đã kiểm chứng" cố ý tách hai dòng: một Silk ch
 
 ### Các đoạn của vòng học (bizcity-platform `silk.mjs loop`, Silk Thread §1c)
 
-11 bài học; đạt tới LL1 11 · LL2 11 · LL3 11 · LL4 0 · LL5 0 · LL6 0 · LL7 0 (đo ở open-silk `e52271f78e`, open-ketoan `6de919e24b`, open-cake `3b254a02f8`, open-kiot `c1e3a50a9b`, open-pos `104b3075b3`).
+11 bài học; đạt tới LL1 11 · LL2 11 · LL3 11 · LL4 0 · LL5 0 · LL6 0 · LL7 0 (đo ở open-silk `f9395de118`, open-ketoan `0ba6822f1c`, open-cake `3b254a02f8`, open-kiot `48dfbe7224`, open-pos `104b3075b3`).
 
 | Bài học | Đoạn | Đoạn kế | Chặn bởi |
 |---|---|---|---|
@@ -64,18 +64,18 @@ Nơi công bố hoanganh8389/bizcity-platform, thế hệ 42, chữ ký VERIFIED
 
 <!-- [2026-12-26 11:05 PM Johnny Chu - Chu Hoàng Anh] UIS-1 -->
 
-### hoanganh8389/open-kiot ← hoanganh8389/open-pos, hoanganh8389/open-ketoan, hoanganh8389/open-silk @ `c1e3a50`
+### hoanganh8389/open-kiot ← hoanganh8389/open-pos, hoanganh8389/open-ketoan, hoanganh8389/open-silk @ `48dfbe7`
 
-Điểm: **UNKNOWN** / 100 — đã đo 50 / 100 trọng số, được 33 điểm. Trụ thiếu mẫu số ghi UNKNOWN, không cộng.
+Điểm: **UNKNOWN** / 100 — đã đo 60 / 100 trọng số, được 43 điểm. Trụ thiếu mẫu số ghi UNKNOWN, không cộng.
 
 | Trụ | Trọng số | Tử / mẫu | Điểm | PASS | Công thức · nguồn | Ghi chú |
 |---|---:|---|---:|---|---|---|
 | Kế thừa framework | 15 | 13 / 15 | 13 | PASS | hàng CAPABILITY-MAP quyết REUSE / ADAPT ÷ hàng đã quyết · docs/CAPABILITY-MAP.md cột "Quyết định" |  |
 | Dùng lại mã & UI | 15 | 0 / UNKNOWN | UNKNOWN | UNKNOWN | ký hiệu nguồn được gọi ÷ ký hiệu đích có thể dùng lại · library/_uses/open-kiot/ (bizcity_library_uses@1) | mẫu số chưa có nguồn đo; bản library-use cũ hơn HEAD đích |
-| Kế thừa Business Silk | 15 | 0 / 3 | 0 | chưa | Business Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Business Silk của đích · docs/silk/index.json › relations + silk maturity --with | 1 sợi đã map (tự khai: retail.line-money), chưa có lượt dùng lại chứng minh |
+| Kế thừa Business Silk | 15 | 0 / 5 | 0 | chưa | Business Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Business Silk của đích · docs/silk/index.json › relations + silk maturity --with | 1 sợi đã map (tự khai: retail.line-money), chưa có lượt dùng lại chứng minh |
 | Kế thừa Trust Silk | 15 | 0 / 0 | UNKNOWN | UNKNOWN | Trust Silk của đích kế thừa sợi repo khác có chứng minh (M4 proven_cross_repo) ÷ Trust Silk của đích · docs/silk/index.json › relations + silk maturity --with | đích chưa có Trust Silk |
 | Tương thích hợp đồng | 10 | 1 / 1 | 10 | PASS | opensilk.lock.json = mọi ghim lõi trong package.json · opensilk.lock.json, package.json | lock 0.9.15 · ghim 0.9.15 · open-silk mới nhất v0.9.15 |
-| Native Contributor Intake | 10 | 8 / UNKNOWN | UNKNOWN | UNKNOWN | PR nghiệp vụ có biên nhận intake commit trước mã ÷ PR nghiệp vụ (silk.gate) · docs/silk/intake/*.json + Git | mẫu số = PR nghiệp vụ, cần chạy silk.gate --shadow trên PR thật; chưa nối |
+| Native Contributor Intake | 10 | 5 / 5 | 10 | PASS | PR nghiệp vụ có biên nhận intake commit trước mã ÷ PR nghiệp vụ (silk.gate) · docs/silk/intake/*.json + Git | PR nghiệp vụ từ biên nhận đầu tiên (2026-12-26T22:49:23+07:00); tính từ đầu port: 5/9 |
 | Kế thừa liên tục | 10 | 1 / 1 | 10 | PASS | liên kết sợi đích → nguồn đang FRESH (đích sửa sau lần đổi cuối của nguồn) ÷ liên kết đọc được · Git của repo nguồn và đích |  |
 | Three Less | 10 | 0 / 0 | UNKNOWN | UNKNOWN | dùng lại xuyên repo đã chứng minh (M4 proven_cross_repo) ÷ dùng lại xuyên repo có biên nhận · bizcity-platform silk.mjs maturity --with | chưa có biên nhận dùng lại xuyên repo nào |
 
@@ -84,37 +84,44 @@ Nơi công bố hoanganh8389/bizcity-platform, thế hệ 42, chữ ký VERIFIED
 | Tài sản có thể kế thừa (sợi ở repo nguồn) | 59 |
 | Đã map sang đích (liên kết sợi) | 1 |
 | Đã kế thừa và kiểm chứng (M4 xuyên repo) | 0 |
-| Biên nhận intake ở đích · có id xuyên repo | 8 · 0 |
+| Biên nhận intake ở đích · có id xuyên repo | 13 · 0 |
 | Liên kết STALE | 0 |
 | Độ trễ truyền thừa (trung vị, ngày) | 6.9 |
 | Port: bắt đầu · đã trôi (ngày) | 2026-12-01T21:33:53+07:00 · 25 |
-| Nghiệm thu thay thế (SR) | 0/8 verified · cutover UNKNOWN s |
-| Thời gian / token AI (quan sát, gán theo phiên) | 2 phiên · 316156262 token (không cache 7471005, output 890196) · 12037 s · đến 2026-12-26T16:40:10.328Z · hoanganh8389/opensilk-benchmarks@2e7f85d:observations/open-kiot-port.json |
+| Nghiệm thu thay thế (SR) | 0/8 verified có biên nhận lượt chạy · cutover UNKNOWN s |
+| Tương đương nguồn (chức năng nhỏ nhất) | 25/1351 có test (1.9%) · đã chạy 25 · có Silk 14 · mốc hoanganh8389/open-pos@104b3075 · biên nhận 20261227T031239667Z-2cd3ffdf816d2c15: PASS |
+| Thời gian / token AI (quan sát, gán theo phiên) | 2 phiên · 372949255 token (không cache 8178039, output 1007600) · 14614 s · đến 2026-12-26T17:01:36.307Z · hoanganh8389/opensilk-benchmarks@8c607ad:observations/open-kiot-port.json |
 
 Bằng chứng:
 
-- Kế thừa framework: hoanganh8389/open-kiot@c1e3a50:docs/CAPABILITY-MAP.md
+- Kế thừa framework: hoanganh8389/open-kiot@48dfbe7:docs/CAPABILITY-MAP.md
 - Dùng lại mã & UI: hoanganh8389/open-kiot@933b564 (library-use 2026-12-11T06:29:16Z)
-- Kế thừa Business Silk: hoanganh8389/open-kiot@c1e3a50:docs/silk/retail.line-money.silk.md → hoanganh8389/open-ketoan:sales.pos-line-money
-- Tương thích hợp đồng: hoanganh8389/open-kiot@c1e3a50:opensilk.lock.json
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/R0-MONEY.json (EVOLVE, commit 562bbe3, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K1.json (NO-OP, commit 0364c77, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K3.json (CREATE, commit 887d18f, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K3.scaffold.retail.counter-scope.json (null, commit 6e4e5aa, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K4.json (CREATE, commit d08d23b, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K4.scaffold.retail.store-cutover.json (null, commit 674aca6, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K4B.evolve.retail.store-cutover.json (null, commit 3ee44f1, riêng)
-- Native Contributor Intake: hoanganh8389/open-kiot@c1e3a50:docs/silk/intake/SR-K4B.json (EVOLVE, commit 7cde931, riêng)
+- Kế thừa Business Silk: hoanganh8389/open-kiot@48dfbe7:docs/silk/retail.line-money.silk.md → hoanganh8389/open-ketoan:sales.pos-line-money
+- Tương thích hợp đồng: hoanganh8389/open-kiot@48dfbe7:opensilk.lock.json
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/POS-CA.json (CREATE, commit 25fea53, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/POS-CA.scaffold.retail.shift-cash.json (null, commit 7866331, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/R0-MONEY.json (EVOLVE, commit 562bbe3, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K1.json (NO-OP, commit 0364c77, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K1B.json (NO-OP, commit f0f4420, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K2A.json (CREATE, commit d1aefca, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K2A.scaffold.identity.erp-authority-axis.json (null, commit a0a2400, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K3.json (CREATE, commit 887d18f, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K3.scaffold.retail.counter-scope.json (null, commit 6e4e5aa, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K4.json (CREATE, commit d08d23b, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K4.scaffold.retail.store-cutover.json (null, commit 674aca6, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K4B.evolve.retail.store-cutover.json (null, commit 3ee44f1, riêng)
+- Native Contributor Intake: hoanganh8389/open-kiot@48dfbe7:docs/silk/intake/SR-K4B.json (EVOLVE, commit 7cde931, riêng)
 - Kế thừa liên tục: retail.line-money → hoanganh8389/open-ketoan:sales.pos-line-money: FRESH (6.9 ngày)
+- Three Less: open-ketoan: sales.pos-line-money ← hoanganh8389/open-kiot:retail.line-money (tự khai, không tính)
 
 
 ## Native Integration & Seamlessness Scoreboard
 
 <!-- [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] NIS-1 — Configure Once, Use Everywhere: bảy nguyên tắc One X (kiểm tĩnh) + bảy nghiệm thu NI-AT-1…7 -->
 
-### hoanganh8389/open-kiot @ `c1e3a50`
+### hoanganh8389/open-kiot @ `48dfbe7`
 
-Nguyên tắc One X: **5 / 5** PASS (2 REVIEW không tính). Nghiệm thu bắt buộc: **0 / 7** verified.
+Nguyên tắc One X: **5 / 5** PASS (2 REVIEW không tính). Nghiệm thu bắt buộc: **0 / 7** verified có biên nhận lượt chạy.
 
 | Nguyên tắc | Trạng thái | Lý do |
 |---|---|---|
@@ -126,17 +133,17 @@ Nguyên tắc One X: **5 / 5** PASS (2 REVIEW không tính). Nghiệm thu bắt 
 | Một nguồn dữ liệu chủ | REVIEW | đích tự tạo bảng: kiot_gia, kiot_hang_ban, kiot_stock_balance, kiot_stock_move — cần ADR / người xét |
 | Một hạt nhân kế toán | PASS | không thấy bảng riêng (kiểm tĩnh) |
 
-| Nghiệm thu | Trạng thái | Ứng với | Lan truyền (s) | run_id |
-|---|---|---|---|---|
-| NI-AT-1 Tạo người dùng một lần, cấp quyền Kiot, đăng nhập và bán được | partial | SR-AC-1 | UNKNOWN | UNKNOWN |
-| NI-AT-2 Đổi phạm vi cửa hàng một lần là có hiệu lực | missing | SR-AC-2 | UNKNOWN | UNKNOWN |
-| NI-AT-3 Thu hồi một lần là bị chặn ở API | missing | SR-AC-3 | UNKNOWN | UNKNOWN |
-| NI-AT-4 Danh mục hàng lấy từ nguồn chính | missing | — | UNKNOWN | UNKNOWN |
-| NI-AT-5 Giao dịch Kiot hiện trong chứng từ và Store Day | missing | SR-AC-6 | UNKNOWN | UNKNOWN |
-| NI-AT-6 Ghi sổ qua Accounting Kernel đúng một lần (idempotency) | missing | SR-AC-6 | UNKNOWN | UNKNOWN |
-| NI-AT-7 Tắt Open POS, Kiot thay mà không cấu hình lại | missing | SR-AC-5 | UNKNOWN | UNKNOWN |
+| Nghiệm thu | Trạng thái | Ứng với | Lan truyền (s) | run_id | Biên nhận |
+|---|---|---|---|---|---|
+| NI-AT-1 Tạo người dùng một lần, cấp quyền Kiot, đăng nhập và bán được | partial | SR-AC-1 | UNKNOWN | 20261226T170407447Z-736f9893e025f490 | — |
+| NI-AT-2 Đổi phạm vi cửa hàng một lần là có hiệu lực | missing | SR-AC-2 | UNKNOWN | UNKNOWN | — |
+| NI-AT-3 Thu hồi một lần là bị chặn ở API | missing | SR-AC-3 | UNKNOWN | UNKNOWN | — |
+| NI-AT-4 Danh mục hàng lấy từ nguồn chính | missing | — | UNKNOWN | UNKNOWN | — |
+| NI-AT-5 Giao dịch Kiot hiện trong chứng từ và Store Day | missing | SR-AC-6 | UNKNOWN | UNKNOWN | — |
+| NI-AT-6 Ghi sổ qua Accounting Kernel đúng một lần (idempotency) | missing | SR-AC-6 | UNKNOWN | UNKNOWN | — |
+| NI-AT-7 Tắt Open POS, Kiot thay mà không cấu hình lại | missing | SR-AC-5 | UNKNOWN | UNKNOWN | — |
 
-Nguồn nghiệm thu: hoanganh8389/open-kiot@c1e3a50:docs/nghiem-thu/SR-ACCEPTANCE.json
+Nguồn nghiệm thu: hoanganh8389/open-kiot@48dfbe7:docs/nghiem-thu/SR-ACCEPTANCE.json
 
 
 ## Chỉ số chưa đo

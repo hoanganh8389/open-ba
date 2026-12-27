@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { frameworkFrom, inheritanceMarkdown, measurePair, PILLARS, tableRows } from '../tools/inheritance.mjs';
+import { frameworkFrom, inheritanceMarkdown, intakeByPr, measurePair, PILLARS, tableRows } from '../tools/inheritance.mjs';
 
 const MAP = `# Bản đồ\n\n| Năng lực | Quyết định | Lý do |\n|---|---|---|\n| server | REUSE | lõi |\n| quyền | REUSE <!-- dấu --> | |\n| bán | C | riêng |\n| hoàn | chưa quyết | |\n`;
 
@@ -175,5 +175,29 @@ test('tương đương nguồn: đọc kiot_pos_parity_summary@1; biên nhận l
     writeFileSync(join(d, 'docs/nghiem-thu/pos-parity-summary.json'), JSON.stringify({ schema: 'khac@1', overall: { total: 5 } }));
     execFileSync('git', ['-C', d, 'commit', '-qam', 'q'], { stdio: 'ignore' });
     assert.equal(measurePair(PAIR, dirs, { platform: '/p', runJson: maturityOf(false) }).kpi.parity, null);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('Native Intake theo PR: PR nghiệp vụ (gate) có biên nhận commit trước mã mới tính; gate không chạy ⇒ null', () => {
+  const root = mkdtempSync(join(tmpdir(), 'oba-pr-'));
+  try {
+    const { dir } = repo(root, 'open-kiot', { 'README.md': 'x' }, '2026-12-01T00:00:00Z');
+    const g = (...a) => execFileSync('git', ['-C', dir, ...a], { stdio: 'ignore' });
+    const put = (f, t) => { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), t); };
+    const pr = (n, steps) => {
+      g('checkout', '-q', '-b', `f${n}`, 'master');
+      for (const files of steps) { for (const [f, t] of Object.entries(files)) put(f, t); g('add', '-A'); g('commit', '-q', '-m', `s${n}`); }
+      g('checkout', '-q', 'master'); g('merge', '-q', '--no-ff', `f${n}`, '-m', `Merge pull request #${n} from o/f${n}`);
+    };
+    g('branch', '-M', 'master');
+    pr(1, [{ 'src/a.ts': '1' }]);
+    pr(2, [{ 'docs/silk/intake/T2.json': '{}' }, { 'src/a.ts': '2' }]);
+    pr(3, [{ 'src/a.ts': '3' }, { 'docs/silk/intake/T3.json': '{}' }]);
+    pr(4, [{ 'docs/x.md': 'y' }]);
+    const notBiz4 = (cmd, argv) => { const head = argv[argv.indexOf('--head') + 1]; const files = execFileSync('git', ['-C', dir, 'diff', '--name-only', `${argv[argv.indexOf('--base') + 1]}..${head}`], { encoding: 'utf8' }); return { business: /src\//.test(files) }; };
+    const rows = intakeByPr(dir, 'HEAD', { platform: '/p', runJson: notBiz4 });
+    assert.deepEqual(rows.map((r) => [r.pr, r.pre_code]), [[1, false], [2, true], [3, false]]);
+    assert.equal(intakeByPr(dir, 'HEAD', { platform: '/p', runJson: () => null }), null);
+    assert.equal(intakeByPr(dir, 'HEAD', {}), null);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
