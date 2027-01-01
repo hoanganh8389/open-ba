@@ -59,7 +59,7 @@ multi	Đa đơn vị và nội bộ	Multi-unit and intercompany	multi.intercompa
 multi	Đa đơn vị và nội bộ	Multi-unit and intercompany	multi.consolidation	Hợp nhất và loại trừ nội bộ	Consolidation and eliminations	hop nhat;loai tru noi bo;consolidation;elimination	1	1
 multi	Đa đơn vị và nội bộ	Multi-unit and intercompany	multi.scope	Phạm vi hạch toán, tách biệt đơn vị dữ liệu	Accounting scope versus tenant isolation	pham vi hach toan;tach biet don vi;tenant;accounting scope	1	0
 multi	Đa đơn vị và nội bộ	Multi-unit and intercompany	multi.daily-close	Business Accountability Daily Close: chốt trách nhiệm theo ngày	Business Accountability Daily Close	business accountability;chot trach nhiem;daily close;chot ngay theo don vi	1	0
-ctl	Kiểm soát và kiểm toán	Control and audit	ctl.approval	Phê duyệt nhiều cấp	Multi-level approval	phe duyet;duyet nhieu cap;approval workflow	0	0
+ctl	Kiểm soát và kiểm toán	Control and audit	ctl.approval	Phê duyệt nhiều cấp	Multi-level approval	phe duyet;duyet nhieu cap;approval workflow;tu duyet;self approval	0	0
 ctl	Kiểm soát và kiểm toán	Control and audit	ctl.authz	Phân quyền, tách nhiệm	Permissions and segregation of duties	phan quyen;tach nhiem;segregation of duties;permission	1	0
 ctl	Kiểm soát và kiểm toán	Control and audit	ctl.trace	Truy vết từ báo cáo về chứng từ	Drill-down from report to document	truy vet;drill down;tu bao cao ve chung tu;trace	1	0
 ctl	Kiểm soát và kiểm toán	Control and audit	ctl.investigation	Điều tra sai lệch số liệu	Investigating data discrepancies	dieu tra sai lech;lech so;investigation;discrepancy	1	0

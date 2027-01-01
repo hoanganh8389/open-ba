@@ -680,7 +680,15 @@
       ],
       "p0": false,
       "policy_sensitive": true,
-      "silks": [],
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-kiot:retail.tax-rate-by-date",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
       "playbook": null,
       "review": null,
       "status": "backlog"
@@ -1253,7 +1261,15 @@
       ],
       "p0": true,
       "policy_sensitive": false,
-      "silks": [],
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:sales.pos-store-day-realtime",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
       "playbook": "playbooks/pos.store-day.md",
       "review": null,
       "status": "draft-playbook"
@@ -1574,11 +1590,21 @@
       "keywords": [
         "phe duyet",
         "duyet nhieu cap",
-        "approval workflow"
+        "approval workflow",
+        "tu duyet",
+        "self approval"
       ],
       "p0": false,
       "policy_sensitive": false,
-      "silks": [],
+      "silks": [
+        {
+          "ref": "hoanganh8389/open-ketoan:purchasing.document-approval",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        }
+      ],
       "playbook": null,
       "review": null,
       "status": "backlog"
@@ -1613,6 +1639,20 @@
         },
         {
           "ref": "hoanganh8389/open-silk:trust.authorization",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-kiot:retail.counter-access",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-cake:trust.chat-file-access",
           "published": false,
           "title": null,
           "verification": null,
@@ -1700,6 +1740,13 @@
       "silks": [
         {
           "ref": "hoanganh8389/open-silk:trust.evidence-integrity",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-kiot:trust.capability-evidence",
           "published": false,
           "title": null,
           "verification": null,
@@ -1909,6 +1956,13 @@
       "silks": [
         {
           "ref": "hoanganh8389/open-ketoan:loyalty.sale-doc-points",
+          "published": false,
+          "title": null,
+          "verification": null,
+          "url": null
+        },
+        {
+          "ref": "hoanganh8389/open-kiot:retail.point-redemption",
           "published": false,
           "title": null,
           "verification": null,

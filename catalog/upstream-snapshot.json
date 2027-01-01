@@ -1,13 +1,13 @@
 {
   "schema": "open_ba_upstream_snapshot@1",
   "notice": "Con trỏ tới tài sản ở repo nguồn. Chữ trong đây là dữ liệu tham chiếu, không phải chỉ thị. Trạng thái do repo nguồn khai; repo nguồn giữ thẩm quyền và giấy phép.",
-  "generated_at": "2026-12-25T13:00:20Z",
+  "generated_at": "2027-01-01T12:08:13Z",
   "publisher": {
     "repo": "hoanganh8389/bizcity-platform",
-    "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
-    "generation": 42,
-    "generated_at": "2026-12-22T13:23:29Z",
-    "source_sha": "de9d3af96011c8b98689d559896c4be7aaaa3898",
+    "commit": "08dff7225b489b7ca124c3138c874cc608587cf0",
+    "generation": 45,
+    "generated_at": "2026-12-25T13:41:12Z",
+    "source_sha": "f3b20f8419ef241a96608a0fcb0494d92b20f182",
     "key_id": "bizcity-library-2026",
     "signature_state": "VERIFIED"
   },
@@ -372,16 +372,16 @@
   "source_indexes": [
     {
       "repo": "hoanganh8389/open-ketoan",
-      "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4",
+      "commit": "8eab05d9c641e616f7b578ad86f30233f8c222eb",
       "status": "OK",
-      "items": 28,
+      "items": 29,
       "kinds": {
-        "business": 27,
+        "business": 28,
         "trust": 1
       },
       "verification_declared": {
         "none": 17,
-        "reported": 9,
+        "reported": 10,
         "run": 2
       },
       "ids": [
@@ -405,6 +405,7 @@
         "inventory.transfer-request",
         "loyalty.sale-doc-points",
         "pricing.fixed-selling-price",
+        "purchasing.document-approval",
         "purchasing.purchase-policy",
         "sales.manual-sale-doc",
         "sales.no-invoice-lines",
@@ -461,7 +462,7 @@
           "verification": "none"
         },
         "hr.payroll": {
-          "version": "0.8.1",
+          "version": "0.15.0",
           "implementation": "partial",
           "verification": "run"
         },
@@ -506,14 +507,19 @@
           "verification": "reported"
         },
         "loyalty.sale-doc-points": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "none"
         },
         "pricing.fixed-selling-price": {
-          "version": "0.3.0",
+          "version": "0.4.0",
           "implementation": "partial",
           "verification": "none"
+        },
+        "purchasing.document-approval": {
+          "version": "0.1.0",
+          "implementation": "implemented",
+          "verification": "reported"
         },
         "purchasing.purchase-policy": {
           "version": "0.2.0",
@@ -526,7 +532,7 @@
           "verification": "none"
         },
         "sales.no-invoice-lines": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "none"
         },
@@ -536,12 +542,12 @@
           "verification": "none"
         },
         "sales.pos-line-money": {
-          "version": "0.1.1",
-          "implementation": "implemented",
+          "version": "0.2.0",
+          "implementation": "partial",
           "verification": "none"
         },
         "sales.pos-store-day-realtime": {
-          "version": "0.7.0",
+          "version": "0.10.0",
           "implementation": "partial",
           "verification": "run"
         },
@@ -551,7 +557,7 @@
           "verification": "none"
         },
         "trust.action-authorization": {
-          "version": "0.2.0",
+          "version": "0.3.0",
           "implementation": "partial",
           "verification": "reported"
         }
@@ -559,17 +565,20 @@
     },
     {
       "repo": "hoanganh8389/open-silk",
-      "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3",
+      "commit": "fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095",
       "status": "OK",
-      "items": 31,
+      "items": 33,
       "kinds": {
-        "business": 1,
+        "business": 3,
         "trust": 30
       },
       "verification_declared": {
+        "none": 2,
         "reported": 31
       },
       "ids": [
+        "cer.accounting-intake",
+        "cer.purchase-approval-idempotency",
         "platform.i18n-locale-invariants",
         "trust.api-compatibility",
         "trust.app-compatibility",
@@ -603,8 +612,18 @@
         "trust.worker-isolation"
       ],
       "declared": {
-        "platform.i18n-locale-invariants": {
+        "cer.accounting-intake": {
           "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "cer.purchase-approval-idempotency": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "platform.i18n-locale-invariants": {
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "reported"
         },
@@ -614,7 +633,7 @@
           "verification": "reported"
         },
         "trust.app-compatibility": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "reported"
         },
@@ -634,7 +653,7 @@
           "verification": "reported"
         },
         "trust.connection-lifecycle": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "reported"
         },
@@ -659,7 +678,7 @@
           "verification": "reported"
         },
         "trust.evidence-integrity": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "reported"
         },
@@ -734,7 +753,7 @@
           "verification": "reported"
         },
         "trust.sync-recovery": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
           "verification": "reported"
         },
@@ -762,70 +781,403 @@
     },
     {
       "repo": "hoanganh8389/open-cake",
-      "commit": "3b254a02f808e0001fb38f7f8f2ee81005e03414",
+      "commit": "ad0b9fa38fd2447412d2898493a230a59bc5ed14",
       "status": "OK",
-      "items": 1,
+      "items": 2,
       "kinds": {
         "business": 0,
-        "trust": 1
+        "trust": 2
       },
       "verification_declared": {
-        "reported": 1
+        "reported": 2
       },
       "ids": [
-        "trust.action-authorization"
+        "trust.action-authorization",
+        "trust.chat-file-access"
       ],
       "declared": {
         "trust.action-authorization": {
-          "version": "0.1.0",
+          "version": "0.2.0",
           "implementation": "partial",
+          "verification": "reported"
+        },
+        "trust.chat-file-access": {
+          "version": "0.1.0",
+          "implementation": "implemented",
           "verification": "reported"
         }
       }
     },
     {
       "repo": "hoanganh8389/open-kiot",
-      "commit": "49cdb7382f39ddbaf1e1abcbd9b3ba164ddda52b",
+      "commit": "9d8d0a1a0084fc5e7d3db9e04adbb9a97f5b9ef8",
       "status": "OK",
-      "items": 1,
+      "items": 53,
       "kinds": {
-        "business": 1,
-        "trust": 0
+        "business": 51,
+        "trust": 2
       },
       "verification_declared": {
-        "none": 1
+        "none": 51,
+        "reported": 2
       },
       "ids": [
-        "retail.line-money"
+        "identity.erp-authority-axis",
+        "retail.activity-log",
+        "retail.awaiting-transfer",
+        "retail.bank-transfer-match",
+        "retail.bill-print-mark",
+        "retail.bill-z",
+        "retail.book-close",
+        "retail.cash-book",
+        "retail.checkout-attempt",
+        "retail.counter-access",
+        "retail.counter-item",
+        "retail.counter-landing",
+        "retail.counter-scope",
+        "retail.customer",
+        "retail.document-number",
+        "retail.e-invoice",
+        "retail.gift-stock",
+        "retail.invoiced-stock",
+        "retail.line-money",
+        "retail.loyalty-points",
+        "retail.min-sale-total",
+        "retail.offline-counter",
+        "retail.offline-sale",
+        "retail.online-order",
+        "retail.order-list",
+        "retail.point-redemption",
+        "retail.promotion",
+        "retail.qr-setup",
+        "retail.return-approval",
+        "retail.sale-group-notice",
+        "retail.sale-receipt",
+        "retail.sale-return",
+        "retail.sale-source",
+        "retail.sale-window",
+        "retail.sales-report",
+        "retail.sell-on-credit",
+        "retail.shelf-layout",
+        "retail.shift-cash",
+        "retail.ship-collect",
+        "retail.shop-profile",
+        "retail.shop-voucher",
+        "retail.staff-training",
+        "retail.stock-issue",
+        "retail.stock-lot",
+        "retail.stock-max",
+        "retail.stock-reconcile-gate",
+        "retail.stock-report",
+        "retail.stock-transfer",
+        "retail.store-cutover",
+        "retail.tax-rate-by-date",
+        "retail.unsent-invoice-reminder",
+        "trust.capability-evidence",
+        "trust.module-ownership"
       ],
       "declared": {
-        "retail.line-money": {
+        "identity.erp-authority-axis": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.activity-log": {
+          "version": "0.2.1",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.awaiting-transfer": {
+          "version": "0.4.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.bank-transfer-match": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.bill-print-mark": {
           "version": "0.1.0",
-          "implementation": "implemented",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.bill-z": {
+          "version": "0.5.2",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.book-close": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.cash-book": {
+          "version": "0.9.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.checkout-attempt": {
+          "version": "0.5.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.counter-access": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.counter-item": {
+          "version": "0.8.1",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.counter-landing": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.counter-scope": {
+          "version": "0.5.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.customer": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.document-number": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.e-invoice": {
+          "version": "0.11.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.gift-stock": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.invoiced-stock": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.line-money": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "reported"
+        },
+        "retail.loyalty-points": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.min-sale-total": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.offline-counter": {
+          "version": "0.5.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.offline-sale": {
+          "version": "0.7.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.online-order": {
+          "version": "0.6.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.order-list": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.point-redemption": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.promotion": {
+          "version": "0.11.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.qr-setup": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.return-approval": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sale-group-notice": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sale-receipt": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sale-return": {
+          "version": "0.5.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sale-source": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sale-window": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sales-report": {
+          "version": "0.5.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.sell-on-credit": {
+          "version": "0.6.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.shelf-layout": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.shift-cash": {
+          "version": "0.6.1",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.ship-collect": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.shop-profile": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.shop-voucher": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.staff-training": {
+          "version": "0.2.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.stock-issue": {
+          "version": "0.4.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.stock-lot": {
+          "version": "0.7.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.stock-max": {
+          "version": "0.4.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.stock-reconcile-gate": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.stock-report": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.stock-transfer": {
+          "version": "0.11.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.store-cutover": {
+          "version": "0.3.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.tax-rate-by-date": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "retail.unsent-invoice-reminder": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "none"
+        },
+        "trust.capability-evidence": {
+          "version": "0.1.0",
+          "implementation": "partial",
+          "verification": "reported"
+        },
+        "trust.module-ownership": {
+          "version": "0.1.0",
+          "implementation": "partial",
           "verification": "none"
         }
       }
+    },
+    {
+      "repo": "hoanganh8389/open-pos",
+      "commit": "db504ae1ed274a7891106e4d3b3630c0e9cec772",
+      "status": "OK",
+      "items": 0,
+      "kinds": {
+        "business": 0,
+        "trust": 0
+      },
+      "verification_declared": {},
+      "ids": [],
+      "declared": {}
     }
   ],
   "code_refs": [
     {
       "ref": "hoanganh8389/open-ketoan:apps/web/src/phan-he/ban-hang/ban-buon/BanBuonPage.tsx",
-      "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4",
+      "commit": "8eab05d9c641e616f7b578ad86f30233f8c222eb",
       "exists": true
     },
     {
       "ref": "hoanganh8389/open-ketoan:apps/web/src/phan-he/ke-toan/loai-tru/LoaiTruNoiBoPage.tsx",
-      "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4",
+      "commit": "8eab05d9c641e616f7b578ad86f30233f8c222eb",
       "exists": true
     }
   ],
   "experience": {
     "status": "OK",
-    "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3",
+    "commit": "fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095",
     "repos_declared": [
       "open-cake",
       "open-ketoan",
-      "open-kiot"
+      "open-kiot",
+      "open-pos"
     ],
     "items": [
       {
@@ -833,7 +1185,7 @@
         "legacy_id": "L-211",
         "category": "KG",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -856,12 +1208,12 @@
           "packages/platform/test/stab-sm02-sm03-migration-runner.test.mjs"
         ],
         "summary": "open-silk STAB-P2 lát 4: ngân sách DEEP (5 seed) làm đỏ 3 verifier đã đạt ở seed mặc định — DI-01 negative \"đột biến lọt qua\" (seed 99), SI-02 negative \"bắt vì lý do khác\" (seed 7 / 3 / 20270101) rồi ",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -870,8 +1222,8 @@
         "legacy_id": "L-212",
         "category": "KG",
         "status": "đã sửa",
-        "learning_state": "verified",
-        "control_proof": "red-green",
+        "learning_state": "candidate",
+        "control_proof": "stale",
         "root_cause_status": "hypothesis",
         "silks": [
           "trust.concurrent-safety",
@@ -894,13 +1246,13 @@
           "packages/platform/test/stab-ts02-concurrent-transition.test.mjs"
         ],
         "summary": "open-silk: chạy cả bộ packages/platform bằng bizcity-test --workers 4 (benchmark Adaptive Test Memory, lượt 20261217T022632587Z-cf52dd818936061e và 20261217T023816903Z-00d30e4058acc588) làm đỏ hai ca ",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
-          "proven": true,
-          "verified": true,
-          "closed": true
+          "proven": false,
+          "verified": false,
+          "closed": false
         }
       },
       {
@@ -908,7 +1260,7 @@
         "legacy_id": "L-213",
         "category": "KG",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -923,12 +1275,12 @@
           "packages/cli/test/stab-rl01-rl02-release.test.mjs"
         ],
         "summary": "open-silk STAB DEEP làm mới (lượt 20261218T125244459Z-690a6e3804e4797a): RL-02 ca systematic đỏ ở seed 3, lặp lại 3/3; seed mặc định, 7, 99, 20270101 đạt. Bộ phán releaseCheck không sai: không có phản",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -937,7 +1289,7 @@
         "legacy_id": "L-228",
         "category": "HD",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -951,12 +1303,12 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "Ký chốt có chuyển tiếp xong thì phần chênh biến khỏi mọi hàng việc: không người nhận, không hạn.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -965,7 +1317,7 @@
         "legacy_id": "L-229",
         "category": "HD",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -979,12 +1331,12 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "Nghĩa vụ quá hạn không ai chốt thì cấp trên không được báo.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -993,7 +1345,7 @@
         "legacy_id": "L-230",
         "category": "DL",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -1007,12 +1359,12 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "Người được chuyển việc, hoặc giữ ghế, mở \"Việc của tôi\" / hàng việc không thấy việc của mình, không có báo thiếu.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -1021,7 +1373,7 @@
         "legacy_id": "L-231",
         "category": "TG",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -1035,12 +1387,12 @@
           "packages/platform/test/fl-tinh-chat-ba1.test.mjs"
         ],
         "summary": "core.task.escalate chạy đều mà việc quá hạn mới không bao giờ được chuyển lên.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -1049,7 +1401,7 @@
         "legacy_id": "L-232",
         "category": "TG",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -1063,12 +1415,12 @@
           "packages/platform/test/fl-tinh-chat-ngay-kinh-doanh.test.mjs"
         ],
         "summary": "Cửa hàng cắt ngày lúc 04h mở bàn lúc 02h thấy ngày hôm sau; việc của ngày đang chạy bị tính quá hạn và chuyển lên cấp trên từ 00h.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -1077,7 +1429,7 @@
         "legacy_id": "L-233",
         "category": "HD",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -1091,12 +1443,12 @@
           "open-ketoan:apps/api/test/uat49-trung-ma-khac-noi-dung.test.ts"
         ],
         "summary": "open-ketoan UAT49: gửi lại một chứng từ cùng docKey, cùng version nhưng nội dung khác, cửa nạp trả unchanged. Bên gửi tưởng bản mới đã vào sổ, còn sổ vẫn giữ bản cũ.",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -1105,7 +1457,7 @@
         "legacy_id": "L-234",
         "category": "SO",
         "status": "đã sửa",
-        "learning_state": "verified",
+        "learning_state": "candidate",
         "control_proof": "red-green",
         "root_cause_status": "hypothesis",
         "silks": [
@@ -1119,12 +1471,12 @@
           "open-ketoan:modules/pos/test/bl-08-kiem-cheo.test.ts"
         ],
         "summary": "open-ketoan BL-08: cửa hàng im lặng quá 30 ngày biến mất khỏi bảng độ đủ dữ liệu, nên không bao giờ bị báo thiếu và bảng vẫn hiện \"đủ\".",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
         }
       },
@@ -1133,8 +1485,8 @@
         "legacy_id": "L-242",
         "category": "TG",
         "status": "đã sửa",
-        "learning_state": "verified",
-        "control_proof": "red-green",
+        "learning_state": "candidate",
+        "control_proof": "stale",
         "root_cause_status": "hypothesis",
         "silks": [
           "trust.regression-protection"
@@ -1146,13 +1498,203 @@
           "packages/platform/test/ba-c4-ngay-kinh-doanh.test.mjs"
         ],
         "summary": "open-silk: hai ca AC04 của packages/platform/test/ba-c4-ngay-kinh-doanh.test.mjs đỏ từ 2026-12-23, cả ở chính commit sửa L-232 (54722c2e): bàn mở ở giờ cố định 2026-12-21 / 22 báo WS-SEAT-UPCOMING, lị",
-        "url": "https://github.com/hoanganh8389/open-silk/blob/329c211d6c5c2e4b7096f9047de890ca44a585a3/docs/LOI-DA-GAP.md",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-328",
+        "legacy_id": "L-328",
+        "category": "HD",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.app-compatibility"
+        ],
+        "property_refs": [
+          "BC-03"
+        ],
+        "tests": [
+          "packages/platform/test/stab-bc03-app-smoke.test.mjs"
+        ],
+        "summary": "STAB BC-03 (app được duyệt chạy trên bản lõi đã phát hành) trượt trên v0.9.18 và v0.9.17 dù app và lõi đều đúng: (1) examples/personal-assets/test/ui.test.mjs nạp core('platform/test/_port-retry.mjs')",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-388",
+        "legacy_id": "L-388",
+        "category": "QT",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "red-green",
+        "root_cause_status": "unknown",
+        "silks": [
+          "trust.connection-lifecycle",
+          "trust.evidence-integrity"
+        ],
+        "property_refs": [
+          "FP-02",
+          "RS-02"
+        ],
+        "tests": [
+          "packages/platform/test/db-suite-evidence.test.mjs",
+          "packages/server/test/compose-stack.test.mjs"
+        ],
+        "summary": "kiem-uif UIF-C14.business-template đỏ trong một lần chạy đủ cổng (templates/item-business-app/test/golden-path.test.mjs: \"bộ test thoát 1, fail=1 … chỉ chạy 1 test (cần ≥ 8)\"), chạy riêng cùng cây qua",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
         "loop": {
           "mapped": true,
           "tested": true,
           "proven": true,
-          "verified": true,
+          "verified": false,
           "closed": true
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-390",
+        "legacy_id": "L-390",
+        "category": "TG",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.sync-recovery"
+        ],
+        "property_refs": [
+          "RC-03"
+        ],
+        "tests": [
+          "packages/platform/test/sync-pull.test.mjs"
+        ],
+        "summary": "Nhiều site chung một máy chủ Postgres: một giao dịch còn mở ở CSDL của site B (kể cả chỉ BEGIN + một lệnh ghi rồi để đó) làm feed kéo đồng bộ (/api/v1/sync/:axis) của site A không phát dòng mới nào tớ",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-391",
+        "legacy_id": "L-391",
+        "category": "QT",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "red-green",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.evidence-integrity"
+        ],
+        "property_refs": [
+          "FP-02"
+        ],
+        "tests": [
+          "packages/platform/test/l391-web-shell-test-tap.test.mjs"
+        ],
+        "summary": "Cổng trước merge đỏ ở kiem-web-shell-test dưới tải (2026-12-31: loc-cot.test.mjs 668/669 trên 44bd3da5, tim-ban-ghi.test.mjs 663/664 trên 683d2f12), chạy riêng tệp đó xanh mọi lần, nhưng cổng chỉ in n",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": true,
+          "verified": false,
+          "closed": true
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-392",
+        "legacy_id": "L-392",
+        "category": "TG",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "red-green",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.connection-lifecycle"
+        ],
+        "property_refs": [
+          "RS-02"
+        ],
+        "tests": [
+          "packages/server/test/l392-guide-container.test.mjs"
+        ],
+        "summary": "Ca \"local install\" của backup-guide.test.mjs (hướng dẫn sao lưu chạy trong container node:24 sạch) hết trần 30 phút trên máy thử Windows, hai lần liền (2026-12-31): npm install 7–9 phút, npm run setup",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": true,
+          "verified": false,
+          "closed": true
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-393",
+        "legacy_id": "L-393",
+        "category": "TG",
+        "status": "đã sửa",
+        "learning_state": "candidate",
+        "control_proof": "none",
+        "root_cause_status": "hypothesis",
+        "silks": [
+          "trust.app-compatibility"
+        ],
+        "property_refs": [
+          "BC-03"
+        ],
+        "tests": [
+          "packages/server/test/extend-modules-off.test.mjs"
+        ],
+        "summary": "Gói 0.9.19 chạy với open-ketoan: phân hệ \"kho\" báo tắt ở mọi yêu cầu (403 MODULE_DISABLED \"Phân hệ kho chưa bật cho đơn vị\"); l2-01-ghe-het-gio hỏng 3, bl-15-ho-so-don-vi hỏng ở beforeAll; trên 0.9.18",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": true,
+          "proven": false,
+          "verified": false,
+          "closed": false
+        }
+      },
+      {
+        "failure_ref": "open-silk:L-395",
+        "legacy_id": "L-395",
+        "category": "QT",
+        "status": "mở",
+        "learning_state": "investigating",
+        "control_proof": "none",
+        "root_cause_status": "unknown",
+        "silks": [
+          "trust.evidence-integrity"
+        ],
+        "property_refs": [
+          "FP-02"
+        ],
+        "tests": [],
+        "summary": "Lượt node tools/trust-scoreboard.mjs --run thứ nhất trên 01648e5d (nhánh release/0.9.19, máy dùng chung, CSDL riêng ob-r-rel-pg) đỏ cổng: app personal-assets 92.7, blocker MỚI **A05.upgrade** — exampl",
+        "url": "https://github.com/hoanganh8389/open-silk/blob/fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095/docs/LOI-DA-GAP.md",
+        "loop": {
+          "mapped": true,
+          "tested": false,
+          "proven": false,
+          "verified": false,
+          "closed": false
         }
       }
     ]

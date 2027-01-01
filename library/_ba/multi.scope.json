@@ -53,17 +53,17 @@
   "built_from": {
     "page_source": "catalog/silk-map.tsv",
     "page_source_sha256": "95f640b062653573d87851491fb543c2575ca7e1c003f39755a23275d0abb66f",
-    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "snapshot_generated_at": "2027-01-01T12:08:13Z",
     "publisher": {
       "repo": "hoanganh8389/bizcity-platform",
-      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
-      "generation": 42,
+      "commit": "08dff7225b489b7ca124c3138c874cc608587cf0",
+      "generation": 45,
       "signature_state": "VERIFIED"
     },
     "sources": [
       {
         "repo": "hoanganh8389/open-silk",
-        "commit": "329c211d6c5c2e4b7096f9047de890ca44a585a3"
+        "commit": "fcb1d6ae4b294f132f62b659c3a2b77cf0f0f095"
       }
     ]
   }

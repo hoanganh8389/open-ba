@@ -2,7 +2,7 @@
 
 <!-- Tệp sinh bằng `npm run pages` từ catalog/domains.tsv và catalog/silk-map.tsv. Không sửa tay. -->
 
-95 / 120 chủ đề chưa có Silk nào, nên chưa có trang nghiệp vụ trên bizcity.vn/open-ba/ (trang không bịa luồng hay trạng thái khi không có nguồn).
+92 / 120 chủ đề chưa có Silk nào, nên chưa có trang nghiệp vụ trên bizcity.vn/open-ba/ (trang không bịa luồng hay trạng thái khi không có nguồn).
 
 Cách đưa một chủ đề lên trang: viết Silk ở repo nghiệp vụ (ví dụ open-ketoan `docs/silk/`, qua Native Intake), thêm dòng `silk_ref` → `topic` vào `catalog/silk-map.tsv`, chạy `npm run sync` rồi `npm run pages`. Lần công bố kế tiếp có trang chắt từ Silk; Silk được đồng ý công bố thì trang hiện nội dung.
 
@@ -40,7 +40,6 @@ Cách đưa một chủ đề lên trang: viết Silk ở repo nghiệp vụ (v�
 
 | Chủ đề | Mã | Playbook |
 |---|---|---|
-| Thuế GTGT đầu vào, đầu ra | `tax.vat` | — |
 | Thuế thu nhập doanh nghiệp | `tax.cit` | — |
 | Thuế TNCN khấu trừ | `tax.pit` | — |
 | Gói chính sách thuế theo nước và hiệu lực | `tax.country-pack` | — |
@@ -75,7 +74,6 @@ Cách đưa một chủ đề lên trang: viết Silk ở repo nghiệp vụ (v�
 | Chủ đề | Mã | Playbook |
 |---|---|---|
 | Ca bán hàng, giao ca, tiền đầu ca | `pos.shift` | — |
-| Ngày bán hàng của cửa hàng (Store-Day) và chốt ngày | `pos.store-day` | [có](../playbooks/pos.store-day.md) |
 | Trả hàng, hoàn tiền | `pos.return-refund` | — |
 | Khuyến mãi, voucher, tích điểm tại quầy | `pos.promotion` | — |
 | Kiểm toán doanh thu bán lẻ (Retail Sales Audit) | `pos.sales-audit` | — |
@@ -103,7 +101,6 @@ Cách đưa một chủ đề lên trang: viết Silk ở repo nghiệp vụ (v�
 
 | Chủ đề | Mã | Playbook |
 |---|---|---|
-| Phê duyệt nhiều cấp | `ctl.approval` | — |
 | Truy vết từ báo cáo về chứng từ | `ctl.trace` | — |
 | Đối soát giữa các hệ thống | `ctl.reconciliation` | — |
 
