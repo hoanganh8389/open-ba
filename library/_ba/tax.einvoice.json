@@ -23,7 +23,7 @@
       "id": "sales.no-invoice-lines",
       "role": "Silk sales.no-invoice-lines của open-ketoan",
       "public": false,
-      "version_source": "0.1.0"
+      "version_source": "0.2.0"
     }
   ],
   "flow": [],
@@ -33,7 +33,7 @@
     {
       "id": "sales-no-invoice-lines",
       "item": "sales.no-invoice-lines",
-      "detail": "sales.no-invoice-lines · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "detail": "sales.no-invoice-lines · bản nguồn 0.2.0 · nội dung chưa công bố",
       "evidence": {
         "silk": "hoanganh8389/open-ketoan:sales.no-invoice-lines"
       },
@@ -53,17 +53,17 @@
   "built_from": {
     "page_source": "catalog/silk-map.tsv",
     "page_source_sha256": "7b81450cc6a288cc3165ec7ef0acf153b8e840bfde609b1630df322b3c853277",
-    "snapshot_generated_at": "2026-12-25T13:00:20Z",
+    "snapshot_generated_at": "2027-01-01T12:08:13Z",
     "publisher": {
       "repo": "hoanganh8389/bizcity-platform",
-      "commit": "04cee0bad4847d72aad8c6226cfa3f8c65cb30c8",
-      "generation": 42,
+      "commit": "08dff7225b489b7ca124c3138c874cc608587cf0",
+      "generation": 45,
       "signature_state": "VERIFIED"
     },
     "sources": [
       {
         "repo": "hoanganh8389/open-ketoan",
-        "commit": "069332777f471f8bdb21ce1041fd016cfaf44fd4"
+        "commit": "8eab05d9c641e616f7b578ad86f30233f8c222eb"
       }
     ]
   }

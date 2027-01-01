@@ -30,3 +30,10 @@ hoanganh8389/open-silk:trust.tenant-isolation	multi.scope	chưa công bố
 hoanganh8389/open-silk:trust.authorization	ctl.authz	chưa công bố
 hoanganh8389/open-silk:trust.evidence-integrity	ctl.audit-log	chưa công bố
 hoanganh8389/open-silk:trust.failure-learning	ctl.investigation	chưa công bố
+hoanganh8389/open-ketoan:sales.pos-store-day-realtime	pos.store-day	chưa công bố
+hoanganh8389/open-ketoan:purchasing.document-approval	ctl.approval	chưa công bố
+hoanganh8389/open-kiot:retail.tax-rate-by-date	tax.vat	chưa công bố
+hoanganh8389/open-kiot:retail.point-redemption	crm.loyalty	chưa công bố
+hoanganh8389/open-kiot:retail.counter-access	ctl.authz	chưa công bố
+hoanganh8389/open-kiot:trust.capability-evidence	ctl.audit-log	chưa công bố
+hoanganh8389/open-cake:trust.chat-file-access	ctl.authz	chưa công bố

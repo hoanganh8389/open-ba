@@ -1,0 +1,70 @@
+{
+  "schema": "open_ba_page@1",
+  "origin": "silk",
+  "topic": "ctl.approval",
+  "path": "/open-ba/ctl/approval/",
+  "language": "vi",
+  "domain": {
+    "id": "ctl",
+    "vi": "Kiểm soát và kiểm toán",
+    "en": "Control and audit"
+  },
+  "topic_title": {
+    "vi": "Phê duyệt nhiều cấp",
+    "en": "Multi-level approval"
+  },
+  "title": "Phê duyệt nhiều cấp",
+  "summary": "Trang chắt tự động từ 1 Silk, chưa Silk nào được công bố: trang chỉ có tên, vai và trạng thái của Silk; quy tắc hiện khi chủ Silk đồng ý công bố. Chưa có nguồn trang viết tay nên chưa có luồng theo vai, bảng sổ và màn hình.",
+  "sample_data": true,
+  "silks": [
+    {
+      "ref": "hoanganh8389/open-ketoan:purchasing.document-approval",
+      "repo": "hoanganh8389/open-ketoan",
+      "id": "purchasing.document-approval",
+      "role": "Silk purchasing.document-approval của open-ketoan",
+      "public": false,
+      "version_source": "0.1.0"
+    }
+  ],
+  "flow": [],
+  "ledgers": [],
+  "screens": [],
+  "progress": [
+    {
+      "id": "purchasing-document-approval",
+      "item": "purchasing.document-approval",
+      "detail": "purchasing.document-approval · bản nguồn 0.1.0 · nội dung chưa công bố",
+      "evidence": {
+        "silk": "hoanganh8389/open-ketoan:purchasing.document-approval"
+      },
+      "status": "BUILT",
+      "status_label": {
+        "vi": "Đã có, chưa kiểm lại",
+        "en": "Built, not re-verified"
+      },
+      "why": "Nguồn khai implementation implemented, verification reported."
+    }
+  ],
+  "next": [
+    "Viết nguồn trang trang/ctl.approval.json để thêm luồng theo vai, bảng sổ và màn hình (docs/OPEN-BA-PAGE-v1.md).",
+    "Người được ghi công đồng ý công bố Silk purchasing.document-approval (open-ketoan) để trang hiện nội dung."
+  ],
+  "sources": [],
+  "built_from": {
+    "page_source": "catalog/silk-map.tsv",
+    "page_source_sha256": "1bcfc1b27e99730ad342c3d0f0cdbf62fd2724e2b8c8f2524813e3cc667fc9d0",
+    "snapshot_generated_at": "2027-01-01T12:08:13Z",
+    "publisher": {
+      "repo": "hoanganh8389/bizcity-platform",
+      "commit": "08dff7225b489b7ca124c3138c874cc608587cf0",
+      "generation": 45,
+      "signature_state": "VERIFIED"
+    },
+    "sources": [
+      {
+        "repo": "hoanganh8389/open-ketoan",
+        "commit": "8eab05d9c641e616f7b578ad86f30233f8c222eb"
+      }
+    ]
+  }
+}

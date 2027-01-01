@@ -1,6 +1,6 @@
 {
   "schema": "open_ba_pages_index@1",
-  "pages": 25,
+  "pages": 28,
   "topics": 120,
   "domains": [
     {
@@ -147,7 +147,7 @@
           "topic": "tax.vat",
           "vi": "Thuế GTGT đầu vào, đầu ra",
           "en": "VAT input and output",
-          "page": null
+          "page": "/open-ba/tax/vat/"
         },
         {
           "topic": "tax.cit",
@@ -325,7 +325,7 @@
           "topic": "pos.store-day",
           "vi": "Ngày bán hàng của cửa hàng (Store-Day) và chốt ngày",
           "en": "Store-Day and daily store close",
-          "page": null
+          "page": "/open-ba/pos/store-day/"
         },
         {
           "topic": "pos.return-refund",
@@ -442,7 +442,7 @@
           "topic": "ctl.approval",
           "vi": "Phê duyệt nhiều cấp",
           "en": "Multi-level approval",
-          "page": null
+          "page": "/open-ba/ctl/approval/"
         },
         {
           "topic": "ctl.authz",

@@ -49,7 +49,7 @@ Trạng thái: chưa có 108 · đã có Silk 8 · playbook nháp 4 · đã duy�
 | Chủ đề | Topic | P0 | Trạng thái | Silk / playbook |
 |---|---|---|---|---|
 | Hoá đơn điện tử ⚖ | `tax.einvoice` E-invoices | P0 | chưa có | `hoanganh8389/open-ketoan:sales.no-invoice-lines` (chưa công bố) |
-| Thuế GTGT đầu vào, đầu ra ⚖ | `tax.vat` VAT input and output |  | chưa có |  |
+| Thuế GTGT đầu vào, đầu ra ⚖ | `tax.vat` VAT input and output |  | chưa có | `hoanganh8389/open-kiot:retail.tax-rate-by-date` (chưa công bố) |
 | Thuế thu nhập doanh nghiệp ⚖ | `tax.cit` Corporate income tax |  | chưa có |  |
 | Thuế TNCN khấu trừ ⚖ | `tax.pit` Personal income tax withholding |  | chưa có |  |
 | Điều chỉnh, thay thế hoá đơn ⚖ | `tax.invoice-adjust` Invoice adjustment and replacement |  | chưa có | `hoanganh8389/open-ketoan:sales.pos-einvoice-hold-adjustment` (chưa công bố) |
@@ -94,7 +94,7 @@ Trạng thái: chưa có 108 · đã có Silk 8 · playbook nháp 4 · đã duy�
 |---|---|---|---|---|
 | Tiền trên dòng bán: giá, chiết khấu, thuế, làm tròn | `pos.line-money` Sales line money: price, discount, tax, rounding | P0 | đã có Silk | [sales.pos-line-money](https://github.com/hoanganh8389/open-ketoan/blob/ab6ba412685ef1c1e2b17b74d0ade8f4567a8e3e/docs/silk/sales.pos-line-money.silk.md) · [retail.line-money](https://github.com/hoanganh8389/open-kiot/blob/a4fa8c7927bcfb70274addc9accf22639d05f5cf/docs/silk/retail.line-money.silk.md) |
 | Ca bán hàng, giao ca, tiền đầu ca | `pos.shift` Shifts, handover and opening float | P0 | chưa có |  |
-| Ngày bán hàng của cửa hàng (Store-Day) và chốt ngày | `pos.store-day` Store-Day and daily store close | P0 | playbook nháp | [playbook](../playbooks/pos.store-day.md) |
+| Ngày bán hàng của cửa hàng (Store-Day) và chốt ngày | `pos.store-day` Store-Day and daily store close | P0 | playbook nháp | `hoanganh8389/open-ketoan:sales.pos-store-day-realtime` (chưa công bố) · [playbook](../playbooks/pos.store-day.md) |
 | Trả hàng, hoàn tiền | `pos.return-refund` Returns and refunds | P0 | chưa có |  |
 | Khuyến mãi, voucher, tích điểm tại quầy | `pos.promotion` Promotions, vouchers and points at the till |  | chưa có |  |
 | Kiểm toán doanh thu bán lẻ (Retail Sales Audit) | `pos.sales-audit` Retail Sales Audit | P0 | chưa có |  |
@@ -125,12 +125,12 @@ Trạng thái: chưa có 108 · đã có Silk 8 · playbook nháp 4 · đã duy�
 
 | Chủ đề | Topic | P0 | Trạng thái | Silk / playbook |
 |---|---|---|---|---|
-| Phê duyệt nhiều cấp | `ctl.approval` Multi-level approval |  | chưa có |  |
-| Phân quyền, tách nhiệm | `ctl.authz` Permissions and segregation of duties | P0 | chưa có | `hoanganh8389/open-ketoan:trust.action-authorization` (chưa công bố) · `hoanganh8389/open-cake:trust.action-authorization` (chưa công bố) · `hoanganh8389/open-silk:trust.authorization` (chưa công bố) |
+| Phê duyệt nhiều cấp | `ctl.approval` Multi-level approval |  | chưa có | `hoanganh8389/open-ketoan:purchasing.document-approval` (chưa công bố) |
+| Phân quyền, tách nhiệm | `ctl.authz` Permissions and segregation of duties | P0 | chưa có | `hoanganh8389/open-ketoan:trust.action-authorization` (chưa công bố) · `hoanganh8389/open-cake:trust.action-authorization` (chưa công bố) · `hoanganh8389/open-silk:trust.authorization` (chưa công bố) · `hoanganh8389/open-kiot:retail.counter-access` (chưa công bố) · `hoanganh8389/open-cake:trust.chat-file-access` (chưa công bố) |
 | Truy vết từ báo cáo về chứng từ | `ctl.trace` Drill-down from report to document | P0 | chưa có |  |
 | Điều tra sai lệch số liệu | `ctl.investigation` Investigating data discrepancies | P0 | chưa có | `hoanganh8389/open-silk:trust.failure-learning` (chưa công bố) |
 | Đối soát giữa các hệ thống | `ctl.reconciliation` Cross-system reconciliation | P0 | chưa có |  |
-| Nhật ký thay đổi và bằng chứng | `ctl.audit-log` Audit log and evidence |  | chưa có | `hoanganh8389/open-silk:trust.evidence-integrity` (chưa công bố) |
+| Nhật ký thay đổi và bằng chứng | `ctl.audit-log` Audit log and evidence |  | chưa có | `hoanganh8389/open-silk:trust.evidence-integrity` (chưa công bố) · `hoanganh8389/open-kiot:trust.capability-evidence` (chưa công bố) |
 
 ## Kế hoạch tài chính và quản trị · FP&A and BI (`fpa`)
 
@@ -151,7 +151,7 @@ Trạng thái: chưa có 108 · đã có Silk 8 · playbook nháp 4 · đã duy�
 | Lịch sử giao dịch và chăm sóc | `crm.history` Customer history and care |  | chưa có |  |
 | Cam kết phục vụ (SLA) và ticket | `crm.sla` SLA and tickets |  | chưa có |  |
 | Khách hàng doanh nghiệp, hợp đồng khung | `crm.b2b` B2B accounts and framework contracts |  | chưa có |  |
-| Thành viên, hạng, điểm thưởng ⚖ | `crm.loyalty` Membership, tiers and loyalty points |  | chưa có | `hoanganh8389/open-ketoan:loyalty.sale-doc-points` (chưa công bố) |
+| Thành viên, hạng, điểm thưởng ⚖ | `crm.loyalty` Membership, tiers and loyalty points |  | chưa có | `hoanganh8389/open-ketoan:loyalty.sale-doc-points` (chưa công bố) · `hoanganh8389/open-kiot:retail.point-redemption` (chưa công bố) |
 | Chiến dịch và đồng ý nhận tin ⚖ | `crm.campaign` Campaigns and consent |  | chưa có |  |
 
 ## Nhân sự và lương · People and payroll (`hr`)
